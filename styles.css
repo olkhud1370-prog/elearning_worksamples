@@ -610,8 +610,8 @@ header nav a,
   content: counter(project, decimal-leading-zero) / "";
   display: block; margin-bottom: 10px;
   font-size: 2rem; font-weight: 600; letter-spacing: -.03em; line-height: 1;
-  color: var(--accent-soft);
-  -webkit-text-stroke: 1px var(--accent);
+  color: var(--accent);
+  opacity: .45;
 }
 .project .learning-strip { background: var(--accent-soft); }
 .project .strip-label { color: var(--accent-dark); }
