@@ -597,3 +597,25 @@ header nav a,
   padding-bottom: 20px;
 }
 .deliverable-icon svg { width: 28px; height: 28px; display: block; }
+
+/* V33: give each project its own identity so the three read as separate pieces.
+   The accent comes from each project's own cover; links stay indigo site-wide. */
+.work .wrap { counter-reset: project; }
+.project { counter-increment: project; padding-block: clamp(56px, 7vw, 88px); --accent: var(--cobalt); --accent-dark: var(--cobalt-dark); --accent-soft: var(--mist); --accent-tint: #f7f6f3; }
+.project:first-of-type { padding-top: clamp(36px, 4.5vw, 52px); }
+.project--linden { --accent: #2f5a4a; --accent-dark: #29483d; --accent-soft: #e6ece4; --accent-tint: #f3f5f0; }
+.project--refund { --accent: #1d6b63; --accent-dark: #17574f; --accent-soft: #e1efec; --accent-tint: #f1f7f5; }
+.project-type { color: var(--accent); }
+.project-type::before {
+  content: counter(project, decimal-leading-zero) / "";
+  display: block; margin-bottom: 10px;
+  font-size: 2rem; font-weight: 600; letter-spacing: -.03em; line-height: 1;
+  color: var(--accent-soft);
+  -webkit-text-stroke: 1px var(--accent);
+}
+.project .learning-strip { background: var(--accent-soft); }
+.project .strip-label { color: var(--accent-dark); }
+.project .strip-flow li:not(:last-child)::after { color: var(--accent); }
+.project .deliverable-course { background: var(--accent-tint); }
+.project .deliverable-kind { color: var(--accent-dark) !important; }
+.project .deliverable-icon { color: var(--accent-dark); }
