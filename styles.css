@@ -624,4 +624,4 @@ header nav a,
 .project .deliverable-kind { color: var(--accent-dark) !important; }
 .project .deliverable-icon { color: var(--accent-dark); }
 .project-type { display: flex; align-items: flex-start; font-size: .86rem; letter-spacing: .015em; line-height: 1.35; margin-bottom: 12px; }
-.project-type::before { flex: none; align-self: stretch; display: flex; align-items: flex-start; }
+.project-type::before { flex: none; align-self: flex-start; }
