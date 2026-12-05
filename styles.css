@@ -608,13 +608,14 @@ header nav a,
 .project-type { color: var(--accent); }
 .project-type::before {
   content: counter(project, decimal-leading-zero) / "";
-  margin-right: .55em;
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -.02em;
-  line-height: 1;
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: inherit;
   color: var(--accent);
-  opacity: .45;
+  padding-right: .75em;
+  margin-right: .75em;
+  border-right: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
 }
 .project .learning-strip { background: var(--accent-soft); }
 .project .strip-label { color: var(--accent-dark); }
@@ -622,6 +623,5 @@ header nav a,
 .project .deliverable-course { background: var(--accent-tint); }
 .project .deliverable-kind { color: var(--accent-dark) !important; }
 .project .deliverable-icon { color: var(--accent-dark); }
-.project-type { display: flex; align-items: baseline; }
-.project-type::before { flex: none; }
-.project-type { font-size: .86rem; letter-spacing: .015em; margin-bottom: 12px; }
+.project-type { display: flex; align-items: flex-start; font-size: .86rem; letter-spacing: .015em; line-height: 1.35; margin-bottom: 12px; }
+.project-type::before { flex: none; align-self: stretch; display: flex; align-items: flex-start; }
