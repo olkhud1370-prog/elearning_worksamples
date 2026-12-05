@@ -574,3 +574,11 @@ header nav a,
 .deliverable-icon, .document-preview { border-color:var(--line); }
 .contact .label { color:#e2e0f4; }
 .contact p:not(.label) { color:#eeedf8; }
+
+/* Three deliverables (course plus two documents): one row on wide screens */
+@media (min-width:1000px) {
+  .project > .deliverables--three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (min-width:561px) and (max-width:999px) {
+  .project > .deliverables--three > .deliverable-course { grid-column:1 / -1; }
+}
