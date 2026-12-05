@@ -608,8 +608,8 @@ header nav a,
 .project-type { color: var(--accent); }
 .project-type::before {
   content: counter(project, decimal-leading-zero) / "";
-  margin-right: .6em;
-  font-size: 1.35rem;
+  margin-right: .55em;
+  font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -.02em;
   line-height: 1;
@@ -624,3 +624,4 @@ header nav a,
 .project .deliverable-icon { color: var(--accent-dark); }
 .project-type { display: flex; align-items: baseline; }
 .project-type::before { flex: none; }
+.project-type { font-size: .86rem; letter-spacing: .015em; margin-bottom: 12px; }
