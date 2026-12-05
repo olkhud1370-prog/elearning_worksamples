@@ -606,12 +606,13 @@ header nav a,
 .project--linden { --accent: #2f5a4a; --accent-dark: #29483d; --accent-soft: #e6ece4; --accent-tint: #f3f5f0; }
 .project--refund { --accent: #1d6b63; --accent-dark: #17574f; --accent-soft: #e1efec; --accent-tint: #f1f7f5; }
 .project-type { color: var(--accent); }
-.project h3::before {
+.project-type::before {
   content: counter(project, decimal-leading-zero) / "";
-  margin-right: .5em;
-  font-size: .82em;
+  margin-right: .6em;
+  font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -.02em;
+  line-height: 1;
   color: var(--accent);
   opacity: .45;
 }
@@ -621,3 +622,5 @@ header nav a,
 .project .deliverable-course { background: var(--accent-tint); }
 .project .deliverable-kind { color: var(--accent-dark) !important; }
 .project .deliverable-icon { color: var(--accent-dark); }
+.project-type { display: flex; align-items: baseline; }
+.project-type::before { flex: none; }
