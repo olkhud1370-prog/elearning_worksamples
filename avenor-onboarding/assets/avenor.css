@@ -584,3 +584,44 @@
 .avenor .av-sample-mail dt { color: var(--slate); font-weight: 650; }
 .avenor .av-sample-mail dd { color: var(--ink); }
 .avenor .av-selfreview > p.av-common-errors { margin-top: 12px; color: var(--ink); font-size: .92rem; }
+
+/* Assessment: start screen, project rules, follow-up and compose box */
+.avenor .av-rules {
+  margin-top: 20px; max-width: 70ch; padding: 18px 20px;
+  border: 1px solid var(--rule); border-left: 4px solid var(--navy); border-radius: var(--radius);
+  background: var(--gray);
+}
+.avenor .av-rules-role { font-weight: 650; color: var(--navy); }
+.avenor .av-rules-list { margin-top: 10px; display: grid; gap: 8px; }
+.avenor .av-rules-list li { position: relative; padding-left: 18px; }
+.avenor .av-rules-list li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+.avenor .av-start .av-form-actions { margin-top: 20px; }
+.avenor #assessment { border-top: 0; margin-top: 0; }
+.avenor .av-question:first-child { padding-top: 8px; }
+
+.avenor .av-q-rules { margin-top: 10px; max-width: 70ch; }
+.avenor .av-q-rules summary {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px;
+  border: 1px solid var(--rule-strong); border-radius: var(--radius);
+  color: var(--navy); font-size: .9rem; font-weight: 650; cursor: pointer; list-style: none;
+}
+.avenor .av-q-rules summary::-webkit-details-marker { display: none; }
+.avenor .av-q-rules summary::after {
+  content: ""; width: 7px; height: 7px; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy);
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.avenor .av-q-rules[open] summary::after { transform: rotate(-135deg) translate(-1px, -1px); }
+.avenor .av-q-rules summary:hover { border-color: var(--navy); }
+.avenor .av-q-rules-body { margin-top: 8px; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--rule); font-size: .94rem; }
+.avenor .av-q-rules-body .av-rules-list { margin-top: 0; }
+
+.avenor .av-followup { max-width: 70ch; }
+.avenor .av-textarea--short { min-height: 72px; }
+.avenor .av-compose { margin-top: 14px; max-width: 70ch; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--radius); }
+.avenor .av-compose-head { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: .94rem; }
+.avenor .av-compose-head dt { color: var(--slate); font-weight: 650; }
+.avenor .av-compose .av-written-label { margin-top: 12px; }
+.avenor .av-selfreview-intro { margin-top: 12px; color: var(--ink); }
+.avenor .av-selfreview--compact blockquote { margin-top: 8px; }
+.avenor fieldset.av-question > legend { float: left; width: 100%; }
+.avenor fieldset.av-question > legend + * { clear: both; }

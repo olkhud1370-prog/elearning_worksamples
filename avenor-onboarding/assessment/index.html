@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Application assessment for the Making Effective Project Decisions workshop in the fictional Avenor Systems onboarding prototype.">
-<title>Application assessment | Avenor Systems</title>
+<meta name="description" content="Individual assessment for the Making Effective Project Decisions workshop in the fictional Avenor Systems onboarding prototype.">
+<title>Individual assessment | Avenor Systems</title>
 <link rel="preload" href="../assets/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/avenor.css">
 </head>
@@ -22,18 +22,26 @@
   <section class="av-hero" aria-labelledby="page-title">
     <div class="wrap">
       <a class="av-crumb" href="../onboarding/"><span aria-hidden="true">←</span> Back to onboarding</a>
-      <p class="av-eyebrow">Making Effective Project Decisions</p>
-      <h1 id="page-title" tabindex="-1">Application assessment</h1>
-      <p class="av-meta-line"><span><strong>Individual assessment</strong></span><span id="duration">8–10 minutes</span></p>
+      <h1 id="page-title" tabindex="-1"></h1>
     </div>
   </section>
 
   <div class="av-section">
     <div class="wrap">
-      <p class="av-instructions" id="instructions"></p>
-      <p class="av-small av-instructions-meta">Your answers stay in this browser tab. Nothing is saved or sent.</p>
-
       <noscript><p class="av-noscript">This assessment needs JavaScript to show the questions and feedback. Please enable JavaScript and reload the page.</p></noscript>
+
+      <section class="av-start" id="start" aria-labelledby="start-title" hidden>
+        <h2 class="visually-hidden" id="start-title">Before you begin</h2>
+        <p class="av-instructions" id="intro"></p>
+        <div class="av-rules">
+          <p class="av-rules-role" id="role"></p>
+          <ul class="av-rules-list" id="rules"></ul>
+        </div>
+        <p class="av-small av-instructions-meta">Your answers stay in this browser tab. Nothing is saved or sent.</p>
+        <div class="av-form-actions">
+          <button class="av-btn" type="button" id="start-btn">Start assessment</button>
+        </div>
+      </section>
 
       <div class="av-error-summary" id="error-summary" tabindex="-1" hidden>
         <h2 id="error-summary-title">Please answer every question before submitting</h2>
@@ -43,11 +51,11 @@
       <div class="av-results" id="results" hidden>
         <h2 id="results-title" tabindex="-1">Your results</h2>
         <p class="av-score" id="score"></p>
-        <p>Review the feedback under each question below. Question 8 is for self-review and is not automatically scored.</p>
-        <p class="av-small" id="scoring-note"></p>
+        <p>Review the feedback under each question below. The Question 5 follow-up and Question 8 are for self-review and are not scored.</p>
+        <p class="av-small">No passing score applies. This is an application check, not certification of job proficiency.</p>
       </div>
 
-      <form id="assessment" novalidate>
+      <form id="assessment" novalidate hidden>
         <div id="questions"></div>
         <div class="av-form-actions">
           <button class="av-btn" type="submit" id="submit-btn">Submit answers</button>
