@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Application assessment for the Making Effective Project Decisions workshop in the fictional Avenor Systems onboarding prototype.">
+<title>Application assessment | Avenor Systems</title>
+<link rel="preload" href="../assets/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/avenor.css">
+</head>
+<body class="avenor">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="av-header">
+  <div class="wrap av-header-inner">
+    <a class="av-logo" href="../onboarding/"><img src="../assets/logos/avenor-logo-navy.svg" alt="Avenor Systems, onboarding home" width="231" height="48"></a>
+    <a class="av-header-link" href="../../">Portfolio<span class="visually-hidden"> home (Olga Khudyakova)</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="av-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <a class="av-crumb" href="../onboarding/"><span aria-hidden="true">←</span> Back to onboarding</a>
+      <p class="av-eyebrow">Making Effective Project Decisions</p>
+      <h1 id="page-title" tabindex="-1">Application assessment</h1>
+      <p class="av-meta-line"><span><strong>Individual assessment</strong></span><span id="duration">8–10 minutes</span></p>
+    </div>
+  </section>
+
+  <div class="av-section">
+    <div class="wrap">
+      <p class="av-instructions" id="instructions"></p>
+      <p class="av-small av-instructions-meta">Your answers stay in this browser tab. Nothing is saved or sent.</p>
+
+      <noscript><p class="av-noscript">This assessment needs JavaScript to show the questions and feedback. Please enable JavaScript and reload the page.</p></noscript>
+
+      <div class="av-error-summary" id="error-summary" tabindex="-1" hidden>
+        <h2 id="error-summary-title">Please answer every question before submitting</h2>
+        <ul id="error-list"></ul>
+      </div>
+
+      <div class="av-results" id="results" hidden>
+        <h2 id="results-title" tabindex="-1">Your results</h2>
+        <p class="av-score" id="score"></p>
+        <p>Review the feedback under each question below. Question 8 is for self-review and is not automatically scored.</p>
+        <p class="av-small" id="scoring-note"></p>
+      </div>
+
+      <form id="assessment" novalidate>
+        <div id="questions"></div>
+        <div class="av-form-actions">
+          <button class="av-btn" type="submit" id="submit-btn">Submit answers</button>
+          <button class="av-btn av-btn--secondary" type="button" id="retry-btn" hidden>Try again</button>
+          <a class="av-btn av-btn--secondary" href="../onboarding/" id="return-btn" hidden>Return to onboarding</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="av-footer">
+  <div class="wrap av-footer-inner">
+    <p>Avenor Systems is a fictional organization. This assessment is a demonstration learning check in a portfolio prototype, not certification of engineering competency.</p>
+    <nav aria-label="Reviewer links">
+      <a href="../onboarding/">Back to onboarding</a>
+      <a href="../business-case/">View business case</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assessment-data.js"></script>
+<script src="assessment.js"></script>
+</body>
+</html>

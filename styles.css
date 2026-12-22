@@ -625,3 +625,6 @@ header nav a,
 .project .deliverable-icon { color: var(--accent-dark); }
 .project-type { display: flex; align-items: flex-start; font-size: .86rem; letter-spacing: .015em; line-height: 1.35; margin-bottom: 12px; }
 .project-type::before { flex: none; align-self: flex-start; }
+
+/* V34: Avenor Systems project accent (navy from the Avenor brand) */
+.project--avenor { --accent: #1f3f66; --accent-dark: #142c4a; --accent-soft: #e6ebf2; --accent-tint: #f2f5f9; }

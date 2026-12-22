@@ -1,0 +1,553 @@
+/* Avenor Systems learner pages (onboarding, workshop, assessment).
+   Fictional brand for a portfolio work sample. Every rule is scoped to
+   body.avenor so nothing here can reach the portfolio pages. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/Archivo-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+.avenor {
+  --navy: #0B1F3A;
+  --navy-raised: #13294A;
+  --ink: #0E1A2B;
+  --slate: #4A5668;
+  --gray: #F4F6F9;
+  --white: #FFFFFF;
+  --orange: #F26B1D;
+  --rule: #D3D9E1;
+  --rule-strong: #8492A6;
+  --blue: #1F5BD6;
+  --success: #1E6B3A;
+  --success-bg: #E9F4EC;
+  --error: #A3321B;
+  --error-bg: #FBEDE8;
+
+  --max: 1040px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --radius: 8px;
+
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: "Archivo", Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+.avenor *, .avenor *::before, .avenor *::after { box-sizing: border-box; }
+.avenor h1, .avenor h2, .avenor h3, .avenor h4, .avenor p, .avenor ol, .avenor ul, .avenor figure, .avenor dl, .avenor dd { margin: 0; }
+.avenor ol, .avenor ul { padding: 0; list-style: none; }
+.avenor img { display: block; max-width: 100%; height: auto; }
+.avenor p { text-wrap: pretty; }
+.avenor a { color: var(--navy); text-underline-offset: 3px; }
+.avenor a:hover { text-decoration-thickness: 2px; }
+.avenor :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.avenor .wrap {
+  width: 100%;
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.avenor .visually-hidden {
+  position: absolute !important; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.avenor .skip-link {
+  position: absolute; left: 12px; top: -64px; z-index: 50;
+  padding: 10px 16px; border-radius: var(--radius);
+  background: var(--navy); color: var(--white); font-weight: 600; text-decoration: none;
+}
+.avenor .skip-link:focus { top: 12px; }
+
+/* ---------- Header ---------- */
+.avenor .av-header { background: var(--white); border-bottom: 1px solid var(--rule); }
+.avenor .av-header-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 72px;
+}
+.avenor .av-logo { display: block; flex: none; }
+.avenor .av-logo img { width: 154px; height: auto; }
+.avenor .av-header-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  color: var(--slate); font-size: .9rem; font-weight: 550; text-decoration: none;
+}
+.avenor .av-header-link:hover { color: var(--navy); text-decoration: underline; }
+
+/* ---------- Navy title band ---------- */
+.avenor .av-hero {
+  position: relative;
+  background: var(--navy);
+  color: var(--white);
+  padding-block: clamp(36px, 5vw, 56px);
+}
+.avenor .av-hero::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 100%; height: 4px; background: var(--orange);
+}
+.avenor .av-eyebrow {
+  margin-bottom: 10px;
+  font-size: .78rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase;
+  color: #C9D3E2;
+}
+.avenor .av-hero h1 {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 700; line-height: 1.08; letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.avenor .av-hero-sub {
+  margin-top: 12px; max-width: 46ch;
+  color: #DCE3EE; font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+}
+.avenor .av-crumb {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -10px 0 6px;
+  color: #DCE3EE; font-size: .9rem; font-weight: 550; text-decoration: none;
+}
+.avenor .av-crumb:hover { color: var(--white); text-decoration: underline; }
+.avenor .av-hero :focus-visible { outline-color: var(--white); }
+.avenor .av-meta-line {
+  display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 16px;
+  color: #DCE3EE; font-size: .95rem;
+}
+.avenor .av-meta-line strong { color: var(--white); font-weight: 650; }
+
+/* ---------- Sections ---------- */
+.avenor main { display: block; }
+.avenor .av-section { padding-block: clamp(32px, 4.5vw, 48px); }
+.avenor .av-section + .av-section { padding-top: 0; }
+.avenor .av-section-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 4px;
+  border-bottom: 2px solid var(--navy);
+}
+.avenor .av-section-head h2,
+.avenor h2.av-h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.6rem); font-weight: 700; line-height: 1.2; letter-spacing: -.01em;
+  color: var(--navy);
+}
+.avenor .av-section-tag { color: var(--slate); font-size: .9rem; font-weight: 600; }
+.avenor .av-lede { max-width: 66ch; font-size: 1.08rem; color: var(--ink); }
+.avenor .av-h2 + .av-lede { margin-top: 12px; }
+.avenor .av-small { color: var(--slate); font-size: .875rem; }
+
+/* ---------- Journey strip (context only, not navigation) ---------- */
+.avenor .av-journey {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 24px;
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  overflow: hidden;
+}
+.avenor .av-stage {
+  position: relative;
+  padding: 14px 16px 14px 18px;
+  background: var(--gray);
+  border-left: 1px solid var(--rule);
+}
+.avenor .av-stage:first-child { border-left: 0; }
+.avenor .av-stage-title { display: block; color: var(--navy); font-weight: 650; font-size: .95rem; line-height: 1.3; }
+.avenor .av-stage-time { display: block; margin-top: 2px; color: var(--slate); font-size: .82rem; }
+.avenor .av-stage.is-current { background: var(--navy); }
+.avenor .av-stage.is-current::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--orange);
+}
+.avenor .av-stage.is-current .av-stage-title { color: var(--white); }
+.avenor .av-stage.is-current .av-stage-time { color: #DCE3EE; }
+.avenor .av-prototype-note {
+  display: flex; gap: 10px; align-items: flex-start;
+  margin-top: 16px; color: var(--slate); font-size: .875rem;
+}
+.avenor .av-prototype-note svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--slate); }
+
+/* ---------- Status labels ---------- */
+.avenor .av-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: .78rem; font-weight: 650; letter-spacing: .02em; line-height: 1.4;
+  white-space: nowrap;
+  background: var(--white); color: var(--slate); border: 1px solid var(--rule-strong);
+}
+.avenor .av-status::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: transparent; border: 1.5px solid currentColor;
+}
+.avenor .av-status--available { color: var(--navy); border-color: var(--navy); }
+.avenor .av-status--available::before { background: var(--orange); border-color: var(--orange); }
+.avenor .av-status--pending { color: var(--slate); border-style: dashed; }
+
+/* ---------- Module list ---------- */
+.avenor .av-modules { counter-reset: none; }
+.avenor .av-module {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 4px 18px;
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.avenor .av-module-icon {
+  width: 44px; height: 44px; border-radius: var(--radius);
+  display: grid; place-items: center;
+  background: var(--gray); color: var(--navy);
+}
+.avenor .av-module-icon svg { width: 22px; height: 22px; }
+.avenor .av-module h3 {
+  font-size: 1.08rem; font-weight: 650; line-height: 1.3; color: var(--navy);
+}
+.avenor .av-module-num {
+  display: inline-block; min-width: 2.1em;
+  color: var(--slate); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.avenor .av-module-desc { margin-top: 4px; color: var(--ink); max-width: 64ch; }
+.avenor .av-module-meta { margin-top: 6px; color: var(--slate); font-size: .875rem; }
+.avenor .av-module-objective {
+  margin-top: 10px; padding-left: 12px; max-width: 64ch;
+  border-left: 2px solid var(--rule);
+  color: var(--ink); font-size: .92rem;
+}
+.avenor .av-module-objective strong { color: var(--navy); font-weight: 650; }
+.avenor .av-module .av-status { margin-top: 2px; }
+.avenor .av-modules-note { margin-top: 14px; }
+
+/* ---------- Featured workshop row ---------- */
+.avenor .av-feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 6px 20px;
+  margin-top: 28px;
+  padding: clamp(22px, 3vw, 32px);
+  background: var(--navy);
+  color: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.avenor .av-feature::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--orange);
+}
+.avenor .av-feature-icon {
+  width: 56px; height: 56px; border-radius: var(--radius);
+  display: grid; place-items: center;
+  background: var(--navy-raised); border: 1px solid #2A4268;
+}
+.avenor .av-feature-icon img { width: 30px; height: 30px; }
+.avenor .av-feature-kicker { color: #C9D3E2; font-size: .78rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+.avenor .av-feature h3 { margin-top: 4px; font-size: clamp(1.3rem, 2.4vw, 1.6rem); font-weight: 700; line-height: 1.2; }
+.avenor .av-feature-meta { margin-top: 6px; color: #DCE3EE; font-size: .95rem; }
+.avenor .av-feature-desc { margin-top: 12px; max-width: 62ch; color: var(--white); }
+.avenor .av-feature .av-status { align-self: start; justify-self: end; background: transparent; color: var(--white); border-color: #8FA3C0; }
+.avenor .av-feature .av-status--available { border-color: var(--white); }
+.avenor .av-feature-actions {
+  grid-column: 2 / -1;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+  margin-top: 20px;
+}
+.avenor .av-feature :focus-visible { outline-color: var(--white); }
+
+/* ---------- Buttons and resource links ---------- */
+.avenor .av-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 12px 22px;
+  border: 2px solid var(--navy); border-radius: var(--radius);
+  background: var(--navy); color: var(--white);
+  font: inherit; font-size: 1rem; font-weight: 650; line-height: 1.2;
+  text-decoration: none; cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.avenor .av-btn:hover { background: var(--navy-raised); border-color: var(--navy-raised); text-decoration: none; }
+.avenor .av-btn--accent { background: var(--orange); border-color: var(--orange); color: var(--navy); }
+.avenor .av-btn--accent:hover { background: #FF8A47; border-color: #FF8A47; color: var(--navy); }
+.avenor .av-btn--secondary { background: var(--white); color: var(--navy); }
+.avenor .av-btn--secondary:hover { background: var(--gray); color: var(--navy); border-color: var(--navy); }
+.avenor .av-btn svg { width: 18px; height: 18px; flex: none; }
+
+.avenor .av-resource-pending {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 8px 14px;
+  border: 1px dashed #8FA3C0; border-radius: var(--radius);
+  color: #DCE3EE; font-size: .92rem;
+}
+.avenor .av-resource-pending svg { width: 18px; height: 18px; flex: none; }
+.avenor .av-resource-pending em { font-style: normal; font-weight: 650; color: var(--white); }
+
+/* ---------- Assessment row ---------- */
+.avenor .av-assess-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 4px 18px; align-items: center;
+  margin-top: 20px; padding: 20px clamp(18px, 2.5vw, 24px);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  background: var(--white);
+}
+.avenor .av-assess-row h3 { font-size: 1.08rem; font-weight: 650; color: var(--navy); line-height: 1.3; }
+.avenor .av-assess-row .av-module-meta { margin-top: 2px; }
+.avenor .av-assess-row .av-module-desc { margin-top: 4px; }
+
+/* ---------- Footer ---------- */
+.avenor .av-footer {
+  margin-top: clamp(32px, 5vw, 56px);
+  padding-block: 28px 36px;
+  background: var(--gray);
+  border-top: 1px solid var(--rule);
+  color: var(--slate); font-size: .875rem;
+}
+.avenor .av-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; align-items: flex-start; }
+.avenor .av-footer p { max-width: 62ch; }
+.avenor .av-footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.avenor .av-footer nav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--navy); font-weight: 600;
+}
+
+/* ---------- Workshop page ---------- */
+.avenor .av-two-col {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 48px); align-items: start;
+}
+.avenor .av-photo { border-radius: var(--radius); overflow: hidden; background: var(--gray); }
+.avenor .av-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.avenor .av-considerations {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  margin-top: 20px;
+}
+.avenor .av-consideration {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  padding: 14px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--white);
+}
+.avenor .av-consideration img { width: 32px; height: 32px; }
+.avenor .av-consideration span { color: var(--navy); font-weight: 650; }
+.avenor .av-considerations-note { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+.avenor .av-considerations-note img { width: 20px; height: 20px; flex: none; }
+
+.avenor .av-objectives { counter-reset: obj; margin-top: 16px; display: grid; gap: 10px; }
+.avenor .av-objectives li {
+  counter-increment: obj;
+  display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: baseline;
+  font-size: 1.05rem;
+}
+.avenor .av-objectives li::before {
+  content: counter(obj);
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--gray); color: var(--navy); font-weight: 700; font-size: .9rem;
+  align-self: start;
+}
+
+.avenor .av-table-wrap { margin-top: 12px; overflow-x: auto; }
+.avenor .av-agenda { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.avenor .av-agenda th, .avenor .av-agenda td {
+  padding: 12px 8px; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+.avenor .av-agenda thead th {
+  color: var(--slate); font-size: .78rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.avenor .av-agenda td.num, .avenor .av-agenda th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.avenor .av-agenda .av-time { color: var(--slate); white-space: nowrap; font-variant-numeric: tabular-nums; width: 7.5em; }
+.avenor .av-agenda tr.is-break td, .avenor .av-agenda tr.is-break th { color: var(--slate); background: var(--gray); }
+.avenor .av-agenda tfoot td { font-weight: 700; color: var(--navy); border-bottom: 0; }
+
+.avenor .av-resources { display: grid; gap: 12px; margin-top: 16px; }
+.avenor .av-resource {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center;
+  padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--white);
+}
+.avenor .av-resource h3 { font-size: 1rem; font-weight: 650; color: var(--navy); line-height: 1.3; }
+.avenor .av-resource p { color: var(--slate); font-size: .875rem; }
+.avenor .av-resource-state {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px;
+  border: 1px dashed var(--rule-strong); border-radius: var(--radius);
+  color: var(--slate); font-size: .875rem; font-weight: 600; white-space: nowrap;
+}
+
+.avenor .av-reviewer {
+  margin-top: 20px;
+  border: 1px solid var(--rule-strong); border-radius: var(--radius);
+  background: var(--gray);
+}
+.avenor .av-reviewer summary {
+  display: flex; align-items: center; gap: 12px; min-height: 56px;
+  padding: 14px 18px; cursor: pointer; list-style: none;
+  color: var(--navy); font-weight: 650;
+}
+.avenor .av-reviewer summary::-webkit-details-marker { display: none; }
+.avenor .av-reviewer summary::after {
+  content: ""; margin-left: auto; width: 10px; height: 10px; flex: none;
+  border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy);
+  transform: rotate(45deg) translate(-2px, -2px); transition: transform .15s ease;
+}
+.avenor .av-reviewer[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.avenor .av-reviewer-tag {
+  padding: 2px 8px; border-radius: 4px; background: var(--white); border: 1px solid var(--rule-strong);
+  color: var(--slate); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.avenor .av-reviewer-body { padding: 0 18px 18px; }
+.avenor .av-reviewer-body > p { max-width: 66ch; color: var(--ink); font-size: .95rem; }
+.avenor .av-reviewer .av-resource { margin-top: 14px; }
+
+.avenor .av-cta-band {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: var(--radius); background: var(--gray); border-left: 5px solid var(--orange);
+}
+.avenor .av-cta-band h2 { font-size: 1.25rem; font-weight: 700; color: var(--navy); }
+.avenor .av-cta-band p { margin-top: 4px; color: var(--slate); }
+
+/* ---------- Assessment ---------- */
+.avenor .av-instructions { max-width: 68ch; font-size: 1.05rem; }
+.avenor .av-instructions-meta { margin-top: 10px; }
+.avenor .av-error-summary,
+.avenor .av-results {
+  margin-top: 24px; padding: 20px 22px; border-radius: var(--radius);
+}
+.avenor .av-error-summary { border: 2px solid var(--error); background: var(--error-bg); }
+.avenor .av-error-summary h2 { font-size: 1.1rem; color: var(--error); }
+.avenor .av-error-summary ul { margin-top: 8px; display: grid; gap: 4px; }
+.avenor .av-error-summary a { color: var(--error); font-weight: 600; }
+.avenor .av-results { border: 1px solid var(--rule); background: var(--gray); border-left: 5px solid var(--navy); }
+.avenor .av-results h2 { font-size: 1.25rem; color: var(--navy); }
+.avenor .av-score { margin-top: 6px; font-size: 1.15rem; }
+.avenor .av-score strong { color: var(--navy); }
+.avenor .av-results p + p { margin-top: 6px; }
+
+.avenor .av-question {
+  margin: 0; padding: 26px 0 28px; min-width: 0;
+  border: 0; border-bottom: 1px solid var(--rule);
+}
+.avenor .av-question legend { padding: 0; width: 100%; }
+.avenor .av-q-num {
+  display: block; margin-bottom: 6px;
+  color: var(--slate); font-size: .82rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase;
+}
+.avenor .av-q-title { display: block; color: var(--navy); font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.avenor .av-q-scenario {
+  margin-top: 12px; max-width: 70ch; padding: 14px 16px;
+  background: var(--gray); border-radius: var(--radius);
+  font-size: 1rem;
+}
+.avenor .av-q-error {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 12px; color: var(--error); font-weight: 650; font-size: .95rem;
+}
+.avenor .av-options { display: grid; gap: 8px; margin-top: 14px; max-width: 70ch; }
+.avenor .av-option {
+  position: relative;
+  display: grid; grid-template-columns: 22px auto minmax(0, 1fr); gap: 12px; align-items: start;
+  padding: 12px 14px; min-height: 48px;
+  border: 1px solid var(--rule-strong); border-radius: var(--radius);
+  background: var(--white); cursor: pointer;
+}
+.avenor .av-option:hover { border-color: var(--navy); }
+.avenor .av-option input {
+  width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--navy); cursor: pointer;
+}
+.avenor .av-option input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.avenor .av-option:has(input:checked) { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); background: #F7F9FC; }
+.avenor .av-option-letter { font-weight: 700; color: var(--navy); }
+.avenor .av-option.is-locked { cursor: default; }
+.avenor .av-option.is-locked:hover { border-color: var(--rule-strong); }
+.avenor .av-option.is-correct-answer { border-color: var(--success); box-shadow: inset 0 0 0 1px var(--success); background: var(--success-bg); }
+.avenor .av-option.is-wrong-choice { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); background: var(--error-bg); }
+.avenor .av-option-tag {
+  grid-column: 3; justify-self: start;
+  margin-top: 4px; font-size: .82rem; font-weight: 700;
+}
+.avenor .is-correct-answer .av-option-tag { color: var(--success); }
+.avenor .is-wrong-choice .av-option-tag { color: var(--error); }
+
+.avenor .av-feedback {
+  margin-top: 14px; max-width: 70ch; padding: 14px 16px;
+  border-radius: var(--radius); border-left: 4px solid;
+}
+.avenor .av-feedback--correct { border-color: var(--success); background: var(--success-bg); }
+.avenor .av-feedback--incorrect { border-color: var(--error); background: var(--error-bg); }
+.avenor .av-feedback-head { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.avenor .av-feedback--correct .av-feedback-head { color: var(--success); }
+.avenor .av-feedback--incorrect .av-feedback-head { color: var(--error); }
+.avenor .av-feedback-head svg { width: 18px; height: 18px; flex: none; }
+.avenor .av-feedback p { margin-top: 4px; }
+
+.avenor .av-written-label { display: block; margin-top: 16px; font-weight: 650; color: var(--navy); }
+.avenor .av-written-hint { display: block; margin-top: 2px; color: var(--slate); font-size: .875rem; font-weight: 400; }
+.avenor .av-textarea {
+  display: block; width: 100%; max-width: 70ch; min-height: 150px; margin-top: 8px; padding: 12px 14px;
+  border: 1px solid var(--rule-strong); border-radius: var(--radius);
+  font: inherit; color: var(--ink); line-height: 1.5; resize: vertical;
+}
+.avenor .av-textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--navy); }
+.avenor .av-textarea[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+.avenor .av-textarea[readonly] { background: var(--gray); }
+
+.avenor .av-selfreview {
+  margin-top: 16px; max-width: 70ch; padding: 18px;
+  border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--white);
+}
+.avenor .av-selfreview-tag {
+  display: inline-block; padding: 3px 10px; border-radius: 4px;
+  background: var(--gray); border: 1px solid var(--rule-strong);
+  color: var(--navy); font-size: .8rem; font-weight: 700;
+}
+.avenor .av-selfreview h3 { margin-top: 14px; font-size: 1rem; color: var(--navy); }
+.avenor .av-selfreview blockquote {
+  margin: 8px 0 0; padding: 12px 14px; border-left: 3px solid var(--navy); background: var(--gray);
+}
+.avenor .av-criteria { margin-top: 8px; display: grid; gap: 6px; }
+.avenor .av-criteria li { position: relative; padding-left: 22px; }
+.avenor .av-criteria li::before {
+  content: ""; position: absolute; left: 2px; top: .45em; width: 11px; height: 11px;
+  border: 1.5px solid var(--rule-strong); border-radius: 2px;
+}
+.avenor .av-selfreview > p { margin-top: 12px; color: var(--slate); font-size: .9rem; }
+
+.avenor .av-form-actions { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 28px; }
+.avenor .av-noscript { margin-top: 20px; padding: 16px; border: 2px solid var(--error); border-radius: var(--radius); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .avenor .av-journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .avenor .av-stage:nth-child(3) { border-left: 0; }
+  .avenor .av-stage:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .avenor .av-two-col { grid-template-columns: 1fr; }
+  .avenor .av-considerations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .avenor .av-logo img { width: 128px; }
+  .avenor .av-journey { grid-template-columns: 1fr; }
+  .avenor .av-stage { border-left: 0; }
+  .avenor .av-stage + .av-stage { border-top: 1px solid var(--rule); }
+  .avenor .av-module { grid-template-columns: 40px minmax(0, 1fr); gap: 4px 14px; }
+  .avenor .av-module-icon { width: 40px; height: 40px; }
+  .avenor .av-module .av-status { grid-column: 2; grid-row: 1; justify-self: start; margin: 0 0 6px; }
+  .avenor .av-module > div { grid-column: 2; }
+  .avenor .av-module-icon { grid-row: 1 / span 2; }
+  .avenor .av-feature { grid-template-columns: 1fr; }
+  .avenor .av-feature-icon { display: none; }
+  .avenor .av-feature .av-status { order: -1; justify-self: start; margin-bottom: 8px; }
+  .avenor .av-assess-row { align-items: start; }
+  .avenor .av-feature-actions { grid-column: 1; }
+  .avenor .av-feature-actions .av-btn { width: 100%; }
+  .avenor .av-resource-pending { width: 100%; }
+  .avenor .av-assess-row { grid-template-columns: 40px minmax(0, 1fr); }
+  .avenor .av-assess-row .av-btn { grid-column: 1 / -1; margin-top: 12px; width: 100%; }
+  .avenor .av-resource { grid-template-columns: 40px minmax(0, 1fr); }
+  .avenor .av-resource > :last-child { grid-column: 1 / -1; justify-self: stretch; justify-content: center; margin-top: 8px; }
+  .avenor .av-cta-band .av-btn { width: 100%; }
+  .avenor .av-form-actions .av-btn { width: 100%; }
+  .avenor .av-agenda .av-time { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avenor *, .avenor *::before, .avenor *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* The hidden attribute must win over component display rules */
+.avenor [hidden] { display: none !important; }
+.avenor #assessment { margin-top: 12px; border-top: 2px solid var(--navy); }
