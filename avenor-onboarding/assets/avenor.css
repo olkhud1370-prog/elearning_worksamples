@@ -551,3 +551,17 @@
 /* The hidden attribute must win over component display rules */
 .avenor [hidden] { display: none !important; }
 .avenor #assessment { margin-top: 12px; border-top: 2px solid var(--navy); }
+
+/* Resource link on the navy workshop panel */
+.avenor .av-resource-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 10px 16px;
+  border: 1px solid #8FA3C0; border-radius: var(--radius);
+  color: var(--white); font-weight: 600; text-decoration: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.avenor .av-resource-link:hover { border-color: var(--white); background: var(--navy-raised); }
+.avenor .av-resource-link svg { width: 18px; height: 18px; flex: none; }
+.avenor .av-file-meta { color: #C9D3E2; font-weight: 400; font-size: .85rem; }
+.avenor .av-btn--sm { min-height: 44px; padding: 8px 16px; font-size: .92rem; }
+@media (max-width: 640px) { .avenor .av-resource-link { width: 100%; } }
