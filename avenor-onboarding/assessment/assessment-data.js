@@ -1,4 +1,4 @@
-/* Generated from the handoff's content/assessment.json. Do not edit by hand.
+/* Generated from the Assessment Answer Key (Making Effective Project Decisions). Do not edit by hand.
    Demonstration data only: the answer key is visible in this file by design
    (client-side scoring for a portfolio prototype, not secure exam content). */
 window.AVENOR_ASSESSMENT = {
@@ -9,199 +9,294 @@ window.AVENOR_ASSESSMENT = {
     {
       "id": 1,
       "title": "Which record can you rely on?",
-      "prompt": "The tracker says submittal S-062 Rev 1 is Approved. The designated repository shows an authorized Revise and resubmit response for the same revision, with no later response. What should you record as the verified status?",
+      "consideration": "Verify",
+      "checks": "Check the authorized source",
+      "type": "single_choice",
+      "scenario": [
+        "A shared tracker lists a safety inspection as complete. You look for the signed inspection record and cannot find one. A project coordinator asks you to confirm the status."
+      ],
+      "question": "What should you do?",
       "options": [
         {
           "id": "A",
-          "text": "Approved, based on the tracker."
+          "text": "Report it as complete and name the tracker as your source."
         },
         {
           "id": "B",
-          "text": "Revise and resubmit, referencing the authorized response."
+          "text": "Look into the discrepancy before you report a status."
         },
         {
           "id": "C",
-          "text": "Under review, because the records differ."
+          "text": "Report that it failed, because there is no signed record."
         },
         {
           "id": "D",
-          "text": "Approved, because the tracker was updated more recently."
+          "text": "Change the tracker to incomplete and close the request."
         }
       ],
-      "type": "single_choice",
       "correctOption": "B",
-      "feedback": "B: Revise and resubmit, referencing the authorized response. The authorized same-revision response controls the review status in this simulation. Record the evidence and flag the tracker discrepancy."
+      "feedback": "Only the signed record establishes completion, so the status is unresolved until you investigate. A missing record does not mean the inspection failed or did not happen, so C and D are also unsupported."
     },
     {
       "id": 2,
       "title": "What should you prioritize?",
-      "prompt": "At 9:00 you have two assignments: provide verified RFI status for a 10:00 field coordination meeting and file routine meeting minutes by noon. Both can be completed on time. What should you address first?",
+      "consideration": "Assess",
+      "checks": "Compare urgency with impact",
+      "type": "single_choice",
+      "scenario": [
+        "It is 9:00 a.m. You have two requests due by 10:00 a.m. and enough time to finish both."
+      ],
+      "details": [
+        {
+          "label": "Folder cleanup",
+          "text": "received at 8:15 a.m. and marked urgent. No other work depends on it."
+        },
+        {
+          "label": "Equipment status update",
+          "text": "received at 8:40 a.m. The site supervisor needs it to assign crews at a 10:00 a.m. meeting."
+        }
+      ],
+      "question": "Which should you do first?",
       "options": [
         {
           "id": "A",
-          "text": "File the minutes, because they can be completed independently."
+          "text": "The folder cleanup, because it is marked as urgent."
         },
         {
           "id": "B",
-          "text": "Ask the PM to decide, even though both can be completed."
+          "text": "The folder cleanup, because it was requested first."
         },
         {
           "id": "C",
-          "text": "Provide the RFI status, because the coordination meeting depends on that information."
+          "text": "The status update, because a meeting depends on it."
         },
         {
           "id": "D",
-          "text": "Wait for a reminder from the field lead."
+          "text": "Neither, until the project manager sets the order."
         }
       ],
-      "type": "single_choice",
       "correctOption": "C",
-      "feedback": "C: Provide the RFI status, because the coordination meeting depends on that information. The earlier meeting and its dependency make the RFI status the higher priority. Routine work can follow."
+      "feedback": "The deadlines match, so compare impact. Crew assignments depend on the status update, and nothing depends on the cleanup. An urgent label is not the same as impact. You can finish both on time, so there is no conflict for the project manager to resolve."
     },
     {
       "id": 3,
       "title": "What can you report as fact?",
-      "prompt": "A supplier says a delivery planned for Thursday could move to Friday, but the carrier has not confirmed a new date. Which statement accurately describes the status?",
+      "consideration": "Communicate",
+      "checks": "Separate possible from confirmed",
+      "type": "single_choice",
+      "scenario": [
+        "A survey team plans to finish its site survey on Thursday but says additional checks may extend the work to Friday. No revised completion date has been confirmed."
+      ],
+      "question": "What should you report?",
       "options": [
         {
           "id": "A",
-          "text": "Thursday remains the planned date; Friday is possible but unconfirmed."
+          "text": "Thursday is still planned, but Friday is possible."
         },
         {
           "id": "B",
-          "text": "Delivery is confirmed for Friday."
+          "text": "The survey will now be completed on Friday."
         },
         {
           "id": "C",
-          "text": "Thursday is no longer feasible."
+          "text": "The survey has been delayed by one day."
         },
         {
           "id": "D",
-          "text": "Installation must move to the following week."
+          "text": "The survey has no planned completion date at this time."
         }
       ],
-      "type": "single_choice",
       "correctOption": "A",
-      "feedback": "A: Thursday remains the planned date; Friday is possible but unconfirmed. A possible delivery delay is a risk, not a confirmed date or schedule change."
+      "feedback": "A possible change is not a confirmed change. Give the current plan and state the uncertainty. B and C report the change as fact, and D drops a plan that still stands."
     },
     {
       "id": 4,
       "title": "What can you do independently?",
-      "prompt": "An assigned submittal register is missing a documented, authorized review response. You find it in the designated repository and verify the item and revision. What is your next action?",
+      "consideration": "Decide",
+      "checks": "Act on what is yours to do",
+      "type": "single_choice",
+      "scenario": [
+        "Your document register lists a submittal as Under review. The latest authorized review response, for the same revision, says Approved."
+      ],
+      "question": "What should you do?",
       "options": [
         {
           "id": "A",
-          "text": "Approve the submittal yourself."
+          "text": "Ask the lead engineer to approve the register change."
         },
         {
           "id": "B",
-          "text": "Ask the PM to enter the response."
+          "text": "Ask the project manager to update the register for you."
         },
         {
           "id": "C",
-          "text": "Wait for the next weekly meeting."
+          "text": "Leave the register as it is until the next project meeting."
         },
         {
           "id": "D",
-          "text": "Update the assigned register with the verified disposition and source."
+          "text": "Update the register and cite the review response."
         }
       ],
-      "type": "single_choice",
       "correctOption": "D",
-      "feedback": "D: Update the assigned register with the verified disposition and source. Maintaining assigned trackers with verified source evidence is within the junior engineer's fictional authority."
+      "feedback": "You maintain the register from verified records, so this is yours to do. The technical decision has already been made; you are recording it and its source. Waiting leaves others working from an outdated status."
     },
     {
       "id": 5,
       "title": "Who should decide?",
-      "prompt": "A field lead asks you to approve a proposed installation-location change. The current issued drawing does not authorize the change. What should you do?",
+      "consideration": "Decide",
+      "checks": "Route decisions you cannot make",
+      "type": "single_choice",
+      "scenario": [
+        "A site supervisor asks you to approve a proposed equipment installation change today to avoid a schedule delay."
+      ],
+      "question": "What should you do?",
       "options": [
         {
           "id": "A",
-          "text": "Approve the change to prevent delay."
+          "text": "Approve the change now and tell the lead engineer afterward."
         },
         {
           "id": "B",
-          "text": "Record the question and route it to the designated lead engineer for authorization."
+          "text": "Document the request and send it to the lead engineer."
         },
         {
           "id": "C",
-          "text": "Use the newest working draft as the instruction."
+          "text": "Tell the supervisor to proceed until the lead engineer responds."
         },
         {
           "id": "D",
-          "text": "Leave the request unanswered until someone else raises it."
+          "text": "Decline the request, because it is outside your authority."
         }
       ],
-      "type": "single_choice",
       "correctOption": "B",
-      "feedback": "B: Record the question and route it to the designated lead engineer for authorization. Technical changes require the designated technical decision owner; initiating and documenting the clarification is appropriate."
+      "feedback": "The lead engineer approves technical changes. Documenting and routing the request keeps it moving within your role. D recognizes the limit of your authority but leaves the supervisor without a next step.",
+      "sampleReason": "I can document and route the request, but a technical change needs the lead engineer’s approval."
     },
     {
       "id": 6,
       "title": "When should you escalate?",
-      "prompt": "Two assigned status reports are due at 11:00 and both are needed by teams making decisions. After checking the workload, you know you cannot meet both deadlines. What should you do?",
+      "consideration": "Decide",
+      "checks": "Raise conflicts early",
+      "type": "single_choice",
+      "scenario": [
+        "Two project teams need information from you by 11:00 a.m. for time-sensitive decisions. You can finish only one request by then."
+      ],
+      "question": "What should you do?",
       "options": [
         {
           "id": "A",
-          "text": "Choose one and notify the other team after 11:00."
+          "text": "Finish one request, then explain the delay to the other team."
         },
         {
           "id": "B",
-          "text": "Promise both despite knowing they cannot be completed."
+          "text": "Tell both teams you will do your best to meet the deadline."
         },
         {
           "id": "C",
-          "text": "Inform the PM and affected owners promptly and request a priority decision."
+          "text": "Tell both teams now and ask the project manager to set the order."
         },
         {
           "id": "D",
-          "text": "Cancel the lower-priority report yourself."
+          "text": "Choose the more important request and tell the manager later today."
         }
       ],
-      "type": "single_choice",
       "correctOption": "C",
-      "feedback": "C: Inform the PM and affected owners promptly and request a priority decision. Incompatible commitments require prompt communication and a priority decision from the appropriate owner."
+      "feedback": "The project manager resolves competing priorities. Raising the conflict now gives everyone time to adjust. A and D share it too late, and B hides it. In Question 2 you could finish both requests, so you could set the order yourself. Here you cannot."
     },
     {
       "id": 7,
-      "title": "When should you send an update?",
-      "prompt": "An open RFI may affect a field planning meeting in 30 minutes. The lead engineer expects more information later today but cannot promise a formal answer. Which action is most appropriate?",
+      "title": "Which activities are at risk?",
+      "consideration": "Assess",
+      "checks": "Trace dependencies",
+      "type": "single_choice",
+      "scenario": [
+        "It is Monday. A calibration certificate is due Tuesday, but the supplier says it may not arrive until Wednesday afternoon. The project plan shows:"
+      ],
+      "table": {
+        "headers": [
+          "Activity",
+          "Planned",
+          "Depends on"
+        ],
+        "rows": [
+          [
+            "System test",
+            "Wed, 9:00 a.m.",
+            "Calibration certificate"
+          ],
+          [
+            "Client walkthrough",
+            "Thu, 1:00 p.m.",
+            "System test results"
+          ],
+          [
+            "Weekly photo log",
+            "Fri, 3:00 p.m.",
+            "No other activity"
+          ]
+        ]
+      },
+      "question": "What could a late certificate affect?",
       "options": [
         {
           "id": "A",
-          "text": "Wait for the formal answer before communicating."
+          "text": "The system test only."
         },
         {
           "id": "B",
-          "text": "Tell the field team the answer will be ready today."
+          "text": "The system test, the walkthrough and the photo log."
         },
         {
           "id": "C",
-          "text": "Send every project stakeholder an alert."
+          "text": "Nothing, until the late delivery is confirmed."
         },
         {
           "id": "D",
-          "text": "Give the affected field lead and PM a timely interim status, uncertainty, risk and next follow-up."
+          "text": "The system test and the client walkthrough."
         }
       ],
-      "type": "single_choice",
       "correctOption": "D",
-      "feedback": "D: Give the affected field lead and PM a timely interim status, uncertainty, risk and next follow-up. Relevant owners can plan around unresolved information if they receive an accurate interim update."
+      "feedback": "Trace the dependencies: the test needs the certificate, and the walkthrough needs the test results. The photo log stands alone. The delay is not confirmed, but the risk is worth flagging now."
     },
     {
       "id": 8,
       "title": "Draft an actionable update",
-      "prompt": "At 10:00, RFI-026 is still open in the designated project log. The field lead needs a status before an 11:00 coordination meeting. You contacted the lead engineer, who expects an update at 11:30 but cannot confirm a formal answer. Write a two- or three-sentence message to the field lead, with the PM informed, that helps them plan the next step.",
+      "consideration": "Communicate",
+      "checks": "Write an actionable update",
       "type": "written",
-      "sampleResponse": "RFI-026 remains open in the project log as of 10:00; we do not have authorized clarification for the 11:00 coordination meeting. I have contacted the lead engineer and expect a status update around 11:30, not a confirmed response; please flag this as unresolved in the meeting, and I will follow up then and update the log.",
-      "reviewCriteria": [
-        "States that RFI-026 is open in the designated project log as of 10:00.",
-        "Identifies the 11:00 coordination meeting and the unresolved information it needs.",
-        "Separates the anticipated 11:30 update from a confirmed formal response.",
-        "Addresses the field lead and keeps the PM informed.",
-        "States that the lead engineer was contacted.",
-        "Identifies the next follow-up and record update."
+      "scenario": [
+        "It is 10:00 a.m. The final equipment inspection report is still pending. The site supervisor needs it to coordinate installation activities at an 11:00 a.m. planning meeting.",
+        "You have contacted the quality coordinator, who expects to have an update at 11:30 a.m. but cannot confirm when the report will be final."
       ],
+      "question": "Write a two- or three-sentence update to the site supervisor.",
+      "sampleResponse": {
+        "to": "Site supervisor",
+        "cc": "Project manager",
+        "message": "The final equipment inspection report is still pending, so I can’t confirm completion before your 11:00 a.m. meeting, and installation activities that depend on it may be affected. The quality coordinator expects to have an update at 11:30 a.m. but can’t confirm when the report will be final. Please decide at the meeting how to handle those activities; I’ll update you both by 11:45 a.m."
+      },
+      "criteriaHeaders": [
+        "Element",
+        "The update should"
+      ],
+      "reviewCriteria": [
+        {
+          "element": "Verified status",
+          "expectation": "Say the report is pending and completion cannot be confirmed."
+        },
+        {
+          "element": "Uncertainty and impact",
+          "expectation": "Say no completion time is confirmed, and that the meeting or installation activities may be affected."
+        },
+        {
+          "element": "Your action",
+          "expectation": "Say what you have done or will do, such as following up with the quality coordinator."
+        },
+        {
+          "element": "Decision and follow-up",
+          "expectation": "Name what the supervisor needs to decide and when you will update them next."
+        }
+      ],
+      "commonErrors": "Correct these errors: promising the report at 11:30 a.m., reporting a failed or delayed inspection, or telling the supervisor whether to proceed with installation.",
       "feedbackNote": "Compare with the sample and criteria. This written item is for self-review in the prototype; an instructor would provide feedback in a live program. It is not automatically scored."
     }
   ],

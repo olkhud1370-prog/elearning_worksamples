@@ -565,3 +565,22 @@
 .avenor .av-file-meta { color: #C9D3E2; font-weight: 400; font-size: .85rem; }
 .avenor .av-btn--sm { min-height: 44px; padding: 8px 16px; font-size: .92rem; }
 @media (max-width: 640px) { .avenor .av-resource-link { width: 100%; } }
+
+/* Assessment: richer scenarios (details list, plan table, question stem, email sample) */
+.avenor .av-q-scenario p + p, .avenor .av-q-scenario p + ul, .avenor .av-q-scenario p + .av-q-table-wrap { margin-top: 10px; }
+.avenor .av-q-details { display: grid; gap: 6px; }
+.avenor .av-q-details li { position: relative; padding-left: 16px; }
+.avenor .av-q-details li::before { content: ""; position: absolute; left: 2px; top: .65em; width: 6px; height: 6px; border-radius: 50%; background: var(--navy); }
+.avenor .av-q-details strong { color: var(--navy); font-weight: 650; }
+.avenor .av-q-table-wrap { overflow-x: auto; }
+.avenor .av-q-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 6px; font-size: .94rem; }
+.avenor .av-q-table th, .avenor .av-q-table td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.avenor .av-q-table thead th { color: var(--slate); font-size: .76rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.avenor .av-q-table tbody th { font-weight: 600; color: var(--navy); }
+.avenor .av-q-table tbody tr:last-child > * { border-bottom: 0; }
+.avenor .av-q-stem { margin-top: 14px; max-width: 70ch; color: var(--ink); font-weight: 650; font-size: 1.02rem; }
+.avenor .av-sample-mail { margin-top: 8px; padding: 12px 14px; border-left: 3px solid var(--navy); background: var(--gray); }
+.avenor .av-sample-mail dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin-bottom: 8px; font-size: .9rem; }
+.avenor .av-sample-mail dt { color: var(--slate); font-weight: 650; }
+.avenor .av-sample-mail dd { color: var(--ink); }
+.avenor .av-selfreview > p.av-common-errors { margin-top: 12px; color: var(--ink); font-size: .92rem; }

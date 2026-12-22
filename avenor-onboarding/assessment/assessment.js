@@ -39,6 +39,39 @@
   document.getElementById('scoring-note').textContent =
     'No passing score applies. This is an application check, not certification of job proficiency.';
 
+  /* Scenario box: paragraphs, optional labelled details, optional table */
+  function scenarioBox(q, id) {
+    var box = el('div', { className: 'av-q-scenario', id: id });
+    q.scenario.forEach(function (t) { box.appendChild(el('p', null, t)); });
+    if (q.details) {
+      var ul = el('ul', { className: 'av-q-details' });
+      q.details.forEach(function (d) {
+        var li = el('li');
+        li.appendChild(el('strong', null, d.label + ': '));
+        li.appendChild(document.createTextNode(d.text));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+    if (q.table) {
+      var wrap = el('div', { className: 'av-q-table-wrap' });
+      var table = el('table', { className: 'av-q-table' });
+      table.appendChild(el('caption', { className: 'visually-hidden' }, 'Project plan'));
+      var tr = el('tr');
+      q.table.headers.forEach(function (h) { tr.appendChild(el('th', { scope: 'col' }, h)); });
+      var thead = el('thead'); thead.appendChild(tr); table.appendChild(thead);
+      var tbody = el('tbody');
+      q.table.rows.forEach(function (r) {
+        var row = el('tr');
+        r.forEach(function (c, ci) { row.appendChild(el(ci === 0 ? 'th' : 'td', ci === 0 ? { scope: 'row' } : null, c)); });
+        tbody.appendChild(row);
+      });
+      table.appendChild(tbody); wrap.appendChild(table); box.appendChild(wrap);
+    }
+    return box;
+  }
+  function describedBy(q) { return 'q' + q.id + '-prompt q' + q.id + '-stem'; }
+
   data.questions.forEach(function (q, i) {
     var n = i + 1;
     var numLabel = 'Question ' + n + ' of ' + total + (q.type === 'written' ? ' · Written response' : '');
@@ -46,12 +79,13 @@
     var errorId = 'q' + q.id + '-error';
 
     if (q.type === 'single_choice') {
-      var fs = el('fieldset', { className: 'av-question', id: 'q' + q.id, 'aria-describedby': promptId });
+      var fs = el('fieldset', { className: 'av-question', id: 'q' + q.id, 'aria-describedby': describedBy(q) });
       var legend = el('legend');
       legend.appendChild(el('span', { className: 'av-q-num' }, numLabel));
       legend.appendChild(el('span', { className: 'av-q-title' }, q.title));
       fs.appendChild(legend);
-      fs.appendChild(el('p', { className: 'av-q-scenario', id: promptId }, q.prompt));
+      fs.appendChild(scenarioBox(q, promptId));
+      fs.appendChild(el('p', { className: 'av-q-stem', id: 'q' + q.id + '-stem' }, q.question));
       var err = el('p', { className: 'av-q-error', id: errorId, hidden: '' });
       fs.appendChild(err);
 
@@ -77,14 +111,15 @@
       head.appendChild(el('span', { className: 'av-q-num' }, numLabel));
       head.appendChild(el('span', { className: 'av-q-title' }, q.title));
       box.appendChild(head);
-      box.appendChild(el('p', { className: 'av-q-scenario', id: promptId }, q.prompt));
+      box.appendChild(scenarioBox(q, promptId));
+      box.appendChild(el('p', { className: 'av-q-stem', id: 'q' + q.id + '-stem' }, q.question));
       box.appendChild(el('p', { className: 'av-q-error', id: errorId, hidden: '' }));
       var lab = el('label', { className: 'av-written-label', for: 'q' + q.id + '-text' }, 'Your project update');
       lab.appendChild(el('span', { className: 'av-written-hint' }, 'Two or three sentences.'));
       box.appendChild(lab);
       box.appendChild(el('textarea', {
         className: 'av-textarea', id: 'q' + q.id + '-text', name: 'q' + q.id, rows: '5',
-        'aria-describedby': promptId
+        'aria-describedby': describedBy(q)
       }));
       box.appendChild(el('div', { className: 'av-feedback-slot' }));
       list.appendChild(box);
@@ -110,7 +145,7 @@
     var describer = q.type === 'written'
       ? document.getElementById('q' + q.id + '-text')
       : document.getElementById('q' + q.id);
-    var base = 'q' + q.id + '-prompt';
+    var base = describedBy(q);
     if (message) {
       err.innerHTML = ICON_ALERT;
       err.appendChild(document.createTextNode(message));
@@ -216,6 +251,12 @@
       best.appendChild(document.createTextNode(parts.answer));
       fb.appendChild(best);
       fb.appendChild(el('p', null, parts.explanation));
+      if (q.sampleReason) {
+        var sr = el('p');
+        sr.appendChild(el('strong', null, 'Sample reason: '));
+        sr.appendChild(document.createTextNode(q.sampleReason));
+        fb.appendChild(sr);
+      }
       document.getElementById('q' + q.id).querySelector('.av-feedback-slot').appendChild(fb);
     });
 
@@ -224,11 +265,24 @@
       var panel = el('div', { className: 'av-selfreview' });
       panel.appendChild(el('p', { className: 'av-selfreview-tag' }, 'Self-review, not automatically scored'));
       panel.appendChild(el('h3', null, 'Sample response'));
-      panel.appendChild(el('blockquote', null, q.sampleResponse));
-      panel.appendChild(el('h3', null, 'Review criteria'));
+      var mail = el('div', { className: 'av-sample-mail' });
+      var dl = el('dl');
+      [['To', q.sampleResponse.to], ['Cc', q.sampleResponse.cc]].forEach(function (pair) {
+        dl.appendChild(el('dt', null, pair[0])); dl.appendChild(el('dd', null, pair[1]));
+      });
+      mail.appendChild(dl);
+      mail.appendChild(el('p', null, q.sampleResponse.message));
+      panel.appendChild(mail);
+      panel.appendChild(el('h3', null, 'What to look for'));
       var ul = el('ul', { className: 'av-criteria' });
-      q.reviewCriteria.forEach(function (c) { ul.appendChild(el('li', null, c)); });
+      q.reviewCriteria.forEach(function (c) {
+        var li = el('li');
+        li.appendChild(el('strong', null, c.element + ': '));
+        li.appendChild(document.createTextNode(c.expectation));
+        ul.appendChild(li);
+      });
       panel.appendChild(ul);
+      panel.appendChild(el('p', { className: 'av-common-errors' }, q.commonErrors));
       panel.appendChild(el('p', null, q.feedbackNote));
       document.getElementById('q' + q.id).querySelector('.av-feedback-slot').appendChild(panel);
     });
