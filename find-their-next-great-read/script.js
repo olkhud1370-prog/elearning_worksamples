@@ -184,9 +184,9 @@
       text: 'on vacation last summer',
       category: null,
       coaching: {
-        experience: 'When Alex picked up the book doesn’t tell us what kind of story Alex prefers.',
-        avoid: 'This tells you when Alex picked up the book, not what they want to avoid.',
-        default: 'This tells you when Alex picked up the book, not what they’re looking for in their next read.',
+        experience: 'When Alex started the book doesn’t tell us what kind of story Alex prefers.',
+        avoid: 'This tells you when Alex started the book, not what they want to avoid.',
+        default: 'This tells you when Alex started the book, not what they’re looking for in their next read.',
       },
     },
     'two-days': {
@@ -247,7 +247,7 @@
 
   // Alex's replies as natural paragraphs. Objects mark the selectable phrases.
   const REPLY_START = [
-    'Oh, definitely ', { id: 'atmosphere' }, '. It was set in this little harbor town where everyone seemed to know everyone else’s business. I actually picked it up ',
+    'Oh, definitely ', { id: 'atmosphere' }, '. It was set in this little harbor town where everyone seemed to know everyone else’s business. I actually started it ',
     { id: 'vacation' }, ' and ended up ', { id: 'two-days' }, '. I really liked ', { id: 'characters' },
     '. They felt like real people, you know? And there was enough mystery to keep me interested without getting too gruesome',
   ];
