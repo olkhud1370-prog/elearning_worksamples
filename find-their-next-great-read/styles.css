@@ -495,6 +495,13 @@ strong { font-weight: 600; }
 .workspace.is-listening .workspace__side { position: static; }
 
 /* Scene: a shallow panorama of the shop */
+/* Activity brief above the conversation */
+.brief { margin-bottom: var(--s3); max-width: 44rem; }
+.brief__lead { font-size: 1.0625rem; line-height: 1.55; }
+.brief__steps { display: grid; gap: 0.35rem; margin: 0.75rem 0 0; padding: 0; list-style: none; counter-reset: brief; }
+.brief__steps li { counter-increment: brief; display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.6rem; align-items: baseline; color: var(--ink-2); }
+.brief__steps li::before { content: counter(brief); display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--forest); color: var(--paper); font-size: 0.8rem; font-weight: 700; }
+.brief__steps strong { color: var(--forest-deep); }
 .scene { margin-bottom: var(--s2); }
 .scene__photo {
   width: 100%;
