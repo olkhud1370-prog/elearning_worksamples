@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -8,7 +7,7 @@
 <title>Olga Khudyakova | Instructional Designer</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..650;1,9..144,400..500&amp;family=Geist:wght@400..700&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css" rel="stylesheet"/>
 <script>document.documentElement.classList.add("js")</script>
 <script defer src="about.js"></script>
@@ -17,255 +16,211 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="wrap header-inner">
-<a class="wordmark" href="#top">OLGA KHUDYAKOVA</a>
+<a class="wordmark" href="#top"><span class="wordmark-mark" aria-hidden="true"></span>Olga Khudyakova</a>
 <nav aria-label="Primary navigation">
 <a href="#work">Work</a>
 <a href="#about">About</a>
-<a href="#contact">Contact</a>
+<a class="nav-contact" href="#contact">Contact</a>
 </nav>
 </div>
 </header>
 <main id="main">
 <section class="hero" id="top">
-<img alt="" aria-hidden="true" class="hero-art hero-art-image" src="hero-abstract.png"/>
-<div class="wrap hero-inner">
-<p class="kicker">INSTRUCTIONAL DESIGN · E-LEARNING</p>
-<h1>Turning complex content into learning people can use.</h1>
-<p class="hero-copy">I’m Olga Khudyakova, an instructional designer with six years of experience designing learning for adult professional audiences. I combine instructional judgment with hands-on development to create clear, practical learning built around what people need to understand and do.</p>
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="kicker">Instructional design · E-learning</p>
+<h1>Turning complex content into <em>learning people can use.</em></h1>
+<p class="hero-lede">I’m Olga Khudyakova, an instructional designer with six years of experience designing learning for adult professional audiences. I combine instructional judgment with hands-on development to create clear, practical learning built around what people need to understand and do.</p>
+<p class="hero-actions"><a class="btn btn--primary" href="#work">See selected work <span aria-hidden="true">↓</span></a><a class="text-link" href="#about">How I approach learning design</a></p>
+</div>
+<div aria-hidden="true" class="hero-mosaic">
+<span class="mosaic-tile mosaic-tile--1"><picture><source srcset="avenor-cover.webp" type="image/webp"/><img alt="" class="" decoding="async" height="631" src="avenor-cover.png" width="1122"/></picture></span>
+<span class="mosaic-tile mosaic-tile--2"><picture><source srcset="linden-cover.webp" type="image/webp"/><img alt="" class="" decoding="async" height="900" src="linden-cover.png" width="1600"/></picture></span>
+<span class="mosaic-tile mosaic-tile--3"><picture><source srcset="dana-cover.webp" type="image/webp"/><img alt="" class="" decoding="async" height="900" src="dana-cover.png" width="1608"/></picture></span>
+<span class="mosaic-tile mosaic-tile--4"><picture><source srcset="refund-cover.webp" type="image/webp"/><img alt="" class="" decoding="async" height="856" src="refund-cover.png" width="1600"/></picture></span>
+</div>
 </div>
 </section>
 <section aria-labelledby="work-title" class="work" id="work">
-<div class="wrap">
-<h2 class="section-title" id="work-title">Selected work</h2>
-<article class="project project--linden">
+<div class="wrap work-head">
+<div>
+<p class="kicker">Portfolio</p>
+<h2 id="work-title">Selected work</h2>
+</div>
+<nav aria-label="Projects" class="work-index"><ol><li><a href="#linden"><span class="index-num" aria-hidden="true">01</span><span class="index-title">Find Their Next Great Read</span><span class="index-type">Branching conversation scenario</span></a></li><li><a href="#recommend"><span class="index-num" aria-hidden="true">02</span><span class="index-title">Recommend an Approach</span><span class="index-type">Branching decision scenario</span></a></li><li><a href="#refunds"><span class="index-num" aria-hidden="true">03</span><span class="index-title">Handling Customer Refund Requests</span><span class="index-type">Policy application course</span></a></li><li><a href="#onboarding"><span class="index-num" aria-hidden="true">04</span><span class="index-title">New Engineer Onboarding</span><span class="index-type">Blended learning</span></a></li></ol></nav>
+</div>
+<article aria-labelledby="p-linden-title" class="project project--peach" id="linden">
+<div class="wrap project-grid">
+<div class="project-media">
+<a aria-hidden="true" class="project-image" href="https://olkhud1370-prog.github.io/elearning_worksamples/find-their-next-great-read/" rel="noopener" target="_blank" tabindex="-1"><picture><source srcset="linden-cover.webp" type="image/webp"/><img alt="" class="" decoding="async" height="900" loading="lazy" src="linden-cover.png" width="1600"/></picture></a>
+</div>
 <div class="project-copy">
+<p class="project-num" aria-hidden="true">01</p>
 <p class="project-type">Branching conversation scenario · HTML, CSS, JavaScript</p>
-<h3>Find Their Next Great Read</h3>
-<p>A microlearning experience for new booksellers. Learners talk with a customer, capture what matters from the customer’s answers, and recommend the book that best fits the reader’s preferences.</p>
-<p class="design-focus"><strong>Design focus:</strong> Branching dialogue, active listening practice, comparison-based feedback, and accessible custom development.</p>
-<p class="design-focus"><strong>Built with:</strong> AI-assisted development using Claude Code and ChatGPT.</p>
-<div class="learning-strip">
-<p class="strip-label">Learning experience</p>
-<ol class="strip-flow">
-<li>Learn the framework</li>
-<li>Ask and listen</li>
-<li>Build a reader profile</li>
-<li>Recommend a book</li>
-</ol>
+<h3 id="p-linden-title">Find Their Next Great Read</h3>
+<p class="project-desc">A microlearning experience for new booksellers. Learners talk with a customer, capture what matters from the customer’s answers, and recommend the book that best fits the reader’s preferences.</p>
+<dl class="project-facts">
+<div><dt>Design focus</dt><dd>Branching dialogue, active listening practice, comparison-based feedback, and accessible custom development.</dd></div>
+<div><dt>Built with</dt><dd>AI-assisted development using Claude Code and ChatGPT.</dd></div></dl>
+<div class="flow">
+<p class="flow-label">Learning experience</p>
+<ol class="flow-steps"><li>Learn the framework</li><li>Ask and listen</li><li>Build a reader profile</li><li>Recommend a book</li></ol>
 </div>
-
 </div>
+<div aria-label="Project deliverables" class="deliverables" role="group">
+<div class="primary">
+<span class="primary-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span>
+<span class="primary-body"><span class="doc-kind">Primary deliverable</span><span class="primary-title">Interactive course</span><span class="doc-meta">HTML, CSS, JavaScript · Branching conversation</span></span>
+<a class="btn btn--primary" href="https://olkhud1370-prog.github.io/elearning_worksamples/find-their-next-great-read/" rel="noopener" target="_blank">Launch sample <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+</div>
+<a class="doc" aria-label="View conversation guide, PDF opens in a new tab" href="find-their-next-great-read/guides/booksellers-conversation-guide.pdf" rel="noopener" target="_blank">
+<span class="doc-sheet"><img alt="" decoding="async" loading="lazy" src="conversation-guide-preview.webp"/></span>
+<span class="doc-body"><span class="doc-kind">Supporting artifact</span><span class="doc-title">Bookseller’s conversation guide</span><span class="doc-meta">Performance support · 2-page PDF</span><span class="doc-cta">View guide <span aria-hidden="true">↗</span></span></span>
+</a>
+<a class="doc" aria-label="View coaching guide, PDF opens in a new tab" href="find-their-next-great-read/guides/guided-practice-coaching-guide.pdf" rel="noopener" target="_blank">
+<span class="doc-sheet"><img alt="" decoding="async" loading="lazy" src="coaching-guide-preview.webp"/></span>
+<span class="doc-body"><span class="doc-kind">Supporting artifact</span><span class="doc-title">Guided practice &amp; coaching guide</span><span class="doc-meta">Workplace practice · 5-page PDF</span><span class="doc-cta">View coaching guide <span aria-hidden="true">↗</span></span></span>
+</a>
+</div>
+</div>
+</article>
+<article aria-labelledby="p-dana-title" class="project project--light" id="recommend">
+<div class="wrap project-grid">
 <div class="project-media">
-<a aria-hidden="true" class="project-image" href="https://olkhud1370-prog.github.io/elearning_worksamples/find-their-next-great-read/" rel="noopener" tabindex="-1" target="_blank">
-<picture>
-<source srcset="linden-cover.webp" type="image/webp"/>
-<img alt="" decoding="async" height="900" loading="lazy" src="linden-cover.png" width="1600"/>
-</picture>
-</a>
-
+<a aria-hidden="true" class="project-image" href="https://olkhud1370-prog.github.io/elearning_worksamples/Recommend%20an%20Approach/" rel="noopener" target="_blank" tabindex="-1"><picture><source srcset="dana-cover.webp" type="image/webp"/><img alt="" class="" decoding="async" height="900" loading="lazy" src="dana-cover.png" width="1608"/></picture></a>
 </div>
-<div aria-label="Project deliverables" class="deliverables deliverables--three">
-<div class="deliverable deliverable-course">
-<div aria-hidden="true" class="deliverable-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></div>
-<div class="deliverable-body">
-<p class="deliverable-kind">PRIMARY DELIVERABLE</p>
-<h4>Interactive course</h4>
-<p>HTML, CSS, JavaScript · Branching conversation</p>
-<a class="deliverable-link" href="https://olkhud1370-prog.github.io/elearning_worksamples/find-their-next-great-read/" rel="noopener" target="_blank">Launch sample <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
-</div>
-</div>
-<a aria-label="View conversation guide, PDF opens in a new tab" class="deliverable deliverable-document" href="find-their-next-great-read/guides/booksellers-conversation-guide.pdf" rel="noopener" target="_blank">
-<img alt="" class="document-preview" decoding="async" loading="lazy" src="conversation-guide-preview.webp"/>
-<div class="deliverable-body">
-<p class="deliverable-kind">SUPPORTING ARTIFACT</p>
-<h4>Bookseller’s conversation guide</h4>
-<p>Performance support · 2-page PDF</p>
-<span class="deliverable-link">View guide <span aria-hidden="true">↗</span></span>
-</div>
-</a>
-<a aria-label="View coaching guide, PDF opens in a new tab" class="deliverable deliverable-document" href="find-their-next-great-read/guides/guided-practice-coaching-guide.pdf" rel="noopener" target="_blank">
-<img alt="" class="document-preview" decoding="async" loading="lazy" src="coaching-guide-preview.webp"/>
-<div class="deliverable-body">
-<p class="deliverable-kind">SUPPORTING ARTIFACT</p>
-<h4>Guided practice &amp; coaching guide</h4>
-<p>Workplace practice · 5-page PDF</p>
-<span class="deliverable-link">View coaching guide <span aria-hidden="true">↗</span></span>
-</div>
-</a></div></article>
-<article class="project project--dana reverse">
 <div class="project-copy">
+<p class="project-num" aria-hidden="true">02</p>
 <p class="project-type">Branching decision scenario · Articulate Storyline 360</p>
-<h3>Recommend an Approach</h3>
-<p>A short decision-based experience that puts the learner in the role of an instructional designer. Learners review project constraints, recommend a learning approach, address an implementation challenge, and see the tradeoffs created by their decisions.</p>
-<p class="design-focus"><strong>Design focus:</strong> Branching decisions, consequence-based feedback, variables, and conditional logic.</p>
-<div class="learning-strip">
-<p class="strip-label">Learning experience</p>
-<ol class="strip-flow">
-<li>Review project details</li>
-<li>Recommend approach</li>
-<li>Address challenge</li>
-<li>See tradeoffs</li>
-</ol>
+<h3 id="p-dana-title">Recommend an Approach</h3>
+<p class="project-desc">A short decision-based experience that puts the learner in the role of an instructional designer. Learners review project constraints, recommend a learning approach, address an implementation challenge, and see the tradeoffs created by their decisions.</p>
+<dl class="project-facts">
+<div><dt>Design focus</dt><dd>Branching decisions, consequence-based feedback, variables, and conditional logic.</dd></div>
+</dl>
+<div class="flow">
+<p class="flow-label">Learning experience</p>
+<ol class="flow-steps"><li>Review project details</li><li>Recommend approach</li><li>Address challenge</li><li>See tradeoffs</li></ol>
 </div>
-
 </div>
-<div class="project-media">
-<a aria-hidden="true" class="project-image" href="https://olkhud1370-prog.github.io/elearning_worksamples/Recommend%20an%20Approach/" rel="noopener" tabindex="-1" target="_blank">
-<picture>
-<source srcset="dana-cover.webp" type="image/webp"/>
-<img alt="" decoding="async" height="900" loading="lazy" src="dana-cover.png" width="1608"/>
-</picture>
+<div aria-label="Project deliverables" class="deliverables" role="group">
+<div class="primary">
+<span class="primary-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span>
+<span class="primary-body"><span class="doc-kind">Primary deliverable</span><span class="primary-title">Interactive scenario</span><span class="doc-meta">Articulate Storyline 360 · Branching decisions</span></span>
+<a class="btn btn--primary" href="https://olkhud1370-prog.github.io/elearning_worksamples/Recommend%20an%20Approach/" rel="noopener" target="_blank">Launch sample <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+</div>
+<a class="doc" aria-label="View scenario map, PDF opens in a new tab" href="Recommend%20an%20Approach/Make_the_Call_Scenario_Design_Map.pdf" rel="noopener" target="_blank">
+<span class="doc-sheet"><img alt="" decoding="async" loading="lazy" src="scenario-map-preview.webp"/></span>
+<span class="doc-body"><span class="doc-kind">Supporting artifact</span><span class="doc-title">Scenario design map</span><span class="doc-meta">Design documentation · 2-page PDF</span><span class="doc-cta">View scenario map <span aria-hidden="true">↗</span></span></span>
 </a>
-
-</div>
-<div aria-label="Project deliverables" class="deliverables">
-<div class="deliverable deliverable-course">
-<div aria-hidden="true" class="deliverable-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></div>
-<div class="deliverable-body">
-<p class="deliverable-kind">PRIMARY DELIVERABLE</p>
-<h4>Interactive scenario</h4>
-<p>Articulate Storyline 360 · Branching decisions</p>
-<a class="deliverable-link" href="https://olkhud1370-prog.github.io/elearning_worksamples/Recommend%20an%20Approach/" rel="noopener" target="_blank">Launch sample <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
 </div>
 </div>
-<a aria-label="View scenario map, PDF opens in a new tab" class="deliverable deliverable-document" href="Recommend%20an%20Approach/Make_the_Call_Scenario_Design_Map.pdf" rel="noopener" target="_blank">
-<img alt="" class="document-preview" decoding="async" loading="lazy" src="scenario-map-preview.webp"/>
-<div class="deliverable-body">
-<p class="deliverable-kind">SUPPORTING ARTIFACT</p>
-<h4>Scenario design map</h4>
-<p>Design documentation · 2-page PDF</p>
-<span class="deliverable-link">View scenario map <span aria-hidden="true">↗</span></span>
+</article>
+<article aria-labelledby="p-refund-title" class="project project--blue" id="refunds">
+<div class="wrap project-grid">
+<div class="project-media">
+<a aria-hidden="true" class="project-image" href="https://olkhud1370-prog.github.io/elearning_worksamples/Handling%20Customer_Refund%20Requests/" rel="noopener" target="_blank" tabindex="-1"><picture><source srcset="refund-cover.webp" type="image/webp"/><img alt="" class="" decoding="async" height="856" loading="lazy" src="refund-cover.png" width="1600"/></picture></a>
 </div>
-</a></div></article>
-<article class="project project--refund">
 <div class="project-copy">
+<p class="project-num" aria-hidden="true">03</p>
 <p class="project-type">Policy application course · Articulate Storyline 360</p>
-<h3>Handling Customer Refund Requests</h3>
-<p>An interactive course designed around applying a refund policy to realistic customer requests. Learners move from policy exploration through guided practice to independent decision-making.</p>
-<p class="design-focus"><strong>Design focus:</strong> Progressive practice, policy application, custom feedback and scoring, and accessible interaction design.</p>
-<div class="learning-strip">
-<p class="strip-label">Learning experience</p>
-<ol class="strip-flow">
-<li>Explore policy</li>
-<li>Guided practice</li>
-<li>Independent decisions</li>
-</ol>
+<h3 id="p-refund-title">Handling Customer Refund Requests</h3>
+<p class="project-desc">An interactive course designed around applying a refund policy to realistic customer requests. Learners move from policy exploration through guided practice to independent decision-making.</p>
+<dl class="project-facts">
+<div><dt>Design focus</dt><dd>Progressive practice, policy application, custom feedback and scoring, and accessible interaction design.</dd></div>
+</dl>
+<div class="flow">
+<p class="flow-label">Learning experience</p>
+<ol class="flow-steps"><li>Explore policy</li><li>Guided practice</li><li>Independent decisions</li></ol>
 </div>
-
 </div>
-<div class="project-media">
-<a aria-hidden="true" class="project-image" href="https://olkhud1370-prog.github.io/elearning_worksamples/Handling%20Customer_Refund%20Requests/" rel="noopener" tabindex="-1" target="_blank">
-<picture>
-<source srcset="refund-cover.webp" type="image/webp"/>
-<img alt="" decoding="async" height="856" loading="lazy" src="refund-cover.png" width="1600"/>
-</picture>
+<div aria-label="Project deliverables" class="deliverables" role="group">
+<div class="primary">
+<span class="primary-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span>
+<span class="primary-body"><span class="doc-kind">Primary deliverable</span><span class="primary-title">Interactive course</span><span class="doc-meta">Articulate Storyline 360 · Policy application</span></span>
+<a class="btn btn--primary" href="https://olkhud1370-prog.github.io/elearning_worksamples/Handling%20Customer_Refund%20Requests/" rel="noopener" target="_blank">Launch sample <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+</div>
+<a class="doc" aria-label="View job aid, PDF opens in a new tab" href="Handling%20Customer_Refund%20Requests/Refund_Decision_Reference.pdf" rel="noopener" target="_blank">
+<span class="doc-sheet"><img alt="" decoding="async" loading="lazy" src="refund-job-aid-preview.webp"/></span>
+<span class="doc-body"><span class="doc-kind">Supporting artifact</span><span class="doc-title">Refund decision matrix</span><span class="doc-meta">Performance support · 1-page PDF</span><span class="doc-cta">View job aid <span aria-hidden="true">↗</span></span></span>
 </a>
-
-</div>
-<div aria-label="Project deliverables" class="deliverables">
-<div class="deliverable deliverable-course">
-<div aria-hidden="true" class="deliverable-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></div>
-<div class="deliverable-body">
-<p class="deliverable-kind">PRIMARY DELIVERABLE</p>
-<h4>Interactive course</h4>
-<p>Articulate Storyline 360 · Policy application</p>
-<a class="deliverable-link" href="https://olkhud1370-prog.github.io/elearning_worksamples/Handling%20Customer_Refund%20Requests/" rel="noopener" target="_blank">Launch sample <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
 </div>
 </div>
-<a aria-label="View job aid, PDF opens in a new tab" class="deliverable deliverable-document" href="Handling%20Customer_Refund%20Requests/Refund_Decision_Reference.pdf" rel="noopener" target="_blank">
-<img alt="" class="document-preview" decoding="async" loading="lazy" src="refund-job-aid-preview.webp"/>
-<div class="deliverable-body">
-<p class="deliverable-kind">SUPPORTING ARTIFACT</p>
-<h4>Refund decision matrix</h4>
-<p>Performance support · 1-page PDF</p>
-<span class="deliverable-link">View job aid <span aria-hidden="true">↗</span></span>
+</article>
+<article aria-labelledby="p-avenor-title" class="project project--navy" id="onboarding">
+<div class="wrap project-grid">
+<div class="project-media">
+<a aria-hidden="true" class="project-image" href="avenor-onboarding/onboarding/" tabindex="-1"><picture><source srcset="avenor-cover.webp" type="image/webp"/><img alt="" class="" decoding="async" height="631" loading="lazy" src="avenor-cover.png" width="1122"/></picture></a>
 </div>
-</a></div></article>
-<article class="project project--avenor reverse">
 <div class="project-copy">
+<p class="project-num" aria-hidden="true">04</p>
 <p class="project-type">Blended learning · Avenor Systems</p>
-<h3>New Engineer Onboarding</h3>
-<p>A fictional, role-based onboarding solution that helps junior project engineers make informed decisions, prioritize assignments and communicate across project teams. Includes a proposed learning pathway, a complete instructor-led workshop and an application assessment.</p>
-<p class="design-focus"><strong>Design focus:</strong> Business-needs analysis, curriculum architecture, scenario-based instruction, facilitator and participant materials, and aligned evaluation.</p>
-<p class="design-focus"><strong>Built with:</strong> AI-assisted design and development using Claude Code and ChatGPT.</p>
-<div class="learning-strip">
-<p class="strip-label">Learning experience</p>
-<ol class="strip-flow">
-<li>Self-paced modules (planned)</li>
-<li>Instructor-led workshop</li>
-<li>Application assessment</li>
-</ol>
+<h3 id="p-avenor-title">New Engineer Onboarding</h3>
+<p class="project-desc">A fictional, role-based onboarding solution that helps junior project engineers make informed decisions, prioritize assignments and communicate across project teams. Includes a proposed learning pathway, a complete instructor-led workshop and an application assessment.</p>
+<dl class="project-facts">
+<div><dt>Design focus</dt><dd>Business-needs analysis, curriculum architecture, scenario-based instruction, facilitator and participant materials, and aligned evaluation.</dd></div>
+<div><dt>Built with</dt><dd>AI-assisted design and development using Claude Code and ChatGPT.</dd></div></dl>
+<div class="flow">
+<p class="flow-label">Learning experience</p>
+<ol class="flow-steps"><li>Self-paced modules (planned)</li><li>Instructor-led workshop</li><li>Application assessment</li></ol>
 </div>
-
 </div>
-<div class="project-media">
-<a aria-hidden="true" class="project-image" href="avenor-onboarding/onboarding/" tabindex="-1">
-<picture>
-<source srcset="avenor-cover.webp" type="image/webp"/>
-<img alt="" decoding="async" height="631" loading="lazy" src="avenor-cover.png" width="1122"/>
-</picture>
+<div aria-label="Project deliverables" class="deliverables" role="group">
+<div class="primary">
+<span class="primary-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span>
+<span class="primary-body"><span class="doc-kind">Primary deliverable</span><span class="primary-title">Learning experience</span><span class="doc-meta">Learning pathway, workshop and assessment</span></span>
+<a class="btn btn--primary" href="avenor-onboarding/onboarding/">Explore learning experience <span aria-hidden="true">→</span></a>
+</div>
+<a class="doc" href="avenor-onboarding/business-case/">
+<span class="doc-sheet"><img alt="" decoding="async" loading="lazy" src="avenor-business-case-preview.webp"/></span>
+<span class="doc-body"><span class="doc-kind">Supporting artifact</span><span class="doc-title">Business case</span><span class="doc-meta">Design rationale · Case study page</span><span class="doc-cta">View business case <span aria-hidden="true">→</span></span></span>
 </a>
-
-</div>
-<div aria-label="Project deliverables" class="deliverables">
-<div class="deliverable deliverable-course">
-<div aria-hidden="true" class="deliverable-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></div>
-<div class="deliverable-body">
-<p class="deliverable-kind">PRIMARY DELIVERABLE</p>
-<h4>Learning experience</h4>
-<p>Learning pathway, workshop and assessment</p>
-<a class="deliverable-link" href="avenor-onboarding/onboarding/">Explore learning experience <span aria-hidden="true">→</span></a>
 </div>
 </div>
-<a class="deliverable deliverable-document" href="avenor-onboarding/business-case/">
-<img alt="" class="document-preview" decoding="async" loading="lazy" src="avenor-business-case-preview.webp"/>
-<div class="deliverable-body">
-<p class="deliverable-kind">SUPPORTING ARTIFACT</p>
-<h4>Business case</h4>
-<p>Design rationale · Case study page</p>
-<span class="deliverable-link">View business case <span aria-hidden="true">→</span></span>
-</div>
-</a></div></article>
-</div>
+</article>
 </section>
 <section aria-labelledby="about-title" class="about" id="about">
-<div class="wrap">
-<div class="about-head">
-<p class="label">ABOUT</p>
+<div class="wrap about-grid">
+<div class="about-copy">
+<p class="kicker">About</p>
 <h2 id="about-title">How I approach learning design</h2>
 <p class="about-lede">I enjoy making complex information easier to understand and helping people put what they learn into practice. My approach combines analytical thinking, creative problem-solving, and hands-on development.</p>
 </div>
 <div class="approach">
 <p class="approach-hint">Explore my approach.</p>
 <div class="approach-map">
+<svg aria-hidden="true" class="approach-ring" focusable="false" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="33" fill="none"/>
+<path class="ring-arrow" d="M48.6 15.6 51 17 48.6 18.4"/>
+<path class="ring-arrow" d="M84.4 48.6 83 51 81.6 48.6"/>
+<path class="ring-arrow" d="M51.4 84.4 49 83 51.4 81.6"/>
+<path class="ring-arrow" d="M15.6 51.4 17 49 18.4 51.4"/>
+</svg>
 <ol aria-label="Design approach stages" class="approach-stages">
-<li class="stage">
+<li class="stage stage--1">
 <button aria-controls="stage-understand" aria-pressed="true" class="stage-btn" data-stage="understand" type="button">
-<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
 <span class="stage-name">Understand the challenge</span>
 </button>
 </li>
-<li class="stage">
+<li class="stage stage--2">
 <button aria-controls="stage-complexity" aria-pressed="false" class="stage-btn" data-stage="complexity" type="button">
-<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span>
+<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span>
 <span class="stage-name">Make sense of complexity</span>
 </button>
 </li>
-<li class="stage">
+<li class="stage stage--3">
 <button aria-controls="stage-application" aria-pressed="false" class="stage-btn" data-stage="application" type="button">
-<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
+<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
 <span class="stage-name">Design for application</span>
 </button>
 </li>
-<li class="stage">
+<li class="stage stage--4">
 <button aria-controls="stage-evaluate" aria-pressed="false" class="stage-btn" data-stage="evaluate" type="button">
-<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>
+<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>
 <span class="stage-name">Evaluate and refine</span>
 </button>
 </li>
 </ol>
-<div class="approach-loop">
-<span class="approach-loop-path" aria-hidden="true"></span>
 <p class="approach-loop-label">Collaboration and iteration throughout</p>
 </div>
 </div>
@@ -308,14 +263,13 @@
 </div>
 </div>
 </div>
-</div>
 </section>
 <section aria-labelledby="contact-title" class="contact" id="contact">
 <div class="wrap contact-inner">
 <div>
-<p class="label">LET’S CONNECT</p>
+<p class="kicker">Let’s connect</p>
 <h2 id="contact-title">Interested in my work?</h2>
-<p>I’d be happy to hear from you.</p>
+<p class="contact-lede">I’d be happy to hear from you.</p>
 </div>
 <div class="contact-links">
 <a href="mailto:olkhud1370@gmail.com">Email <span aria-hidden="true">↗</span></a>
