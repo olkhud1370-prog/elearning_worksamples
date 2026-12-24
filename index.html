@@ -10,6 +10,8 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css" rel="stylesheet"/>
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="about.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -227,26 +229,85 @@
 </div>
 </section>
 <section aria-labelledby="about-title" class="about" id="about">
-<div class="wrap about-inner">
+<div class="wrap">
 <div class="about-head">
 <p class="label">ABOUT</p>
-<h2 id="about-title">A little about how I work.</h2>
-<p class="about-lede">I design learning that brings clarity to complexity and connects knowledge to practice.</p>
+<h2 id="about-title">How I approach learning design</h2>
+<p class="about-lede">I bring analytical thinking and creative design together to make complex information accessible, meaningful, and useful. My approach starts with understanding the work people need to do and brings together learning strategy, purposeful practice, and iterative development.</p>
 </div>
-<ul class="principles">
-<li class="principle">
-<h3>THE RIGHT APPROACH</h3>
-<p>Start with what the learner needs to do.</p>
+<div class="approach">
+<p class="approach-hint">Select a stage to explore my approach.</p>
+<div class="approach-map">
+<ol aria-label="Design approach stages" class="approach-stages">
+<li class="stage">
+<button aria-controls="stage-understand" aria-pressed="true" class="stage-btn" data-stage="understand" type="button">
+<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+<span class="stage-name">Understand the challenge</span>
+</button>
 </li>
-<li class="principle">
-<h3>PRACTICE THAT MATTERS</h3>
-<p>Create opportunities to apply, decide, and try.</p>
+<li class="stage">
+<button aria-controls="stage-complexity" aria-pressed="false" class="stage-btn" data-stage="complexity" type="button">
+<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span>
+<span class="stage-name">Make sense of complexity</span>
+</button>
 </li>
-<li class="principle">
-<h3>LEARN AND REFINE</h3>
-<p>See what works, then make it better.</p>
+<li class="stage">
+<button aria-controls="stage-application" aria-pressed="false" class="stage-btn" data-stage="application" type="button">
+<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
+<span class="stage-name">Design for application</span>
+</button>
 </li>
-</ul>
+<li class="stage">
+<button aria-controls="stage-evaluate" aria-pressed="false" class="stage-btn" data-stage="evaluate" type="button">
+<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>
+<span class="stage-name">Evaluate and refine</span>
+</button>
+</li>
+</ol>
+<div class="approach-loop">
+<span class="approach-loop-path" aria-hidden="true"></span>
+<p class="approach-loop-label">Collaboration and iteration throughout</p>
+</div>
+</div>
+<div aria-live="polite" class="approach-panel">
+<div class="stage-detail is-active" id="stage-understand">
+<h3 class="stage-detail-title">Understand the challenge</h3>
+<p class="stage-question">What needs to change, and what is getting in the way?</p>
+<p class="stage-desc">I clarify the desired performance, audience needs, organizational context, and constraints before deciding what kind of solution is appropriate. This helps distinguish learning needs from other barriers to performance.</p>
+<div class="stage-outputs">
+<p class="stage-outputs-label">Potential outputs</p>
+<p>Audience and needs analysis, performance goals, solution recommendations.</p>
+</div>
+</div>
+<div class="stage-detail" id="stage-complexity">
+<h3 class="stage-detail-title">Make sense of complexity</h3>
+<p class="stage-question">What do learners need to understand, decide, and do?</p>
+<p class="stage-desc">I work with subject matter experts to organize complex information around real tasks, decisions, and learning priorities. I distinguish essential knowledge from supporting detail and translate it into a clear learning structure.</p>
+<div class="stage-outputs">
+<p class="stage-outputs-label">Potential outputs</p>
+<p>Task or content analysis, learning objectives, curriculum maps, learning pathways.</p>
+</div>
+</div>
+<div class="stage-detail" id="stage-application">
+<h3 class="stage-detail-title">Design for application</h3>
+<p class="stage-question">What will help learners apply knowledge in context?</p>
+<p class="stage-desc">I align learning objectives with appropriate delivery methods, realistic practice, assessments, and supporting resources. I develop and prototype experiences that balance instructional effectiveness, accessibility, and practical constraints.</p>
+<div class="stage-outputs">
+<p class="stage-outputs-label">Potential outputs</p>
+<p>Learning strategies, storyboards, prototypes, courses, workshops, assessments, job aids.</p>
+</div>
+</div>
+<div class="stage-detail" id="stage-evaluate">
+<h3 class="stage-detail-title">Evaluate and refine</h3>
+<p class="stage-question">Is the solution working as intended, and what could work better?</p>
+<p class="stage-desc">I use collaborative reviews, testing, feedback, and available learning or performance evidence to inform revisions. I document design decisions and refine the solution as new insights emerge.</p>
+<div class="stage-outputs">
+<p class="stage-outputs-label">Potential outputs</p>
+<p>Revised learning materials, review documentation, evaluation plans, improvement recommendations.</p>
+</div>
+</div>
+</div>
+</div>
 </div>
 </section>
 <section aria-labelledby="contact-title" class="contact" id="contact">

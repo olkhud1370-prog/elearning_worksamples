@@ -177,34 +177,138 @@ h1 {
   box-shadow: 0 0 0 1px rgba(23, 24, 33, .08), 0 14px 30px -10px rgba(23, 24, 33, .18);
 }
 
-/* ---------- About ---------- */
-.about { padding-block: clamp(56px, 7vw, 88px); }
-.about-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(36px, 6vw, 88px);
-  align-items: start;
-}
+/* ---------- About: design approach process map ---------- */
+.about { padding-block: clamp(56px, 7vw, 96px); }
+.about-head { max-width: 46rem; }
 .about-head .label { margin-bottom: 10px; }
 .about h2 {
   font-size: clamp(1.55rem, 2.35vw, 2.05rem); font-weight: 600;
   line-height: 1.1; letter-spacing: -.03em;
 }
 .about-lede {
-  margin-top: 16px; max-width: 32ch;
-  color: var(--graphite); font-size: clamp(1.02rem, 1.3vw, 1.125rem); line-height: 1.55;
+  margin-top: 16px; max-width: 62ch;
+  color: var(--graphite); font-size: clamp(1.02rem, 1.3vw, 1.125rem); line-height: 1.6;
 }
-.principle {
-  display: grid;
-  grid-template-columns: 13.5em minmax(0, 1fr);
-  gap: 6px 24px;
-  align-items: baseline;
-  padding-block: 20px;
-  border-top: 1px solid var(--line);
+
+.approach { --m: 76px; --stroke: #c3c1cf; margin-top: clamp(40px, 5vw, 60px); }
+.approach-hint { display: none; margin-bottom: 26px; color: var(--graphite); font-size: .88rem; }
+.js .approach-hint { display: block; }
+
+.approach-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stage { position: relative; display: flex; justify-content: center; }
+.stage-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  max-width: 13rem; padding: 8px 10px 10px;
+  border: 0; border-radius: 14px; background: none;
+  color: var(--ink); font: inherit; text-align: center; cursor: pointer;
 }
-.principle:last-child { border-bottom: 1px solid var(--line); }
-.principle h3 { font-size: .8rem; font-weight: 680; letter-spacing: .06em; color: var(--ink); }
-.principle p { color: var(--graphite); font-size: .98rem; }
+.stage-marker {
+  display: grid; place-items: center; width: var(--m); height: var(--m); flex: none;
+  border: 1.5px solid var(--line); border-radius: 50%; background: var(--white);
+  color: var(--graphite); transition: border-color .2s, background-color .2s, color .2s, box-shadow .2s;
+}
+.stage-marker svg { width: 30px; height: 30px; }
+.stage-name {
+  font-size: .98rem; font-weight: 550; line-height: 1.3;
+  transition: color .2s;
+}
+.stage-btn:hover .stage-marker { border-color: var(--cobalt); color: var(--cobalt-dark); }
+.stage-btn[aria-pressed="true"] .stage-marker {
+  border: 2px solid var(--cobalt); background: var(--mist); color: var(--cobalt-dark);
+  box-shadow: 0 0 0 6px var(--chalk), 0 0 0 7.5px color-mix(in srgb, var(--cobalt) 45%, transparent);
+}
+.stage-btn[aria-pressed="true"] .stage-name { color: var(--cobalt-dark); font-weight: 650; }
+.stage-btn:focus-visible { outline: 3px solid var(--cobalt-dark); outline-offset: 2px; border-radius: 14px; }
+
+/* Connectors between markers, with a small arrowhead */
+.stage:not(:last-child)::before,
+.stage:not(:last-child)::after { content: ""; position: absolute; pointer-events: none; }
+.stage:not(:last-child)::before {
+  top: calc(8px + var(--m) / 2); height: 1.5px; background: var(--stroke);
+  left: calc(50% + var(--m) / 2 + 14px); right: calc(-50% + var(--m) / 2 + 14px);
+}
+.stage:not(:last-child)::after {
+  top: calc(8px + var(--m) / 2 - 3.5px); right: calc(-50% + var(--m) / 2 + 15px);
+  width: 8px; height: 8px; border-top: 1.5px solid var(--stroke); border-right: 1.5px solid var(--stroke);
+  transform: rotate(45deg);
+}
+
+/* Return path: iteration from the last stage back to the first */
+.approach-loop { position: relative; height: 44px; margin: 6px 12.5% 0; }
+.approach-loop-path {
+  position: absolute; inset: 0 0 auto; height: 24px;
+  border: 1.5px solid var(--stroke); border-top: 0; border-radius: 0 0 18px 18px;
+}
+.approach-loop-path::before {
+  content: ""; position: absolute; left: -5.5px; top: -1px; width: 8px; height: 8px;
+  border-left: 1.5px solid var(--stroke); border-top: 1.5px solid var(--stroke); transform: rotate(45deg);
+}
+.approach-loop-label {
+  position: absolute; left: 50%; top: 24px; transform: translate(-50%, -50%);
+  padding-inline: 14px; background: var(--chalk); white-space: nowrap;
+  color: var(--graphite); font-size: .84rem; font-weight: 550; letter-spacing: .01em;
+}
+
+/* Detail panel: every stage shares one grid cell so the height never jumps */
+.approach-panel {
+  display: grid; margin-top: 26px; padding: clamp(24px, 3.6vw, 44px);
+  border: 1px solid var(--line); border-radius: 14px; background: var(--white);
+}
+.stage-detail {
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 14px clamp(28px, 4vw, 56px); align-content: start;
+}
+.stage-detail + .stage-detail { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
+.js .stage-detail + .stage-detail { margin-top: 0; padding-top: 0; border-top: 0; }
+.js .stage-detail { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .22s, visibility 0s .22s; }
+.js .stage-detail.is-active { visibility: visible; opacity: 1; transition: opacity .22s; }
+.stage-detail-title { grid-column: 1 / -1; color: var(--cobalt); font-size: .75rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+.js .stage-detail-title {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.stage-question {
+  grid-column: 1 / -1; max-width: 44ch;
+  font-size: clamp(1.25rem, 1.9vw, 1.55rem); font-weight: 600; line-height: 1.25; letter-spacing: -.02em;
+}
+.stage-desc { color: var(--graphite); font-size: 1rem; line-height: 1.65; }
+.stage-outputs { padding-left: clamp(20px, 2.6vw, 30px); border-left: 1px solid var(--line); }
+.stage-outputs-label { margin-bottom: 6px; color: var(--cobalt); font-size: .75rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+.stage-outputs p:not(.stage-outputs-label) { font-size: .95rem; line-height: 1.6; }
+
+@media (max-width: 960px) {
+  .approach { --m: 64px; }
+  .stage-marker svg { width: 26px; height: 26px; }
+  .stage-name { font-size: .92rem; }
+}
+@media (max-width: 720px) {
+  .approach { --m: 52px; }
+  .approach-hint { margin-bottom: 16px; }
+  .approach-stages { grid-template-columns: 1fr; }
+  .stage { justify-content: flex-start; padding-bottom: 14px; }
+  .stage-btn { flex-direction: row; gap: 16px; width: 100%; max-width: none; padding: 6px; text-align: left; }
+  .stage-marker svg { width: 22px; height: 22px; }
+  .stage-name { font-size: 1rem; }
+  .stage:not(:last-child)::before {
+    top: calc(6px + var(--m) + 8px); bottom: 2px; left: calc(6px + var(--m) / 2); right: auto;
+    width: 1.5px; height: auto;
+  }
+  .stage:not(:last-child)::after {
+    top: auto; bottom: 3px; right: auto; left: calc(6px + var(--m) / 2 - 3.25px); transform: rotate(135deg);
+  }
+  .approach-loop { height: auto; margin: 2px 0 0; padding-left: 6px; }
+  .approach-loop-path { display: none; }
+  .approach-loop-label {
+    position: static; transform: none; padding: 0; background: none; white-space: normal;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .approach-loop-label::before {
+    content: "\21BB" / ""; display: grid; place-items: center; width: var(--m); flex: none;
+    color: var(--cobalt); font-size: 1.2rem;
+  }
+  .approach-panel { margin-top: 20px; padding: 22px 20px; }
+  .stage-detail { grid-template-columns: 1fr; }
+  .stage-outputs { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}
 
 /* ---------- Contact ---------- */
 .contact {
@@ -232,10 +336,6 @@ h1 {
 .contact :focus-visible { outline-color: #fff; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 960px) {
-  .about-inner { grid-template-columns: 1fr; gap: 28px; }
-  .about-lede { max-width: 46ch; }
-}
 @media (max-width: 820px) {
   .project { grid-template-columns: 1fr; gap: 24px; }
   .project .project-image { order: -1; }
@@ -243,7 +343,6 @@ h1 {
 }
 @media (max-width: 560px) {
   nav { gap: 18px; }
-  .principle { grid-template-columns: 1fr; }
   .hero-art { opacity: .22; }
 }
 @media (prefers-reduced-motion: reduce) {
