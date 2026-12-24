@@ -79,11 +79,8 @@ h2 {
 }
 .btn--primary { background: var(--navy); color: #fff; }
 .btn--primary:hover { background: var(--violet); border-color: var(--violet); }
-.text-link {
-  color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--violet);
-  text-decoration-thickness: 2px; text-underline-offset: 6px;
-}
-.text-link:hover { color: var(--violet); }
+.text-link { color: var(--violet); font-weight: 600; text-decoration: none; }
+.text-link:hover { color: var(--navy); }
 
 /* ---------- Header ---------- */
 .site-header { position: relative; z-index: 3; background: var(--off); }
@@ -103,7 +100,7 @@ nav[aria-label="Primary navigation"] .nav-contact:hover { background: var(--navy
   margin-top: 22px; font-weight: 650;
   font-size: clamp(2.5rem, 6vw, 4.9rem); line-height: 1.04; letter-spacing: -.045em; color: var(--navy);
 }
-.hero h1 .hl { color: var(--violet); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: .07em; text-underline-offset: .14em; text-decoration-skip-ink: none; }
+.hero h1 .hl { color: var(--violet); }
 .hero-lede { margin-top: 26px; max-width: 54ch; color: var(--muted); font-size: clamp(1.02rem, 1.3vw, 1.15rem); line-height: 1.65; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 34px; }
 
