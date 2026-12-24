@@ -108,11 +108,11 @@ nav[aria-label="Primary navigation"] .nav-contact:hover { background: var(--navy
 .work { background: var(--off); }
 
 /* Project features: alternating ground, image set on an offset colour block */
-.project { --ground: var(--off); --backdrop: var(--lavender); --accent: var(--violet); --muted-local: var(--muted); --line: var(--rule);
+.project { --ground: var(--off); --accent: var(--violet); --muted-local: var(--muted); --line: var(--rule);
   position: relative; overflow-x: clip; background: var(--ground); padding-block: var(--section); }
-.project--lavender { --ground: var(--lavender); --backdrop: var(--lavender-deep); --line: #D3CDE6; }
-.project--paper { --ground: var(--off); --backdrop: var(--navy); border-top: 1px solid var(--rule); }
-.project--blue { --ground: var(--blue); --backdrop: var(--blue-deep); --line: var(--rule-cool); }
+.project--lavender { --ground: var(--lavender); --line: #D3CDE6; }
+.project--paper { --ground: var(--off); border-top: 1px solid var(--rule); }
+.project--blue { --ground: var(--blue); --line: var(--rule-cool); }
 .project--navy { --ground: var(--navy); --accent: var(--gold); --muted-local: #C9D1DC; --line: rgba(255, 255, 255, .18); color: #fff; }
 
 .project-grid {
@@ -123,14 +123,7 @@ nav[aria-label="Primary navigation"] .nav-contact:hover { background: var(--navy
 .project:nth-of-type(even) .project-grid { grid-template-areas: "copy copy copy copy copy media media media media media media media" "deliv deliv deliv deliv deliv deliv deliv deliv deliv deliv deliv deliv"; }
 
 .project-media { grid-area: media; position: relative; }
-.project-media::before {
-  content: ""; position: absolute; z-index: 0; top: 10%; bottom: -8%;
-  left: -12%; right: 18%; border-radius: var(--radius);
-  background: var(--backdrop);
-}
-.project:nth-of-type(even) .project-media::before { left: 18%; right: -12%; }
-.project--navy .project-media::before { background: var(--navy-raised); }
-.project-image { position: relative; z-index: 1; display: block; overflow: hidden; border-radius: var(--radius); box-shadow: 0 24px 50px -28px rgba(20, 30, 45, .55); }
+.project-image { position: relative; z-index: 1; display: block; overflow: hidden; border-radius: var(--radius); box-shadow: 0 0 0 1px rgba(20, 30, 45, .08), 0 24px 50px -28px rgba(20, 30, 45, .55); }
 .project-image img { width: 100%; transition: transform .5s ease; }
 .project-image:hover img { transform: scale(1.02); }
 
@@ -268,7 +261,6 @@ nav[aria-label="Primary navigation"] .nav-contact:hover { background: var(--navy
   .approach-map { width: min(100%, 460px); }
   .approach-panel { margin-top: 8px; }
   .project-grid, .project:nth-of-type(even) .project-grid { grid-template-columns: 1fr; grid-template-areas: "media" "copy" "deliv"; }
-  .project-media::before, .project:nth-of-type(even) .project-media::before { left: 8%; right: -6%; top: 12%; bottom: -6%; }
   .about-copy { max-width: 640px; }
 }
 @media (max-width: 620px) {
