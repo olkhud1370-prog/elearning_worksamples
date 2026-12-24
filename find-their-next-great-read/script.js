@@ -162,7 +162,7 @@
       coaching: { default: 'Where Alex got the book doesn’t tell you anything about their reading preferences.' },
     },
     train: {
-      text: 'finished it on the train to work',
+      text: 'read most of it by the pool',
       category: null,
       coaching: { default: 'Where Alex reads doesn’t tell you what kind of book they want.' },
     },
@@ -252,7 +252,7 @@
     '. They felt like real people, you know? And there was enough mystery to keep me interested without getting too gruesome',
   ];
   const LISTEN_REPLIES = {
-    recent: ['Oh, good question. I read ', { id: 'mystery' }, ' last month that I couldn’t put down. I ', { id: 'sister' }, ', and I ', { id: 'train' }, '.'],
+    recent: ['Oh, good question. I read ', { id: 'mystery' }, ' last summer that I couldn’t put down. I ', { id: 'sister' }, ' before a trip, and I ', { id: 'train' }, '.'],
     'front-table': ['Is that the one with the bloodstained cover? ', { id: 'graphic' }, ', honestly.'],
     'what-enjoyed': {
       standard: [...REPLY_START, '. ', { id: 'violence' }, '.'],
