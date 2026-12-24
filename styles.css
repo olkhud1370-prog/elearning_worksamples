@@ -94,15 +94,15 @@ nav[aria-label="Primary navigation"] .nav-contact { padding: 8px 18px; border: 1
 nav[aria-label="Primary navigation"] .nav-contact:hover { background: var(--navy); color: #fff; }
 
 /* ---------- Hero ---------- */
-.hero { padding-block: clamp(40px, 6vw, 88px) clamp(56px, 7vw, 96px); }
-.hero-copy { max-width: 760px; }
+.hero { padding-block: clamp(28px, 4vw, 56px) clamp(40px, 5vw, 64px); }
+.hero-copy { max-width: 640px; }
 .hero h1 {
-  margin-top: 18px; font-weight: 650;
-  font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.12; letter-spacing: -.035em; color: var(--navy);
+  margin-top: 14px; font-weight: 650;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.18; letter-spacing: -.03em; color: var(--navy);
 }
 .hero h1 .hl { color: var(--violet); }
-.hero-lede { margin-top: 22px; max-width: 54ch; color: var(--muted); font-size: clamp(1.02rem, 1.3vw, 1.15rem); line-height: 1.65; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 34px; }
+.hero-lede { margin-top: 16px; max-width: 60ch; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
 
 /* ---------- Work ---------- */
 .work { background: var(--off); }
