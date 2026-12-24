@@ -190,8 +190,8 @@ h1 {
   color: var(--graphite); font-size: clamp(1.02rem, 1.3vw, 1.125rem); line-height: 1.6;
 }
 
-.approach { --m: 76px; --stroke: #c3c1cf; margin-top: clamp(40px, 5vw, 60px); }
-.approach-hint { display: none; margin-bottom: 26px; color: var(--graphite); font-size: .88rem; }
+.approach { --m: 88px; --stroke: #8f8ca3; margin-top: clamp(24px, 3vw, 32px); }
+.approach-hint { display: none; margin-bottom: 22px; color: var(--graphite); font-size: .88rem; font-weight: 550; }
 .js .approach-hint { display: block; }
 
 .approach-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -204,15 +204,15 @@ h1 {
 }
 .stage-marker {
   display: grid; place-items: center; width: var(--m); height: var(--m); flex: none;
-  border: 1.5px solid var(--line); border-radius: 50%; background: var(--white);
-  color: var(--graphite); transition: border-color .2s, background-color .2s, color .2s, box-shadow .2s;
+  border: 1.5px solid var(--stroke); border-radius: 50%; background: var(--white);
+  color: var(--navy); box-shadow: 0 1px 2px rgba(37, 38, 43, .06); transition: border-color .2s, background-color .2s, color .2s, box-shadow .2s;
 }
-.stage-marker svg { width: 30px; height: 30px; }
+.stage-marker svg { width: 38px; height: 38px; }
 .stage-name {
   font-size: .98rem; font-weight: 550; line-height: 1.3;
   transition: color .2s;
 }
-.stage-btn:hover .stage-marker { border-color: var(--cobalt); color: var(--cobalt-dark); }
+.stage-btn:hover .stage-marker { border-color: var(--cobalt); color: var(--cobalt-dark); background: var(--chalk); }
 .stage-btn[aria-pressed="true"] .stage-marker {
   border: 2px solid var(--cobalt); background: var(--mist); color: var(--cobalt-dark);
   box-shadow: 0 0 0 6px var(--chalk), 0 0 0 7.5px color-mix(in srgb, var(--cobalt) 45%, transparent);
@@ -276,17 +276,17 @@ h1 {
 .stage-outputs p:not(.stage-outputs-label) { font-size: .95rem; line-height: 1.6; }
 
 @media (max-width: 960px) {
-  .approach { --m: 64px; }
-  .stage-marker svg { width: 26px; height: 26px; }
+  .approach { --m: 76px; }
+  .stage-marker svg { width: 34px; height: 34px; }
   .stage-name { font-size: .92rem; }
 }
 @media (max-width: 720px) {
-  .approach { --m: 52px; }
+  .approach { --m: 60px; }
   .approach-hint { margin-bottom: 16px; }
   .approach-stages { grid-template-columns: 1fr; }
   .stage { justify-content: flex-start; padding-bottom: 14px; }
   .stage-btn { flex-direction: row; gap: 16px; width: 100%; max-width: none; padding: 6px; text-align: left; }
-  .stage-marker svg { width: 22px; height: 22px; }
+  .stage-marker svg { width: 28px; height: 28px; }
   .stage-name { font-size: 1rem; }
   .stage:not(:last-child)::before {
     top: calc(6px + var(--m) + 8px); bottom: 2px; left: calc(6px + var(--m) / 2); right: auto;
@@ -306,6 +306,9 @@ h1 {
     color: var(--cobalt); font-size: 1.2rem;
   }
   .approach-panel { margin-top: 20px; padding: 22px 20px; }
+  .js .stage { display: block; }
+  .js .stage .approach-panel { margin: 10px 0 4px calc(6px + var(--m) / 2 + 16px); }
+  .js .stage-detail:not(.is-active) { display: none; }
   .stage-detail { grid-template-columns: 1fr; }
   .stage-outputs { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--line); }
 }
