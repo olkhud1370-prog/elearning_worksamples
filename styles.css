@@ -111,7 +111,7 @@ nav[aria-label="Primary navigation"] .nav-contact:hover { background: var(--navy
 .project { --ground: var(--off); --backdrop: var(--lavender); --accent: var(--violet); --muted-local: var(--muted); --line: var(--rule);
   position: relative; overflow-x: clip; background: var(--ground); padding-block: var(--section); }
 .project--lavender { --ground: var(--lavender); --backdrop: var(--lavender-deep); --line: #D3CDE6; }
-.project--light { --ground: var(--off); --backdrop: var(--lavender); }
+.project--paper { --ground: var(--off); --backdrop: var(--navy); border-top: 1px solid var(--rule); }
 .project--blue { --ground: var(--blue); --backdrop: var(--blue-deep); --line: var(--rule-cool); }
 .project--navy { --ground: var(--navy); --accent: var(--gold); --muted-local: #C9D1DC; --line: rgba(255, 255, 255, .18); color: #fff; }
 
