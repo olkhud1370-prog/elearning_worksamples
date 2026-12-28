@@ -1,5 +1,7 @@
 # Before You Prompt
 
+Starting a new working session? Read `HANDOFF.md` first. Briefs are in `docs/briefs/`; QA scripts are in `video-source/tools/qa/`.
+
 A microlearning prototype on protecting sensitive information when using
 generative AI. A narrated motion-graphics video is followed by two knowledge
 checks and an independent prompt revision activity. All people, accounts and
