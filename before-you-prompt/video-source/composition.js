@@ -446,10 +446,12 @@
 
   function renderAt(t) {
     /* Scene 1: opening photo and title */
-    // title slide: music only; everything cuts to the laptop shot as narration starts
-    var coverOn = t < C.intro_end - 0.001;
+    // title slide: music, then the first lines of narration. The title never
+    // fades; the whole slide cuts to the laptop shot at "You gather".
+    var COVER_CUT = C.s1_gather - 0.1;
+    var coverOn = t < COVER_CUT;
     fade($('photo1'), coverOn ? 1 : 0);
-    $('photo1').firstElementChild.style.transform = 'scale(' + (1.06 - 0.06 * easeOut(prog(t, 0, C.intro_end + 0.5))).toFixed(5) + ')';
+    $('photo1').firstElementChild.style.transform = 'scale(' + (1.06 - 0.06 * easeOut(prog(t, 0, COVER_CUT + 0.5))).toFixed(5) + ')';
     $('stage').style.background = bgAt(t, BG_KEYS);
     fade($('cover'), coverOn ? 1 : 0);
     show($('title'), t, 0.05, coverOn ? null : 0, { inDur: 0.35, rise: 14 });
@@ -460,7 +462,7 @@
     var p2 = (coverOn ? 0 : 1) * outP(t, z0 + 0.42, 0.3);
     fade($('photo2'), p2);
     var zoom = easeInOut(prog(t, z0, 0.72));
-    var drift = 1 + 0.025 * prog(t, C.intro_end, z0 - C.intro_end);
+    var drift = 1 + 0.025 * prog(t, COVER_CUT, z0 - COVER_CUT);
     $('photo2Inner').style.transform = 'scale(' + (drift * lerp(1, 2.35, zoom)).toFixed(5) + ')';
     var scr = $('screen');
     scr.style.opacity = inP(t, C.s1_put_together, 0.45).toFixed(4);
