@@ -208,6 +208,11 @@ svg { display: block; }
 #endInner { position: absolute; left: 200px; top: 50%; width: 1240px; transform: translateY(-50%); }
 #endTitle::before { content: ""; display: block; width: 72px; height: 6px; border-radius: 3px; background: var(--sky); margin-bottom: 44px; }
 #endTitle { font-size: var(--fs-cover); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
+/* same document and pencil as the earlier screens, in the navy palette */
+#endIcon { position: absolute; left: 1370px; top: 50%; width: 350px; height: 420px; margin-top: -210px; }
+#endIcon .pg-sheet, #endIcon .pg-pen { fill: #26415A; stroke: var(--sky); }
+#endIcon .pg-line, #endIcon .pg-mark2 { stroke: var(--sky); }
+#endIcon .pg-fill { fill: rgba(169, 198, 242, .38); }
 #endText { margin-top: 34px; font-size: 40px; font-weight: 500; line-height: 1.4; color: var(--on-navy-2); max-width: 1040px; }
 
 /* Preview controls */

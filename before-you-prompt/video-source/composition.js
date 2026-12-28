@@ -605,6 +605,7 @@
     fade($('endCard'), ec);
     show($('endTitle'), t, END + 0.45, null, { inDur: 0.6, rise: 20 });
     show($('endText'), t, END + 0.75, null, { inDur: 0.6, rise: 20 });
+    show($('endIcon'), t, END + 0.75, null, { inDur: 0.6, rise: 20 });
   }
 
   /* ---------- Boot ---------- */
