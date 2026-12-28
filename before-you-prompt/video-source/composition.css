@@ -172,13 +172,13 @@ svg { display: block; }
 .pg-pen { fill: #fff; stroke: var(--cobalt); stroke-width: 5; stroke-linejoin: round; }
 .pg-mark2 { stroke: var(--cobalt); stroke-width: 5; }
 
-/* ---------- Scene 9: two-step process (soft white) ---------- */
-.pcol { position: absolute; top: 236px; width: 720px; text-align: center; }
-#st1 { left: 160px; } #st2 { left: 1040px; }
-.pfig { width: 310px; height: 372px; margin: 0 auto; }
-.pcol p { margin-top: 48px; font-size: var(--fs-body); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
-.plink { position: absolute; left: 850px; top: 398px; width: 220px; height: 48px; color: var(--cobalt); }
-.plink i { position: absolute; left: 0; top: 22px; height: 4px; width: 200px; border-radius: 2px; background: currentColor; transform-origin: 0 50%; }
+/* ---------- Scene 9: two-step process (deep navy, boxes joined by an arrow) ---------- */
+.pcol { position: absolute; top: 230px; width: 700px; height: 620px; padding-top: 64px; text-align: center; border-radius: 28px; background: rgba(255, 255, 255, .055); border: 2px solid rgba(255, 255, 255, .12); color: var(--on-navy); }
+#st1 { left: 200px; } #st2 { left: 1020px; }
+.pfig { width: 250px; height: 300px; margin: 0 auto; }
+.pcol p { margin-top: 40px; font-size: var(--fs-body); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+.plink { position: absolute; left: 920px; top: 516px; width: 80px; height: 48px; color: var(--sky); }
+.plink i { position: absolute; left: 0; top: 22px; height: 4px; width: 68px; border-radius: 2px; background: currentColor; transform-origin: 0 50%; }
 .plink svg { position: absolute; right: -6px; top: 0; width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Scene 9: everyday tasks (deep navy, boxes as on the two-question screen) ---------- */
@@ -210,10 +210,12 @@ svg { display: block; }
 #endTitle { font-size: var(--fs-cover); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
 /* same document and pencil as the earlier screens, in the navy palette */
 #endIcon { position: absolute; left: 1370px; top: 50%; width: 350px; height: 420px; margin-top: -210px; }
+#stepsScene .pg-badge { fill: var(--sky); stroke: #26415A; }
+#stepsScene .pg-mark { stroke: var(--navy); }
 #endIcon .pg-head, #tasksScene .pg-head, #tasksScene .pg-dot { fill: var(--sky); }
-#tasksScene .pg-sheet, #tasksScene .pg-pen, #endIcon .pg-sheet, #endIcon .pg-pen { fill: #26415A; stroke: var(--sky); }
-#tasksScene .pg-line, #tasksScene .pg-mark2, #endIcon .pg-line, #endIcon .pg-mark2 { stroke: var(--sky); }
-#tasksScene .pg-fill, #endIcon .pg-fill { fill: rgba(169, 198, 242, .38); }
+#stepsScene .pg-sheet, #tasksScene .pg-sheet, #stepsScene .pg-pen, #tasksScene .pg-pen, #endIcon .pg-sheet, #endIcon .pg-pen { fill: #26415A; stroke: var(--sky); }
+#stepsScene .pg-line, #tasksScene .pg-line, #stepsScene .pg-mark2, #tasksScene .pg-mark2, #endIcon .pg-line, #endIcon .pg-mark2 { stroke: var(--sky); }
+#stepsScene .pg-fill, #tasksScene .pg-fill, #endIcon .pg-fill { fill: rgba(169, 198, 242, .38); }
 #endText { margin-top: 34px; font-size: 40px; font-weight: 500; line-height: 1.4; color: var(--on-navy-2); max-width: 1040px; }
 
 /* Preview controls */

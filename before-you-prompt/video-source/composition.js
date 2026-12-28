@@ -423,6 +423,23 @@
     show($('tagUnneeded'), t, F.drop + 0.3, null, { rise: 8 });
   }
 
+  // Boxed items on navy: all arrive dimmed from `start`; each lights up at its
+  // mark and hands the emphasis on at the next one (marks has one extra, the end).
+  function drawBoxes(t, ids, start, marks) {
+    ids.forEach(function (id, i) {
+      var box = $(id), pin = inP(t, start + i * 0.12, 0.45);
+      fade(box, pin, 'translateY(' + ((1 - pin) * 16).toFixed(2) + 'px)');
+      var lit = inP(t, marks[i] - 0.1, 0.4);
+      var em = lit * outP(t, marks[i + 1] - 0.1, 0.45);
+      box.style.borderColor = rgba(SKY, 0.12 + 0.6 * em);
+      box.style.background = 'rgba(255,255,255,' + (0.055 + 0.04 * em).toFixed(3) + ')';
+      box.firstElementChild.style.opacity = (0.5 + 0.5 * lit).toFixed(3);
+      var p = box.querySelector('p');
+      p.style.opacity = (0.6 + 0.4 * lit).toFixed(3);
+      p.style.fontWeight = Math.round(600 + 200 * em);
+    });
+  }
+
   /* ---------- Scene backgrounds ---------- */
   // Each scene change crossfades content and background together (0.5 s),
   // so no frame shows an empty intermediate background.
@@ -445,7 +462,7 @@
   var TASKS = [STEPS[1] + 0.05, C.s10_before - 0.8];
   var CLOSING = TASKS[1] + 0.05;
   var END = C.end_card;
-  var BG_KEYS = [[QUESTIONS[0], 'navy'], [POLICY[0], 'mist'], [EDITOR_B[0], 'white'], [TASKS[0], 'navy']];
+  var BG_KEYS = [[QUESTIONS[0], 'navy'], [POLICY[0], 'mist'], [EDITOR_B[0], 'white'], [STEPS[0], 'navy']];
 
   function renderAt(t) {
     /* Scene 1: opening photo and title */
@@ -558,34 +575,22 @@
       drawFilter(t);
     } else fade($('questionScene'), 0);
 
-    /* Scene 9: after the draft (soft white) */
+    /* Scene 9: after the draft (deep navy). Both boxes arrive together; each
+       one lights up as it is named, with the arrow drawn between them. */
     if (t > STEPS[0] - 0.1 && t < STEPS[1] + 0.6) {
-      fade($('stepsScene'), outP(t, STEPS[1], 0.28));  // clear before the boxes arrive
-      show($('st1'), t, STEPS[0] + 0.1, null, { inDur: 0.55, rise: 20 });
+      fade($('stepsScene'), outP(t, STEPS[1], 0.28));  // clear before the next boxes arrive
+      drawBoxes(t, ['st1', 'st2'], STEPS[0] + 0.24, [C.s9_review, C.s9_add, C.s9_add_end + 0.6]);
       var lk = easeInOut(prog(t, C.s9_add - 0.55, 0.5));
       $('stLink').style.visibility = lk > 0 ? 'visible' : 'hidden';
       $('stLink').querySelector('i').style.transform = 'scaleX(' + lk.toFixed(4) + ')';
       $('stLink').querySelector('svg').style.opacity = clamp((lk - 0.7) / 0.3).toFixed(3);
-      show($('st2'), t, C.s9_add - 0.1, null, { inDur: 0.55, rise: 20 });
     } else fade($('stepsScene'), 0);
 
-    /* Scene 9: everyday tasks (deep navy). All three boxes arrive together on
-       "The same approach applies"; each one lights up as it is named. */
+    /* Scene 9: everyday tasks (deep navy), from "The same approach applies" */
     if (t > TASKS[0] - 0.1 && t < TASKS[1] + 0.6) {
       fade($('tasksScene'), outP(t, TASKS[1], 0.45));
-      var marks = [C.s9_drafting, C.s9_summarizing, C.s9_preparing, C.s9_preparing_end + 0.35];
-      ['tk1', 'tk2', 'tk3'].forEach(function (id, i) {
-        var box = $(id), pin = inP(t, TASKS[0] + 0.24 + i * 0.12, 0.45);
-        fade(box, pin, 'translateY(' + ((1 - pin) * 16).toFixed(2) + 'px)');
-        var lit = inP(t, marks[i] - 0.1, 0.4);
-        var em = lit * outP(t, marks[i + 1] - 0.1, 0.45);
-        box.style.borderColor = rgba(SKY, 0.12 + 0.6 * em);
-        box.style.background = 'rgba(255,255,255,' + (0.055 + 0.04 * em).toFixed(3) + ')';
-        box.querySelector('.tfig').style.opacity = (0.5 + 0.5 * lit).toFixed(3);
-        var p = box.querySelector('p');
-        p.style.opacity = (0.6 + 0.4 * lit).toFixed(3);
-        p.style.fontWeight = Math.round(600 + 200 * em);
-      });
+      drawBoxes(t, ['tk1', 'tk2', 'tk3'], TASKS[0] + 0.24,
+        [C.s9_drafting, C.s9_summarizing, C.s9_preparing, C.s9_preparing_end + 0.35]);
     } else fade($('tasksScene'), 0);
 
     /* Scene 10: closing split screen (deep navy panel, photograph right) */
