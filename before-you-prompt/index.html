@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before You Prompt: Protecting sensitive information when using AI</title>
+<meta name="description" content="A microlearning prototype on revising AI prompts so restricted information is not shared.">
+<link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <p class="course-title">Before You Prompt</p>
+    <p class="progress" id="progress" aria-live="polite"></p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- Screen 1: video -->
+  <section class="screen" id="screen-video" data-step="1" aria-labelledby="h-video">
+    <p class="kicker">Watch</p>
+    <h1 id="h-video" tabindex="-1">Protecting sensitive information when using AI</h1>
+    <p class="lede">Follow a worked example of revising an AI prompt under a fictional organization policy. The video is about 3 minutes 40 seconds long and has narration.</p>
+    <figure class="player">
+      <video id="video" controls playsinline preload="metadata" poster="media/poster.jpg">
+        <source src="media/before-you-prompt.mp4" type="video/mp4">
+        <track id="track" kind="captions" src="media/captions.vtt" srclang="en" label="English" default>
+        Your browser cannot play this video. <a href="media/before-you-prompt.mp4">Download the MP4</a>.
+      </video>
+      <div class="caption-region" id="captionRegion" aria-hidden="true"></div>
+    </figure>
+    <div class="player-tools">
+      <button type="button" class="btn btn--quiet" id="captionToggle" aria-pressed="true">Captions on</button>
+      <a class="text-link" href="transcript.html">Read the descriptive transcript</a>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn--primary" data-go="kc1">Continue to practice</button>
+    </div>
+  </section>
+
+  <!-- Screen 2: knowledge check 1 -->
+  <section class="screen" id="screen-kc1" data-step="2" aria-labelledby="h-kc1" hidden>
+    <p class="kicker">Knowledge check 1 of 2</p>
+    <h1 id="h-kc1" tabindex="-1">Permission</h1>
+    <form class="check" data-check="kc1" novalidate>
+      <fieldset>
+        <legend>Your organization has approved an AI tool for drafting customer emails. You want to include a customer's account number so the draft feels more personalized. Under the policy in the video, what should you do?</legend>
+        <label class="choice"><input type="radio" name="kc1" value="a"><span><b>A.</b> Include it because the AI tool is approved.</span></label>
+        <label class="choice"><input type="radio" name="kc1" value="b"><span><b>B.</b> Remove it and add any necessary account details only in your organization's approved systems.</span></label>
+        <label class="choice"><input type="radio" name="kc1" value="c"><span><b>C.</b> Include it if you ask the tool not to retain the information.</span></label>
+      </fieldset>
+      <div class="feedback" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button type="button" class="btn btn--quiet" data-go="video">Back</button>
+        <button type="submit" class="btn btn--primary">Check answer</button>
+        <button type="button" class="btn btn--primary" data-go="kc2" data-next hidden>Next</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Screen 3: knowledge check 2 -->
+  <section class="screen" id="screen-kc2" data-step="3" aria-labelledby="h-kc2" hidden>
+    <p class="kicker">Knowledge check 2 of 2</p>
+    <h1 id="h-kc2" tabindex="-1">Preserve useful context</h1>
+    <form class="check" data-check="kc2" novalidate>
+      <fieldset>
+        <legend>You need to explain a three-business-day order delay. The exact reason is a confidential contract dispute. Which prompt instruction best preserves useful context under the scenario's policy?</legend>
+        <label class="choice"><input type="radio" name="kc2" value="a"><span><b>A.</b> Explain a three-business-day delay caused by a confidential contract dispute.</span></label>
+        <label class="choice"><input type="radio" name="kc2" value="b"><span><b>B.</b> Write an email about a delay without mentioning its length or any context.</span></label>
+        <label class="choice"><input type="radio" name="kc2" value="c"><span><b>C.</b> Explain a three-business-day delay due to supply delays, without mentioning the confidential contract dispute.</span></label>
+      </fieldset>
+      <div class="feedback" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button type="button" class="btn btn--quiet" data-go="kc1">Back</button>
+        <button type="submit" class="btn btn--primary">Check answer</button>
+        <button type="button" class="btn btn--primary" data-go="revise" data-next hidden>Next</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Screen 4: independent prompt revision -->
+  <section class="screen" id="screen-revise" data-step="4" aria-labelledby="h-revise" hidden>
+    <p class="kicker">Practice</p>
+    <h1 id="h-revise" tabindex="-1">Revise a prompt</h1>
+
+    <div class="policy-note">
+      <p class="note-label">Scenario policy <span>Fictional</span></p>
+      <p>Approved AI can draft customer communications. Identifiable customer records, individual customer histories and confidential contract information are prohibited. Permitted generalized, non-identifying context may be used.</p>
+    </div>
+
+    <p>A customer service employee needs to draft an email about a service appointment that must be moved by two business days. Review this fictional draft prompt:</p>
+    <blockquote class="prompt" id="draftPrompt">Write a courteous email to Jordan Lee, account number 63014, explaining that their service appointment must be rescheduled by two business days because of a confidential subcontractor pricing dispute. The customer complained about a previous rescheduling. Apologize for the inconvenience and provide a reassuring tone.</blockquote>
+
+    <form id="reviseForm" novalidate>
+      <label for="revision" class="field-label">Your revised prompt</label>
+      <p class="field-hint" id="revisionHint">Revise the prompt so it follows the scenario policy while retaining enough context for a useful draft. Use only the fictional example, not real information. Your text stays in this browser and is not sent anywhere.</p>
+      <textarea id="revision" rows="6" aria-describedby="revisionHint"></textarea>
+      <div class="actions">
+        <button type="button" class="btn btn--quiet" data-go="kc2">Back</button>
+        <button type="submit" class="btn btn--primary" id="compareBtn" disabled>Submit and compare</button>
+      </div>
+    </form>
+
+    <div class="compare" id="compare" hidden>
+      <h2 id="h-compare" tabindex="-1">Compare your revision</h2>
+      <p>Your revision stays above, so you can keep editing it. Alternative wording is expected. Check your version against the criteria rather than the exact text.</p>
+      <div class="compare-grid">
+        <div>
+          <p class="note-label">One possible revision</p>
+          <blockquote class="prompt prompt--model">Draft a courteous customer email explaining that a service appointment must be moved by two business days due to service scheduling delays. Apologize for any inconvenience and use a reassuring tone. Use a placeholder for the customer's name.</blockquote>
+        </div>
+        <fieldset class="selfcheck">
+          <legend class="note-label">Self-check</legend>
+          <label><input type="checkbox" name="sc"> I removed the account number and replaced the customer name with a placeholder or generic reference.</label>
+          <label><input type="checkbox" name="sc"> I removed the confidential pricing dispute and used permitted general context if useful.</label>
+          <label><input type="checkbox" name="sc"> I omitted individual complaint history while retaining appropriate tone guidance.</label>
+          <label><input type="checkbox" name="sc"> I kept the two-business-day timing, task, apology and desired tone.</label>
+        </fieldset>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn--primary" data-go="done">Finish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 5: completion -->
+  <section class="screen" id="screen-done" data-step="5" aria-labelledby="h-done" hidden>
+    <p class="kicker">Complete</p>
+    <h1 id="h-done" tabindex="-1">You've finished this practice</h1>
+    <p class="lede">Before you submit a prompt, use the same approach:</p>
+    <ol class="recap">
+      <li>Check what your organization permits you to share.</li>
+      <li>Keep permitted, relevant details.</li>
+      <li>Remove unnecessary details.</li>
+      <li>Generalize or replace only where permitted.</li>
+    </ol>
+    <p class="small">This prototype uses a fictional policy. Finishing it does not represent a formal certification or a measure of proficiency.</p>
+    <div class="actions">
+      <button type="button" class="btn btn--quiet" data-go="video">Watch the video again</button>
+      <button type="button" class="btn btn--quiet" id="restart">Start again</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>Prototype for review. All people, accounts and policies are fictional.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

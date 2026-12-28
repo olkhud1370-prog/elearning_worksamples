@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descriptive transcript: Before You Prompt</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  .transcript h2 { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--rule); font-size: 1.2rem; }
+  .transcript p { margin-top: 12px; max-width: 68ch; }
+  .vis { color: var(--muted); }
+  .vis b { color: var(--navy); font-weight: 650; }
+  .transcript .prompt { margin-top: 12px; max-width: 68ch; }
+  .transcript ul { margin-top: 10px; padding-left: 1.3em; }
+</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap masthead-inner"><p class="course-title">Before You Prompt</p><a class="text-link" href="index.html">Back to the course</a></div></header>
+<main class="wrap transcript">
+  <p class="kicker">Descriptive transcript</p>
+  <h1>Protecting sensitive information when using AI</h1>
+  <p class="lede">Narration is shown as plain text. Visual descriptions and on-screen text that is not read aloud are marked <b>On screen</b>. All people, accounts and policies are fictional.</p>
+
+  <h2>1. Opening</h2>
+  <p class="vis"><b>On screen:</b> A bright office. An employee works at a laptop. Title: "Before You Prompt." Subtitle: "Protecting sensitive information when using AI."</p>
+  <p>You need to write an email to a customer about a delayed order. To save some time, you decide to use generative AI to prepare a draft.</p>
+  <p class="vis"><b>On screen:</b> An over-the-shoulder view of the laptop. A simple prompt layout appears on the screen, and the view moves into a prompt editor.</p>
+  <p>You gather the relevant details from your internal records and put together a prompt.</p>
+
+  <h2>2. Examine the original prompt</h2>
+  <p>Before you hit submit, though, it's worth taking a closer look. Even a routine workplace task can involve information that isn't permitted to be shared with an AI tool.</p>
+  <p>Let's look at an example.</p>
+  <p class="vis"><b>On screen:</b> Heading "Original prompt." The prompt editor, labelled "Fictional example," shows:</p>
+  <blockquote class="prompt">Write a professional email to Sarah Mitchell, account number 78421, informing her that her order will be delayed by three business days due to a confidential supplier contract dispute. This is her third delivery delay. Acknowledge her frustration and maintain an empathetic, reassuring tone.</blockquote>
+  <p>At first glance, this is a well-constructed prompt. It provides context, specifies the task, and describes the desired tone.</p>
+  <p class="vis"><b>On screen:</b> Labels appear as each is spoken: "Context" on "informing her that her order will be delayed by three business days," "Task" on "Write a professional email," and "Tone" on "maintain an empathetic, reassuring tone."</p>
+  <p>But it also contains several pieces of sensitive information.</p>
+  <p class="vis"><b>On screen:</b> Dashed markers appear: "Customer identity" on "Sarah Mitchell, account number 78421," "Confidential detail" on "a confidential supplier contract dispute," and "Customer history" on "This is her third delivery delay."</p>
+
+  <h2>3. The scenario's information boundaries</h2>
+  <p class="vis"><b>On screen:</b> "Scenario policy. Fictional example." Heading: "What this organization's policy says." Two panels, "Permitted" and "Not permitted," fill in as each item is spoken.</p>
+  <p>In this scenario, your organization allows you to use an approved AI tool to draft customer communications. However, its policy prohibits sharing identifiable customer records, individual customer histories, and confidential contract information with the tool. Generalized, non-identifying business context is permitted.</p>
+  <p class="vis"><b>On screen:</b> Permitted: "Using an approved AI tool to draft customer communications" and "Generalized, non-identifying business context." Not permitted: "Identifiable customer records," "Individual customer histories," and "Confidential contract information." The generalized context item is emphasized.</p>
+
+  <h2>4. Two guiding questions</h2>
+  <p>So, how can we revise this prompt without compromising the quality of the response?</p>
+  <p>Start by reviewing the information in your prompt and asking two questions.</p>
+  <p class="vis"><b>On screen:</b> "Before you revise. Ask two questions."</p>
+  <p>Am I permitted to share this information with the AI tool?</p>
+  <p>And what information does the tool actually need to complete the task?</p>
+  <p class="vis"><b>On screen:</b> 1. "Am I permitted to share this information with the AI tool?" 2. "What information does the tool actually need to complete the task?"</p>
+  <p>Let's apply these questions to our example.</p>
+
+  <h2>5. Customer identity</h2>
+  <p class="vis"><b>On screen:</b> The original prompt returns. Heading: "Revising: Customer identity."</p>
+  <p>First, consider the customer's name and account number. Neither is needed to draft the email. We can remove the account number and replace the customer's name with a placeholder.</p>
+  <p class="vis"><b>On screen:</b> "Sarah Mitchell" and "account number 78421" are shaded and labelled "Restricted." The account number is labelled "Remove" and disappears. The name is labelled "Replace," changes to "a customer," and the sentence "Use a placeholder for the customer's name." is added, labelled "Placeholder."</p>
+
+  <h2>6. Confidential cause</h2>
+  <p class="vis"><b>On screen:</b> Heading: "Revising: Reason for the delay."</p>
+  <p>Next, look at the reason for the delay. The confidential contract dispute cannot be shared, but some context about the delay is useful. We can replace the specific reason with a more general description, such as supply delays.</p>
+  <p class="vis"><b>On screen:</b> "a confidential supplier contract dispute" is labelled "Restricted," then changes to "supply delays," labelled "Generalize (when permitted)."</p>
+
+  <h2>7. Individual history</h2>
+  <p class="vis"><b>On screen:</b> Heading: "Revising: Customer history."</p>
+  <p>Now consider the customer's previous delivery delays. This information helps explain why an empathetic tone is important, but the individual customer's history cannot be shared. Instead, we can communicate the desired approach directly by asking the AI to acknowledge any inconvenience or potential frustration.</p>
+  <p class="vis"><b>On screen:</b> "This is her third delivery delay." is labelled "Individual history," then "Remove," and is removed. "Acknowledge her frustration" changes to "Acknowledge any inconvenience or potential frustration," labelled "Replace personal history with tone guidance."</p>
+
+  <h2>8. Preserve useful context</h2>
+  <p class="vis"><b>On screen:</b> Heading: "Revising: Useful details to keep."</p>
+  <p>Finally, the three-business-day delay and the requested tone are both permitted and relevant to the task. We can keep those details.</p>
+  <p class="vis"><b>On screen:</b> "three business days," "professional" and "empathetic, reassuring tone" are labelled "Keep." The wording then settles into the revised prompt: "Write" becomes "Draft," "her" becomes "them" and "their," and "maintain" becomes "use."</p>
+
+  <h2>9. Revised prompt</h2>
+  <p>Take a look at our revised prompt.</p>
+  <p class="vis"><b>On screen:</b> Heading "Revised prompt." The editor shows:</p>
+  <blockquote class="prompt prompt--model">Draft a professional email to a customer informing them that their order will be delayed by three business days due to supply delays. Acknowledge any inconvenience or potential frustration and use an empathetic, reassuring tone. Use a placeholder for the customer's name.</blockquote>
+  <p>We've kept the information that makes the prompt effective while removing or replacing the sensitive details that cannot be shared.</p>
+  <p class="vis"><b>On screen:</b> "Draft a professional email," "three business days" and "empathetic, reassuring tone" are labelled "Kept." Below the prompt: "Removed or replaced: Customer name and account number. Confidential contract dispute. Individual delivery history."</p>
+  <p>Once the draft is generated, you can review it for accuracy and add the necessary customer-specific details within your organization's approved systems.</p>
+  <p class="vis"><b>On screen:</b> "After the draft is generated." 1. "Review the draft." 2. "Add customer-specific details in approved systems."</p>
+  <p>The same approach applies to many everyday tasks, whether you're drafting communications, summarizing information, or preparing documents.</p>
+  <p class="vis"><b>On screen:</b> "The same approach applies to everyday tasks." Three items appear as spoken: "Drafting communications," "Summarizing information," "Preparing documents."</p>
+
+  <h2>10. Transfer to practice</h2>
+  <p class="vis"><b>On screen:</b> The employee at her desk, with text on the right: "Before you submit a prompt."</p>
+  <p>Before submitting a prompt, check what your organization permits you to share. Retain the relevant, permitted information, remove unnecessary details, and use generalizations or placeholders where appropriate and permitted.</p>
+  <p class="vis"><b>On screen:</b> A list builds as each step is spoken: "Check permission," "Keep permitted, relevant details," "Remove unnecessary details," "Generalize or replace only where permitted."</p>
+  <p>Effective prompting isn't about providing as much information as possible. It's about providing the right information, within the right boundaries.</p>
+  <p class="vis"><b>On screen:</b> "The right information. Within the right boundaries."</p>
+  <p>Now, let's put that approach into practice.</p>
+  <p class="vis"><b>On screen:</b> End frame: "Put it into practice."</p>
+</main>
+<footer class="foot wrap"><p>Prototype for review. All people, accounts and policies are fictional.</p></footer>
+</body>
+</html>

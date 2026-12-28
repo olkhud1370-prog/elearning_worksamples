@@ -1,0 +1,23 @@
+You need to write an email to a customer about a delayed order. To save some time, you decide to use generative AI to prepare a draft.
+You gather the relevant details from your internal records and put together a prompt.
+Before you hit submit, though, it's worth taking a closer look. Even a routine workplace task can involve information that isn't permitted to be shared with an AI tool.
+Let's look at an example.
+At first glance, this is a well-constructed prompt. It provides context, specifies the task, and describes the desired tone.
+But it also contains several pieces of sensitive information.
+In this scenario, your organization allows you to use an approved AI tool to draft customer communications. However, its policy prohibits sharing identifiable customer records, individual customer histories, and confidential contract information with the tool. Generalized, non-identifying business context is permitted.
+So, how can we revise this prompt without compromising the quality of the response?
+Start by reviewing the information in your prompt and asking two questions.
+Am I permitted to share this information with the AI tool?
+And what information does the tool actually need to complete the task?
+Let's apply these questions to our example.
+First, consider the customer's name and account number. Neither is needed to draft the email. We can remove the account number and replace the customer's name with a placeholder.
+Next, look at the reason for the delay. The confidential contract dispute cannot be shared, but some context about the delay is useful. We can replace the specific reason with a more general description, such as supply delays.
+Now consider the customer's previous delivery delays. This information helps explain why an empathetic tone is important, but the individual customer's history cannot be shared. Instead, we can communicate the desired approach directly by asking the AI to acknowledge any inconvenience or potential frustration.
+Finally, the three-business-day delay and the requested tone are both permitted and relevant to the task. We can keep those details.
+Take a look at our revised prompt.
+We've kept the information that makes the prompt effective while removing or replacing the sensitive details that cannot be shared.
+Once the draft is generated, you can review it for accuracy and add the necessary customer-specific details within your organization's approved systems.
+The same approach applies to many everyday tasks, whether you're drafting communications, summarizing information, or preparing documents.
+Before submitting a prompt, check what your organization permits you to share. Retain the relevant, permitted information, remove unnecessary details, and use generalizations or placeholders where appropriate and permitted.
+Effective prompting isn't about providing as much information as possible. It's about providing the right information, within the right boundaries.
+Now, let's put that approach into practice.
