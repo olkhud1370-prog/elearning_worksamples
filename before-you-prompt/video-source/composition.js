@@ -352,12 +352,6 @@
   var MIST = [223, 236, 244], CORAL = [240, 167, 153], CORAL_FILL = [243, 196, 187],
       MINT = [142, 215, 182], MINT_FILL = [191, 232, 212], SKY = [169, 198, 242];
   function mix(a, b, p) { return [lerp(a[0], b[0], p), lerp(a[1], b[1], p), lerp(a[2], b[2], p)].map(Math.round); }
-  // Question emphasis: grow, then settle back to normal size (0.9 s).
-  function pulse(t, s, amount) {
-    var p = prog(t, s, 0.9);
-    var k = p < 0.4 ? easeInOut(p / 0.4) : 1 - easeInOut((p - 0.4) / 0.6);
-    return 1 + amount * k;
-  }
   function drawFilter(t) {
     show($('fcDraft'), t, F.start, null, { rise: 14 });
     ['fcPerm', 'fcRel', 'fcOut'].forEach(function (id, i) {
@@ -367,10 +361,10 @@
       var label = col.querySelector('.flabel'), q = col.querySelector('.fq'), card = col.querySelector('.fcard');
       if (i < 2) {
         // stage label is visible with the panel; the question is revealed as it is spoken
-        // and pops once, on "permitted" and on "what information"
-        q.style.transformOrigin = 'left center';
-        show(q, t, at - 0.05, null, { rise: 16, inDur: 0.55,
-          extra: ' scale(' + pulse(t, at + [0.4, 0.7][i], 0.1).toFixed(4) + ')' });
+        // and turns bold, on "permitted" and on "what information", until it has been asked
+        show(q, t, at - 0.05, null, { rise: 16, inDur: 0.55 });
+        var bold = inP(t, at + [0.2, 0.6][i], 0.4) * outP(t, i === 0 ? F.q2 : F.out, 0.5);
+        q.style.fontWeight = Math.round(600 + 200 * bold);
         var active = i === 0 ? inP(t, F.q1, 0.4) * outP(t, F.q2, 0.5) : inP(t, F.q2, 0.4) * outP(t, F.out, 0.5);
         card.style.borderColor = rgba(SKY, 0.12 + 0.6 * active);
         card.style.background = 'rgba(255,255,255,' + (0.055 + 0.04 * active).toFixed(3) + ')';
