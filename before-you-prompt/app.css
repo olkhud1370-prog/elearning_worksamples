@@ -65,6 +65,8 @@ h2 { font-size: 1.4rem; letter-spacing: -0.01em; }
 .btn--primary { background: var(--cobalt); color: #fff; }
 .btn--primary:hover { background: var(--cobalt-dark); }
 .btn--primary:disabled { background: #9AABC4; cursor: not-allowed; }
+.ended-note:empty { display: none; }
+.ended-note { margin: 1.25rem 0 -0.25rem; font-weight: 600; color: var(--green); }
 .btn--quiet { background: var(--white); color: var(--navy); border-color: var(--rule); }
 .btn--quiet:hover { border-color: var(--navy); }
 

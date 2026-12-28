@@ -1,12 +1,17 @@
 """Build the edit timeline from the word alignment.
 
 Reads align/script.txt and align/words.json (source times in the original
-recording), applies the reading holds below, and writes:
+recording), applies the edit list below, and writes:
   cues.js / cues.json      named cue times in the final (edited) timeline
-  build/narration_edit.wav editing copy of the narration with holds inserted
+  build/narration_edit.wav editing copy of the narration (segments + silence)
+  build/mix.wav            narration plus the opening and closing music cue
   ../media/captions.vtt    WebVTT captions on the edited timeline
+  cue-sheet.md             edit list and every visual cue
 
-The original assets/narration.mp3 is never modified.
+The original assets/narration.mp3 and assets/music_cue.wav are never modified.
+The narration is only cut inside measured pauses (digital silence, about
+-87 dB), moved as whole blocks and padded with silence. It is never
+re-voiced, sped up or pitch shifted.
 Run from video-source/:  python3 tools/build_cues.py
 """
 import json
@@ -15,24 +20,61 @@ import subprocess
 
 SOURCE_DURATION = 188.682438
 
-# (source time, seconds of silence inserted). Every insert sits inside a
-# measured pause in the recording, so no word or breath is cut.
-HOLDS = [
-    (0.00, 1.0, 'Lead-in before the first line'),
-    (25.00, 9.5, 'Read the full original prompt'),
-    (38.00, 1.0, 'Transition to the scenario policy'),
-    (58.90, 2.5, 'Read the full policy together'),
-    (77.25, 1.0, 'Hold both guiding questions together'),
-    (79.80, 1.0, 'Transition back to the prompt editor'),
-    (133.50, 1.5, 'Resolve wording into the revised prompt'),
-    (135.55, 8.0, 'Read the full revised prompt'),
-    (161.30, 1.2, 'Transition to the closing photograph'),
-    (SOURCE_DURATION, 6.0, 'End frame: Put it into practice'),
+# Cut points sit in the quietest 10 ms of a pause between sentences.
+CUT_POLICY_START = 38.05   # after "...several pieces of sensitive information."
+CUT_POLICY_END = 58.95     # after "...business context is permitted."
+CUT_QUESTIONS = 64.30      # before "Start by reviewing the information..."
+CUT_APPLY = 77.25          # before "Let's apply these questions to our example."
+CUT_FIRST = 79.85          # before "First, consider the customer's name..."
+
+INTRO = 5.2                # opening title with the music cue only
+END_CARD = 6.2             # closing card with the music cue
+MUSIC_GAIN_DB = -2.0
+MUSIC_LEAD = 0.3           # music starts this long after the last spoken word segment ends
+
+# Ordered edit list: ('seg', source_start, source_end) plays part of the
+# recording; ('gap', seconds, purpose) inserts silence.
+# Version 2 moves the scenario policy block after the two guiding questions.
+EDL = [
+    ('gap', INTRO, 'Opening title, music cue only'),
+    ('seg', 0.0, 25.00),
+    ('gap', 9.5, 'Read the full original prompt'),
+    ('seg', 25.00, CUT_POLICY_START),
+    ('gap', 0.3, 'Settle on the sensitive details'),
+    ('seg', CUT_POLICY_END, CUT_QUESTIONS),
+    ('gap', 0.9, 'Transition from the editor to the two-question model'),
+    ('seg', CUT_QUESTIONS, CUT_APPLY),
+    ('gap', 1.8, 'Information moves through both filters to the outcome'),
+    ('seg', CUT_APPLY, CUT_FIRST),
+    ('gap', 0.6, 'Transition to the scenario policy'),
+    ('seg', CUT_POLICY_START, CUT_POLICY_END),
+    ('gap', 3.0, 'Read the policy and the in-practice note'),
+    ('seg', CUT_FIRST, 133.50),
+    ('gap', 1.5, 'Resolve wording into the revised prompt'),
+    ('seg', 133.50, 135.55),
+    ('gap', 8.0, 'Read the full revised prompt'),
+    ('seg', 135.55, 161.30),
+    ('gap', 1.2, 'Transition to the closing photograph'),
+    ('seg', 161.30, SOURCE_DURATION),
+    ('gap', END_CARD, 'Closing card, music cue'),
 ]
+
+# Output start time of every edit-list item
+_t, PLAN = 0.0, []
+for item in EDL:
+    PLAN.append((_t, item))
+    _t += item[1] if item[0] == 'gap' else item[2] - item[1]
+DURATION = round(_t, 3)
+segs = sorted(item[1:] for item in EDL if item[0] == 'seg')
+assert segs[0][0] == 0 and segs[-1][1] == SOURCE_DURATION
+assert all(a[1] == b[0] for a, b in zip(segs, segs[1:])), 'segments must cover the recording exactly once'
 
 
 def out_time(t):
-    return round(t + sum(d for s, d, _ in HOLDS if s <= t), 3)
+    for o, item in PLAN:
+        if item[0] == 'seg' and (item[1] <= t < item[2] or (t == item[2] == SOURCE_DURATION)):
+            return round(o + t - item[1], 3)
+    raise ValueError(t)
 
 
 def norm(text):
@@ -156,33 +198,43 @@ for name, phrase, anchor, which in CUE_PHRASES:
     source_cues[name] = round(find(phrase, after, which), 3)
 
 cues = {k: out_time(v) for k, v in source_cues.items()}
-duration = round(SOURCE_DURATION + sum(d for _, d, _ in HOLDS), 3)
-holds_out = [dict(source=s, output=out_time(s) - d if s else 0.0, seconds=d, purpose=p)
-             for s, d, p in HOLDS]
+duration = DURATION
+end_card = round(out_time(SOURCE_DURATION) + MUSIC_LEAD - (SOURCE_DURATION - source_cues['s10_practice_end']) + 0.1, 3)
+cues['intro_end'] = INTRO
+cues['end_card'] = end_card
+edl_out = [dict(output=round(o, 3), kind=item[0],
+                seconds=round(item[1] if item[0] == 'gap' else item[2] - item[1], 3),
+                source=None if item[0] == 'gap' else [item[1], item[2]],
+                purpose=item[2] if item[0] == 'gap' else '')
+           for o, item in PLAN]
+music_at = [0.0, end_card]
 
-json.dump(dict(duration=duration, fps=30, holds=holds_out, cues=cues, source_cues=source_cues),
+json.dump(dict(duration=duration, fps=30, edl=edl_out, music=music_at, cues=cues, source_cues=source_cues),
           open('cues.json', 'w'), indent=1)
 with open('cues.js', 'w') as f:
     f.write('// Generated by tools/build_cues.py. Times are seconds on the edited timeline.\n')
-    f.write('window.TIMELINE = ' + json.dumps(dict(duration=duration, fps=30, holds=holds_out)) + ';\n')
+    f.write('window.TIMELINE = ' + json.dumps(dict(duration=duration, fps=30, music=music_at)) + ';\n')
     f.write('window.CUE = ' + json.dumps(cues, indent=1) + ';\n')
 
-# Edited audio: original recording with silence inserted at each hold.
-parts, labels, prev = [], [], 0.0
-inputs = ['-i', 'assets/narration.mp3']
-for i, (s, d, _) in enumerate(HOLDS):
-    if s > prev:
-        parts.append(f'[0:a]atrim={prev}:{s},asetpts=PTS-STARTPTS[a{i}];')
-        labels.append(f'[a{i}]')
-    parts.append(f'anullsrc=r=44100:cl=mono,atrim=0:{d}[s{i}];')
-    labels.append(f'[s{i}]')
-    prev = s
-if prev < SOURCE_DURATION:
-    parts.append(f'[0:a]atrim={prev},asetpts=PTS-STARTPTS[aend];')
-    labels.append('[aend]')
+# Edited narration: segments of the original recording and silence, in edit-list order.
+parts, labels = [], []
+for i, item in enumerate(EDL):
+    if item[0] == 'seg':
+        parts.append(f'[0:a]atrim={item[1]}:{item[2]},asetpts=PTS-STARTPTS[a{i}];')
+    else:
+        parts.append(f'anullsrc=r=44100:cl=mono,atrim=0:{item[1]}[a{i}];')
+    labels.append(f'[a{i}]')
 graph = ''.join(parts) + ''.join(labels) + f'concat=n={len(labels)}:v=0:a=1[out]'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', graph,
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'assets/narration.mp3', '-filter_complex', graph,
                 '-map', '[out]', '-ar', '44100', '-ac', '1', 'build/narration_edit.wav'], check=True)
+
+# Final mix: narration (mono, centred) plus the music cue at the start and on the end card.
+mix = ('[0:a]aformat=sample_rates=48000:channel_layouts=stereo[n];'
+       f'[1:a]volume={MUSIC_GAIN_DB}dB,aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[m1][m2];'
+       f'[m2]adelay={int(end_card * 1000)}:all=1[m2d];'
+       f'[n][m1][m2d]amix=inputs=3:duration=first:normalize=0,atrim=0:{duration}[out]')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'build/narration_edit.wav', '-i', 'assets/music_cue.wav',
+                '-filter_complex', mix, '-map', '[out]', '-c:a', 'pcm_s16le', 'build/mix.wav'], check=True)
 
 # Captions: one or two lines, split at punctuation or word boundaries.
 def vtt(t):
@@ -227,6 +279,7 @@ for sent in sentences:
         wi += n
         chunks.append([out_time(start), out_time(end), ' '.join(x for x, _ in g)])
 assert wi == len(words), (wi, len(words))
+chunks.sort(key=lambda c: c[0])  # the policy block now plays after the questions
 
 
 def two_lines(text):
@@ -248,10 +301,13 @@ with open('cue-sheet.md', 'w', encoding='utf-8') as f:
     f.write('# Cue sheet\n\nGenerated by tools/build_cues.py from the word alignment. '
             'Source = time in the original narration.mp3. Output = time in the rendered video.\n\n')
     f.write(f'Final duration: {duration:.2f} s ({int(duration // 60)}:{duration % 60:05.2f}). '
-            f'Original recording: {SOURCE_DURATION:.2f} s.\n\n## Reading holds inserted\n\n'
-            '| Source (s) | Output (s) | Added (s) | Purpose |\n|---:|---:|---:|---|\n')
-    for h in holds_out:
-        f.write(f"| {h['source']:.2f} | {h['output']:.2f} | {h['seconds']:.1f} | {h['purpose']} |\n")
+            f'Original recording: {SOURCE_DURATION:.2f} s. Music cue (assets/music_cue.wav) at '
+            f'{music_at[0]:.2f} s and {music_at[1]:.2f} s.\n\n## Edit list\n\n'
+            'Narration segments play in this order. Gaps are inserted silence.\n\n'
+            '| Output (s) | Length (s) | Narration source (s) | Purpose |\n|---:|---:|---|---|\n')
+    for e in edl_out:
+        src = f"{e['source'][0]:.2f} to {e['source'][1]:.2f}" if e['source'] else 'silence'
+        f.write(f"| {e['output']:.2f} | {e['seconds']:.2f} | {src} | {e['purpose']} |\n")
     f.write('\n## Visual cues\n\n| Cue | Source (s) | Output (s) | Spoken phrase |\n|---|---:|---:|---|\n')
     for name, phrase, anchor, which in CUE_PHRASES:
         f.write(f'| {name} | {source_cues[name]:.2f} | {cues[name]:.2f} | {which} of "{phrase}" |\n')

@@ -44,11 +44,11 @@ changed and the video re-rendered.
 
 | Path | Contents |
 |---|---|
-| `assets/` | Supplied photographs and the original `narration.mp3` (never modified) |
+| `assets/` | Supplied photographs, the original `narration.mp3` and the supplied `music_cue.wav` / `.mp3` (never modified) |
 | `align/script.txt`, `align/words.json` | Narration script and its word-level alignment to the recording |
 | `tools/align.py` | Recreates `words.json` (offline forced alignment with PocketSphinx) |
-| `tools/build_cues.py` | Inserts the reading holds, writes `cues.js`, `cues.json`, `cue-sheet.md`, the captions and an edited copy of the narration |
-| `cue-sheet.md` | Final cue times, source and output, for every hold and visual change |
+| `tools/build_cues.py` | Applies the edit list, writes `cues.js`, `cues.json`, `cue-sheet.md`, the captions, the edited narration and the final mix with music |
+| `cue-sheet.md` | The edit list and final cue times, source and output, for every visual change |
 | `tools/render.js` | Renders the composition to MP4 with Playwright and ffmpeg |
 
 ### Preview in a browser
@@ -79,13 +79,19 @@ This writes `../media/before-you-prompt.mp4` (about 9 minutes on 4 CPU cores).
 `node tools/render.js 20 35` renders only 0:20 to 0:35 to
 `build/preview.mp4` for quick checks.
 
-### Change timing or holds
+### Change timing, order or music
 
-Hold lengths and positions are listed in `HOLDS` at the top of
-`tools/build_cues.py`. Each hold is placed inside a measured pause in the
-recording, so no words or breaths are cut. Visual cues are tied to spoken
-phrases in `CUE_PHRASES`, so they follow the speech automatically. After a
-change, run `build_cues.py` and render again.
+`EDL` at the top of `tools/build_cues.py` is the edit list: narration segments
+in playing order, with silent gaps between them. Every cut sits in a measured
+pause in the recording (digital silence), so no words or breaths are cut and
+the voice is never re-generated, sped up or pitch shifted. Version 2 uses it
+to play the scenario policy after the two guiding questions.
+
+The supplied music cue plays under the opening title (`INTRO` seconds before
+the first spoken line) and again on the closing card (`END_CARD`). Its level is
+`MUSIC_GAIN_DB`. Visual cues are tied to spoken phrases in `CUE_PHRASES`, so
+they follow the speech automatically. After a change, run `build_cues.py` and
+render again.
 
 ### Re-run the alignment
 
@@ -99,8 +105,8 @@ python3 tools/align.py align/script.txt build/narration16k.raw align/words.json
 
 ## Not included yet
 
-- No music bed. The narration is the only audio, with room left for a
-  separately supplied instrumental track.
+- Music is limited to the supplied opening and closing cue. The middle of the
+  video is narration only, by design.
 - No SCORM package.
 - Check the narration's usage rights before publishing the finished work
   sample publicly.

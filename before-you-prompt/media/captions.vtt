@@ -1,272 +1,272 @@
 WEBVTT
 
 1
-00:00:01.000 --> 00:00:04.510
+00:00:05.200 --> 00:00:08.710
 You need to write an email to a
 customer about a delayed order.
 
 2
-00:00:04.590 --> 00:00:08.970
+00:00:08.790 --> 00:00:13.170
 To save some time, you decide to use
 generative AI to prepare a draft.
 
 3
-00:00:09.180 --> 00:00:10.940
+00:00:13.380 --> 00:00:15.140
 You gather the relevant details from your
 
 4
-00:00:10.980 --> 00:00:13.600
+00:00:15.180 --> 00:00:17.800
 internal records and
 put together a prompt.
 
 5
-00:00:13.770 --> 00:00:17.920
+00:00:17.970 --> 00:00:22.120
 Before you hit submit, though,
 it's worth taking a closer look.
 
 6
-00:00:18.040 --> 00:00:21.270
+00:00:22.240 --> 00:00:25.470
 Even a routine workplace
 task can involve information
 
 7
-00:00:21.310 --> 00:00:24.300
+00:00:25.510 --> 00:00:28.500
 that isn't permitted to
 be shared with an AI tool.
 
 8
-00:00:24.580 --> 00:00:25.960
+00:00:28.780 --> 00:00:30.160
 Let's look at an example.
 
 9
-00:00:35.870 --> 00:00:39.190
+00:00:40.070 --> 00:00:43.390
 At first glance, this is
 a well-constructed prompt.
 
 10
-00:00:39.280 --> 00:00:44.150
+00:00:43.480 --> 00:00:48.350
 It provides context, specifies the
 task, and describes the desired tone.
 
 11
-00:00:44.470 --> 00:00:48.570
+00:00:48.670 --> 00:00:52.770
 But it also contains several
 pieces of sensitive information.
 
 12
-00:00:49.780 --> 00:00:52.420
-In this scenario, your
-organization allows you
-
-13
-00:00:52.460 --> 00:00:56.430
-to use an approved AI tool to
-draft customer communications.
-
-14
-00:00:56.500 --> 00:01:01.100
-However, its policy prohibits sharing
-identifiable customer records,
-
-15
-00:01:01.140 --> 00:01:03.110
-individual customer histories,
-
-16
-00:01:03.160 --> 00:01:06.330
-and confidential contract
-information with the tool.
-
-17
-00:01:06.410 --> 00:01:10.410
-Generalized, non-identifying
-business context is permitted.
-
-18
-00:01:13.210 --> 00:01:15.450
+00:00:53.310 --> 00:00:55.550
 So, how can we revise this prompt
 
-19
-00:01:15.490 --> 00:01:18.350
+13
+00:00:55.590 --> 00:00:58.450
 without compromising the
 quality of the response?
 
-20
-00:01:18.500 --> 00:01:20.350
+14
+00:00:59.500 --> 00:01:01.350
 Start by reviewing the information in
 
-21
-00:01:20.390 --> 00:01:22.880
+15
+00:01:01.390 --> 00:01:03.880
 your prompt and asking two questions.
 
-22
-00:01:23.150 --> 00:01:26.470
+16
+00:01:04.150 --> 00:01:07.470
 Am I permitted to share this
 information with the AI tool?
 
-23
-00:01:26.570 --> 00:01:31.250
+17
+00:01:07.570 --> 00:01:12.250
 And what information does the tool
 actually need to complete the task?
 
-24
-00:01:32.510 --> 00:01:34.840
+18
+00:01:14.310 --> 00:01:16.640
 Let's apply these
 questions to our example.
 
+19
+00:01:17.480 --> 00:01:20.120
+In this scenario, your
+organization allows you
+
+20
+00:01:20.160 --> 00:01:24.130
+to use an approved AI tool to
+draft customer communications.
+
+21
+00:01:24.200 --> 00:01:28.800
+However, its policy prohibits sharing
+identifiable customer records,
+
+22
+00:01:28.840 --> 00:01:30.810
+individual customer histories,
+
+23
+00:01:30.860 --> 00:01:34.030
+and confidential contract
+information with the tool.
+
+24
+00:01:34.110 --> 00:01:38.110
+Generalized, non-identifying
+business context is permitted.
+
 25
-00:01:36.060 --> 00:01:39.510
+00:01:41.360 --> 00:01:44.810
 First, consider the customer's
 name and account number.
 
 26
-00:01:39.750 --> 00:01:41.980
+00:01:45.050 --> 00:01:47.280
 Neither is needed to draft the email.
 
 27
-00:01:42.090 --> 00:01:43.620
+00:01:47.390 --> 00:01:48.920
 We can remove the account number
 
 28
-00:01:43.660 --> 00:01:46.370
+00:01:48.960 --> 00:01:51.670
 and replace the customer's
 name with a placeholder.
 
 29
-00:01:46.630 --> 00:01:49.180
+00:01:51.930 --> 00:01:54.480
 Next, look at the reason for the delay.
 
 30
-00:01:49.360 --> 00:01:52.470
+00:01:54.660 --> 00:01:57.770
 The confidential contract
 dispute cannot be shared,
 
 31
-00:01:52.510 --> 00:01:55.520
+00:01:57.810 --> 00:02:00.820
 but some context about
 the delay is useful.
 
 32
-00:01:55.680 --> 00:01:59.320
+00:02:00.980 --> 00:02:04.620
 We can replace the specific reason
 with a more general description,
 
 33
-00:01:59.360 --> 00:02:01.230
+00:02:04.660 --> 00:02:06.530
 such as supply delays.
 
 34
-00:02:01.480 --> 00:02:04.660
+00:02:06.780 --> 00:02:09.960
 Now consider the customer's
 previous delivery delays.
 
 35
-00:02:04.850 --> 00:02:09.010
+00:02:10.150 --> 00:02:14.310
 This information helps explain why
 an empathetic tone is important,
 
 36
-00:02:09.080 --> 00:02:12.650
+00:02:14.380 --> 00:02:17.950
 but the individual customer's
 history cannot be shared.
 
 37
-00:02:12.870 --> 00:02:17.500
+00:02:18.170 --> 00:02:22.800
 Instead, we can communicate the desired
 approach directly by asking the AI
 
 38
-00:02:17.540 --> 00:02:21.060
+00:02:22.840 --> 00:02:26.360
 to acknowledge any inconvenience
 or potential frustration.
 
 39
-00:02:21.260 --> 00:02:24.530
+00:02:26.560 --> 00:02:29.830
 Finally, the three-business-day
 delay and the requested
 
 40
-00:02:24.570 --> 00:02:27.880
+00:02:29.870 --> 00:02:33.180
 tone are both permitted
 and relevant to the task.
 
 41
-00:02:27.920 --> 00:02:29.500
+00:02:33.220 --> 00:02:34.800
 We can keep those details.
 
 42
-00:02:31.190 --> 00:02:33.150
+00:02:36.490 --> 00:02:38.450
 Take a look at our revised prompt.
 
 43
-00:02:41.210 --> 00:02:43.990
+00:02:46.510 --> 00:02:49.290
 We've kept the information
 that makes the prompt effective
 
 44
-00:02:44.030 --> 00:02:48.170
+00:02:49.330 --> 00:02:53.470
 while removing or replacing the
 sensitive details that cannot be shared.
 
 45
-00:02:48.210 --> 00:02:52.470
+00:02:53.510 --> 00:02:57.770
 Once the draft is generated, you can
 review it for accuracy and add the
 
 46
-00:02:52.510 --> 00:02:54.900
+00:02:57.810 --> 00:03:00.200
 necessary customer-specific details
 
 47
-00:02:54.940 --> 00:02:57.890
+00:03:00.240 --> 00:03:03.190
 within your organization's
 approved systems.
 
 48
-00:02:57.930 --> 00:03:01.200
+00:03:03.230 --> 00:03:06.500
 The same approach applies
 to many everyday tasks,
 
 49
-00:03:01.240 --> 00:03:03.410
+00:03:06.540 --> 00:03:08.710
 whether you're drafting communications,
 
 50
-00:03:03.450 --> 00:03:06.880
+00:03:08.750 --> 00:03:12.180
 summarizing information,
 or preparing documents.
 
 51
-00:03:08.180 --> 00:03:09.820
+00:03:13.480 --> 00:03:15.120
 Before submitting a prompt,
 
 52
-00:03:09.860 --> 00:03:12.750
+00:03:15.160 --> 00:03:18.050
 check what your organization
 permits you to share.
 
 53
-00:03:13.070 --> 00:03:18.340
+00:03:18.370 --> 00:03:23.640
 Retain the relevant, permitted
 information, remove unnecessary details,
 
 54
-00:03:18.460 --> 00:03:23.120
+00:03:23.760 --> 00:03:28.420
 and use generalizations or placeholders
 where appropriate and permitted.
 
 55
-00:03:23.210 --> 00:03:27.770
+00:03:28.510 --> 00:03:33.070
 Effective prompting isn't about providing
 as much information as possible.
 
 56
-00:03:28.020 --> 00:03:32.430
+00:03:33.320 --> 00:03:37.730
 It's about providing the right
 information, within the right boundaries.
 
 57
-00:03:32.670 --> 00:03:35.530
+00:03:37.970 --> 00:03:40.830
 Now, let's put that
 approach into practice.
 

@@ -85,6 +85,12 @@
     if (tr) { tr.mode = 'hidden'; tr.addEventListener('cuechange', paintCaptions); }
     $('#track').addEventListener('load', function () { var t = trackObj(); if (t) { t.mode = 'hidden'; t.addEventListener('cuechange', paintCaptions); } });
     video.addEventListener('timeupdate', paintCaptions);
+    // The video ends on a "Put it into practice" card; the real control is here.
+    video.addEventListener('ended', function () {
+      $('#endedNote').textContent = 'Video complete. Start the two knowledge checks when you are ready.';
+      $('#startChecks').focus();
+    });
+    video.addEventListener('play', function () { $('#endedNote').textContent = ''; });
     toggle.addEventListener('click', function () { showCaptions = !showCaptions; state.captions = showCaptions; persist(); applyCaptionSetting(); });
     applyCaptionSetting();
   }

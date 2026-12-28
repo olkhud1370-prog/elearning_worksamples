@@ -38,7 +38,7 @@
   <section class="layer" id="editorScene">
     <div id="heading"></div>
     <div id="card">
-      <div class="card-head"><span>Prompt</span><span>Fictional example</span></div>
+      <div class="card-head"><span>Prompt</span></div>
       <div id="textArea">
         <div id="skeleton"><i></i><i></i><i></i><i></i><i></i></div>
         <div id="measure"></div>
@@ -46,7 +46,6 @@
         <div id="tokenLayer"></div>
         <div id="labelLayer"></div>
       </div>
-      <div class="card-foot"><span id="submit">Submit</span></div>
     </div>
     <div id="summaryStrip">
       <p class="strip-title">Removed or replaced</p>
@@ -60,8 +59,7 @@
 
   <!-- Scene 3: scenario policy -->
   <section class="layer pad" id="policyScene">
-    <p class="kicker" id="polKicker">Scenario policy <span class="muted">Fictional example</span></p>
-    <h2 id="polTitle">What this organization's policy says</h2>
+    <h2 id="polTitle">Policy for this scenario</h2>
     <div class="columns">
       <div class="panel ok" id="panelOk">
         <p class="panel-head" id="okHead"><span class="mark" aria-hidden="true">&#10003;</span> Permitted</p>
@@ -75,34 +73,53 @@
         <p class="item" id="no3">Confidential contract information</p>
       </div>
     </div>
+    <p id="polNote"><strong>In practice:</strong> Always follow your organization's AI and information-handling policies.</p>
   </section>
 
-  <!-- Scene 4: two guiding questions -->
-  <section class="layer pad" id="questionScene">
-    <p class="kicker" id="qKicker">Before you revise</p>
-    <h2 id="qTitle">Ask two questions</h2>
-    <div class="question" id="q1"><span class="qn">1</span><p>Am I permitted to share this information with the AI tool?</p></div>
-    <div class="question" id="q2"><span class="qn">2</span><p>What information does the tool actually need to complete the task?</p></div>
-  </section>
-
-  <!-- Scene 9: after the draft -->
-  <section class="layer pad" id="stepsScene">
-    <p class="kicker" id="stKicker">After the draft is generated</p>
-    <div class="step" id="st1"><span class="qn">1</span><p>Review the draft</p></div>
-    <div class="step" id="st2"><span class="qn">2</span><p>Add customer-specific details in approved systems</p></div>
-  </section>
-
-  <section class="layer pad" id="tasksScene">
-    <h2 id="tkTitle">The same approach applies to everyday tasks</h2>
-    <div class="tasks">
-      <p id="tk1">Drafting communications</p>
-      <p id="tk2">Summarizing information</p>
-      <p id="tk3">Preparing documents</p>
+  <!-- Scene 4: two guiding questions as a two-stage filter -->
+  <section class="layer" id="questionScene">
+    <div class="fcol" id="fcDraft">
+      <div class="fhead"><span class="ftile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><p class="ftitle">Draft prompt</p></div>
+      <div class="fbox"></div>
     </div>
+    <div class="fcol filter" id="fcPerm">
+      <div class="fhead"><span class="ftile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><p class="ftitle">Permission</p></div>
+      <p class="fq">Am I permitted to share this information with the AI tool?</p>
+      <div class="fbox"><span class="fgate"></span></div>
+    </div>
+    <div class="fcol filter" id="fcRel">
+      <div class="fhead"><span class="ftile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><p class="ftitle">Relevance</p></div>
+      <p class="fq">What information does the tool actually need to complete the task?</p>
+      <div class="fbox"></div>
+    </div>
+    <div class="fcol outcome" id="fcOut">
+      <div class="fhead"><span class="ftile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><p class="ftitle">Permitted, relevant information.</p></div>
+      <div class="fbox"></div>
+    </div>
+    <svg class="fconn" id="fa1" viewBox="0 0 40 24"><path d="M2 12h32m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="fconn" id="fa2" viewBox="0 0 40 24"><path d="M2 12h32m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="fconn" id="fa3" viewBox="0 0 40 24"><path d="M2 12h32m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div id="chips"></div>
+    <p class="ftag no" id="tagBlocked">Not permitted</p>
+    <p class="ftag" id="tagUnneeded">Not needed</p>
+  </section>
+
+  <!-- Scene 9: after the draft, a two-step process -->
+  <section class="layer" id="stepsScene">
+    <div class="pstep" id="st1"><span class="ptile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span><p>Review the draft for accuracy</p></div>
+    <div class="plink" id="stLink"><i></i><svg viewBox="0 0 40 24"><path d="M26 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="pstep" id="st2"><span class="ptile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 17.5h2l4.6-4.6a1.4 1.4 0 0 0-2-2l-4.6 4.6z"/></svg></span><p>Add necessary <span class="nw">customer-specific</span> details in your organization's approved systems</p></div>
+  </section>
+
+  <!-- Scene 9: everyday tasks -->
+  <section class="layer" id="tasksScene">
+    <div class="task" id="tk1"><span class="ttile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><p>Drafting communications</p></div>
+    <div class="task" id="tk2"><span class="ttile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 12.5h6M9 16h4"/></svg></span><p>Summarizing information</p></div>
+    <div class="task" id="tk3"><span class="ttile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 17.5h2l4.6-4.6a1.4 1.4 0 0 0-2-2l-4.6 4.6z"/></svg></span><p>Preparing documents</p></div>
   </section>
 
   <!-- Scene 10: closing photograph and transfer -->
-  <section class="layer photo" id="photo3"><img src="assets/03_closing.png" alt=""></section>
+  <section class="layer photo" id="photo3"><img src="assets/03_closing.png" alt=""><div id="closePanel"></div></section>
   <div class="layer" id="closeText">
     <p class="kicker" id="clKicker">Before you submit a prompt</p>
     <ol id="clList">
@@ -113,8 +130,15 @@
     </ol>
     <p class="close-line" id="cr1">The right information.</p>
     <p class="close-line" id="cr2">Within the right boundaries.</p>
-    <p id="practice">Put it into practice.</p>
   </div>
+
+  <!-- End card, with the music cue -->
+  <section class="layer" id="endCard">
+    <div id="endInner">
+      <p id="endTitle">Put it into practice</p>
+      <p id="endText">Complete two short knowledge checks, then revise a prompt using what you've learned.</p>
+    </div>
+  </section>
 
 </div>
 </div>
@@ -123,7 +147,7 @@
   <input type="range" id="scrub" min="0" step="0.01" aria-label="Time">
   <output id="clock">0.00</output>
 </div>
-<audio id="audio" src="build/narration_edit.wav" preload="auto"></audio>
+<audio id="audio" src="build/mix.wav" preload="auto"></audio>
 <script src="cues.js"></script>
 <script src="composition.js"></script>
 </body>

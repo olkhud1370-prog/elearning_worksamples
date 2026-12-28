@@ -61,7 +61,7 @@ async function renderRange(browser, from, to, file, label) {
   fs.writeFileSync(list, parts.filter(p => fs.existsSync(p)).map(p => `file '${p}'`).join('\n'));
   const out = partial ? path.join(BUILD, 'preview.mp4') : path.join(ROOT, '..', 'media', 'before-you-prompt.mp4');
   const args = ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list,
-    '-ss', String(start), '-t', String(end - start), '-i', path.join(BUILD, 'narration_edit.wav')];
+    '-ss', String(start), '-t', String(end - start), '-i', path.join(BUILD, 'mix.wav')];
   if (!partial) args.push('-i', path.join(ROOT, '..', 'media', 'captions.vtt'));
   args.push('-map', '0:v', '-map', '1:a');
   if (!partial) args.push('-map', '2:s', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng');

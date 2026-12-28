@@ -76,6 +76,7 @@
   });
 
   var TR = 1.1; // reflow transition length (s)
+  var EDITOR_A_END = C.s4_start_review - 0.55;  // editor gives way to the two-question model
   var TRANSITIONS = [
     [C.s5_remove_end + 0.1, 'noAccount'],
     [C.s5_placeholder - 0.25, 'placeholder'],
@@ -159,9 +160,9 @@
     { ids: ID('w1 a1 pro email'), kind: 'info', labels: [[0, 'Task']], from: C.s2_task, to: C.s2_but_also },
     { ids: ID('maint an emp reas tone'), kind: 'info', labels: [[0, 'Tone']], from: C.s2_tone, to: C.s2_but_also },
     // Scene 2: sensitive markers, not fixed yet
-    { ids: ID('sarah mitchell acc num n78'), kind: 'mark', labels: [[0, 'Customer identity']], from: C.s2_sensitive, to: C.s2_sensitive_end + 0.9 },
-    { ids: ID('a2 conf supp contr disp'), kind: 'mark', labels: [[0, 'Confidential detail']], from: C.s2_sensitive + 0.25, to: C.s2_sensitive_end + 0.9 },
-    { ids: ID('this is her3 third deliv delay'), kind: 'mark', labels: [[0, 'Customer history']], from: C.s2_sensitive + 0.5, to: C.s2_sensitive_end + 0.9 },
+    { ids: ID('sarah mitchell acc num n78'), kind: 'mark', labels: [[0, 'Customer identity']], from: C.s2_sensitive, to: EDITOR_A_END },
+    { ids: ID('a2 conf supp contr disp'), kind: 'mark', labels: [[0, 'Confidential detail']], from: C.s2_sensitive + 0.25, to: EDITOR_A_END },
+    { ids: ID('this is her3 third deliv delay'), kind: 'mark', labels: [[0, 'Customer history']], from: C.s2_sensitive + 0.5, to: EDITOR_A_END },
     // Scene 5: customer identity
     { ids: ID('sarah mitchell'), kind: 'restricted', labels: [[0, 'Restricted'], [C.s5_replace, 'Replace']], from: C.s5_name, to: C.s5_placeholder - 0.05 },
     { ids: ID('acc num n78'), kind: 'restricted', labels: [[0, 'Restricted'], [C.s5_remove, 'Remove']], from: C.s5_account, to: C.s5_remove_end + 0.25 },
@@ -279,31 +280,143 @@
     measure();
     buildHighlights();
     HEADINGS.forEach(function (h) {
-      var p = document.createElement('p');
-      p.innerHTML = (h.kick ? '<span class="kick">' + h.kick + '</span>' : '') + h.text;
-      $('heading').appendChild(p);
-      h.el = p;
+      var d = document.createElement('div');
+      d.className = 'ehead' + (h.icon ? '' : ' plain');
+      d.innerHTML = (h.icon ? '<span class="etile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[h.icon] + '</svg></span>' : '') +
+        '<div><p class="etitle">' + h.text + '</p>' + (h.act ? '<p class="eact">' + h.act + '</p>' : '') + '</div>';
+      $('heading').appendChild(d);
+      h.el = d;
     });
+    buildChips();
   }
 
+  var ICONS = {
+    identity: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16a3 3 0 0 1 5 0M14 10h4M14 14h3"/>',
+    reason: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    history: '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 8v4l3 2"/>',
+    keep: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'
+  };
   var HEADINGS = [
     { text: 'Your draft prompt', from: C.s2_before_submit + 0.5, to: C.s2_lets_look - 0.1 },
-    { text: 'Original prompt', from: C.s2_lets_look, to: C.s2_sensitive_end + 0.9 },
-    { kick: 'Revising', text: 'Customer identity', from: C.s4_apply_end + 0.6, to: C.s6_next - 0.1 },
-    { kick: 'Revising', text: 'Reason for the delay', from: C.s6_next, to: C.s7_now - 0.1 },
-    { kick: 'Revising', text: 'Customer history', from: C.s7_now, to: C.s8_finally - 0.1 },
-    { kick: 'Revising', text: 'Useful details to keep', from: C.s8_finally, to: C.s9_take_look - 0.1 },
+    { text: 'Original prompt', from: C.s2_lets_look, to: EDITOR_A_END },
+    { icon: 'identity', text: 'Customer identity', act: 'Remove / Replace', from: C.s5_first - 0.3, to: C.s6_next - 0.1 },
+    { icon: 'reason', text: 'Reason for the delay', act: 'Generalize', from: C.s6_next, to: C.s7_now - 0.1 },
+    { icon: 'history', text: 'Customer history', act: 'Replace with tone guidance', from: C.s7_now, to: C.s8_finally - 0.1 },
+    { icon: 'keep', text: 'Useful details to keep', act: 'Keep', from: C.s8_finally, to: C.s9_take_look - 0.1 },
     { text: 'Revised prompt', from: C.s9_take_look, to: C.s9_once - 0.3 }
   ];
 
+  /* ---------- Two-question filter model (scene 4) ---------- */
+  // Abstract pieces of information. They never name worked-example details.
+  // pass: 0 = not permitted (stops at the permission boundary),
+  //       1 = permitted but not needed, 2 = permitted and relevant.
+  var CHIPS = [
+    { w: 196, pass: 2 }, { w: 150, pass: 0 }, { w: 214, pass: 2 },
+    { w: 168, pass: 1 }, { w: 182, pass: 0 }, { w: 158, pass: 2 }
+  ];
+  var BOX = { draft: [115, 320], perm: [505, 420], rel: [995, 420], out: [1485, 320] };
+  var BOX_TOP = 500, CHIP_STEP = 58, CHIP_TOP = 34;
+  var chipEls = [];
+  function buildChips() {
+    CHIPS.forEach(function (c) {
+      var d = document.createElement('div');
+      d.className = 'chip';
+      d.style.width = c.w + 'px';
+      $('chips').appendChild(d);
+      chipEls.push(d);
+    });
+  }
+  function slotXY(box, i, w) {
+    var b = BOX[box];
+    return [b[0] + Math.round((b[1] - w) / 2), BOX_TOP + CHIP_TOP + i * CHIP_STEP];
+  }
+  var F = {
+    start: C.s4_start_review - 0.35,
+    boxes: C.s4_two_questions - 0.1,
+    q1: C.s4_q1, enter: C.s4_q1 + 0.55, block: C.s4_q1 + 1.85, move1: C.s4_q1 + 2.35,
+    q2: C.s4_q2, drop: C.s4_q2 + 2.2,
+    out: C.s4_q2_end - 0.9, move3: C.s4_q2_end - 0.9
+  };
+  function drawFilter(t) {
+    show($('fcDraft'), t, F.start, null, { rise: 14 });
+    ['fcPerm', 'fcRel', 'fcOut'].forEach(function (id, i) {
+      var col = $(id), box = col.querySelector('.fbox');
+      fade(col, inP(t, F.boxes + i * 0.12, 0.4));
+      col.style.transform = 'translateY(' + ((1 - inP(t, F.boxes + i * 0.12, 0.4)) * 14).toFixed(2) + 'px)';
+      var head = col.querySelector('.fhead'), q = col.querySelector('.fq');
+      var at = [F.q1, F.q2, F.out][i];
+      show(head, t, at, null, { rise: 12 });
+      if (q) show(q, t, at + 0.2, null, { rise: 12, inDur: 0.5 });
+      var active = i === 0 ? inP(t, F.q1, 0.4) * outP(t, F.q2, 0.4) : i === 1 ? inP(t, F.q2, 0.4) * outP(t, F.out, 0.4) : inP(t, F.out, 0.4);
+      var c = i === 2 ? [54, 120, 94] : [52, 89, 191];
+      box.style.borderColor = 'rgba(' + c.join(',') + ',' + (0.18 + 0.62 * active).toFixed(3) + ')';
+      box.style.boxShadow = active > 0.01 ? '0 24px 48px -34px rgba(' + c.join(',') + ',' + (0.55 * active).toFixed(3) + ')' : 'none';
+    });
+    ['fa1', 'fa2', 'fa3'].forEach(function (id, i) { fade($(id), inP(t, F.boxes + 0.2 + i * 0.12, 0.4)); });
+    // permission boundary on the exit side of the first filter
+    var gate = $('fcPerm').querySelector('.fgate'), g = inP(t, F.block, 0.35);
+    gate.style.opacity = g.toFixed(3);
+    gate.style.transform = 'scaleY(' + (0.3 + 0.7 * g).toFixed(4) + ')';
+    // chips: every item enters the permission check; only permitted items
+    // continue; only permitted, relevant items reach the outcome.
+    var relIdx = 0, outIdx = 0;
+    CHIPS.forEach(function (c, i) {
+      var el = chipEls[i];
+      var vis = inP(t, F.start + 0.25 + i * 0.08, 0.35);
+      var k0 = easeInOut(prog(t, F.enter + i * 0.08, 0.7));
+      var a0 = slotXY('draft', i, c.w), a1 = slotXY('perm', i, c.w);
+      var pos = [lerp(a0[0], a1[0], k0), lerp(a0[1], a1[1], k0)];
+      var bg = [211, 222, 234], bd = null, alpha = 1, nudge = 0;
+      if (c.pass === 0) {
+        var r = inP(t, F.block + i * 0.05, 0.35);
+        bg = [lerp(211, 252, r), lerp(222, 233, r), lerp(234, 228, r)];
+        bd = r > 0 ? 'rgba(164,70,53,' + r.toFixed(3) + ')' : null;
+        // tries to move on, meets the boundary and settles back
+        var kb = prog(t, F.move1, 0.8);
+        nudge = Math.sin(Math.PI * kb) * 34 * (1 - kb * 0.4);
+      } else {
+        var ri = relIdx++;
+        var k1 = easeInOut(prog(t, F.move1 + ri * 0.1, 0.75));
+        var b1 = slotXY('rel', ri, c.w);
+        pos = [lerp(pos[0], b1[0], k1), lerp(pos[1], b1[1], k1)];
+        if (c.pass === 1) {
+          alpha = 1 - 0.6 * inP(t, F.drop, 0.5);
+          bd = alpha < 0.999 ? 'rgba(90,107,126,' + ((1 - alpha) * 1.2).toFixed(3) + ')' : null;
+        } else {
+          var oi = outIdx++;
+          var k3 = easeInOut(prog(t, F.move3 + oi * 0.1, 0.75));
+          var b3 = slotXY('out', oi, c.w);
+          pos = [lerp(pos[0], b3[0], k3), lerp(pos[1], b3[1], k3)];
+          var gr = inP(t, F.move3 + oi * 0.1 + 0.4, 0.4);
+          bg = [lerp(211, 231, gr), lerp(222, 243, gr), lerp(234, 237, gr)];
+          bd = gr > 0 ? 'rgba(54,120,94,' + gr.toFixed(3) + ')' : null;
+        }
+      }
+      el.style.opacity = (vis * alpha).toFixed(4);
+      el.style.visibility = vis > 0.001 ? 'visible' : 'hidden';
+      el.style.transform = 'translate(' + (pos[0] + nudge).toFixed(2) + 'px,' + (pos[1] + (1 - vis) * 12).toFixed(2) + 'px)';
+      el.style.background = 'rgb(' + bg.map(Math.round).join(',') + ')';
+      el.style.borderColor = bd || 'transparent';
+      el.style.borderStyle = c.pass === 1 ? 'dashed' : 'solid';
+    });
+    var tb = $('tagBlocked'), tu = $('tagUnneeded');
+    tb.style.left = BOX.perm[0] + 'px'; tb.style.top = (BOX_TOP + 380 + 22) + 'px';
+    tu.style.left = BOX.rel[0] + 'px'; tu.style.top = (BOX_TOP + 380 + 22) + 'px';
+    show(tb, t, F.block + 0.3, null, { rise: 8 });
+    show(tu, t, F.drop + 0.3, null, { rise: 8 });
+  }
+
   /* ---------- Scene windows ---------- */
-  var EDITOR_A = [C.s2_before_submit + 0.38, C.s2_sensitive_end + 0.9];
-  var EDITOR_B = [C.s4_apply_end + 0.45, C.s9_once - 0.3];
-  var POLICY = [C.s2_sensitive_end + 1.25, C.s4_so_how - 0.65];
-  var QUESTIONS = [C.s4_so_how - 0.3, C.s4_apply_end + 0.15];
+  // Version 2 order: editor (original prompt) > two-question model >
+  // scenario policy > editor (revisions).
+  var EDITOR_A = [C.s2_before_submit + 0.38, EDITOR_A_END];
+  var QUESTIONS = [C.s4_start_review - 0.35, C.s4_apply_end + 0.3];
+  var POLICY = [C.s4_apply_end + 0.55, C.s5_first - 0.6];
+  var EDITOR_B = [C.s5_first - 0.4, C.s9_once - 0.3];
   var STEPS = [C.s9_once, C.s9_same - 0.35];
   var TASKS = [C.s9_same - 0.05, C.s9_preparing_end + 0.3];
   var CLOSING = C.s9_preparing_end + 0.55;
+  var END = C.end_card;
 
   function renderAt(t) {
     /* Scene 1: opening photo and title */
@@ -311,8 +424,8 @@
     fade($('photo1'), p1);
     $('photo1').firstElementChild.style.transform = 'scale(' + (1.06 - 0.06 * easeOut(prog(t, 0, C.s1_gather + 0.5))).toFixed(5) + ')';
     $('titleBlock').style.visibility = 'visible';
-    show($('title'), t, 0.25, C.s1_save_time + 0.9, { inDur: 0.45, outDur: 0.3, rise: 24 });
-    show($('subtitle'), t, 0.45, C.s1_save_time + 0.95, { inDur: 0.45, outDur: 0.3, rise: 24 });
+    show($('title'), t, 0.3, C.intro_end - 0.85, { inDur: 0.6, outDur: 0.5, rise: 24 });
+    show($('subtitle'), t, 0.75, C.intro_end - 0.8, { inDur: 0.6, outDur: 0.5, rise: 24 });
 
     /* Scene 1: laptop bridge and zoom into the editor */
     var z0 = C.s2_before_submit - 0.05;
@@ -342,12 +455,12 @@
       var P = promptAt(t);
       var textH = Math.round(P.lines * LH);
       $('textArea').style.height = textH + 'px';
-      var cardH = 70 + 34 + textH + 112;
-      var top = Math.round((1080 - cardH) / 2) + 38;
+      var cardH = $('card').offsetHeight;
+      var top = Math.round((1080 - cardH) / 2) + 54;
       if (inB && t > C.s9_removing - 0.5) top = Math.round(lerp(top, top - 46, easeInOut(prog(t, C.s9_removing - 0.5, 0.6))));
       $('card').style.top = top + 'px';
       $('card').style.transform = 'scale(' + sc.toFixed(5) + ')';
-      $('heading').style.top = (top - 82) + 'px';
+      $('heading').style.top = (top - 76 - 34) + 'px';
       // skeleton before the text is revealed
       var sk = inA ? outP(t, C.s2_lets_look, 0.3) : 0;
       fade($('skeleton'), sk);
@@ -374,11 +487,7 @@
         el.style.color = tint > 0 ? 'rgb(' + [lerp(28, 52, tint), lerp(52, 89, tint), lerp(77, 191, tint)].map(Math.round).join(',') + ')' : '';
       });
       drawHighlights(t, P);
-      HEADINGS.forEach(function (h) { show(h.el, t, h.from, h.to, { inDur: 0.35, outDur: 0.2, rise: 10 }); });
-      // submit button hover in scene 2
-      var hov = inA ? inP(t, C.s2_hit_submit, 0.3) * outP(t, C.s2_closer_look, 0.4) : 0;
-      $('submit').style.boxShadow = '0 0 0 ' + (hov * 6).toFixed(2) + 'px rgba(52, 89, 191, .25)';
-      $('submit').style.background = hov > 0 ? 'rgb(' + [lerp(52, 38, hov), lerp(89, 69, hov), lerp(191, 158, hov)].map(Math.round).join(',') + ')' : '';
+      HEADINGS.forEach(function (h) { show(h.el, t, h.from, h.to, { inDur: 0.4, outDur: 0.22, rise: 10 }); });
       // removed or replaced strip
       var strip = $('summaryStrip');
       strip.style.top = (top + cardH + 24) + 'px';
@@ -395,8 +504,7 @@
     /* Scene 3: scenario policy */
     if (t > POLICY[0] - 0.1 && t < POLICY[1] + 0.5) {
       fade($('policyScene'), outP(t, POLICY[1], 0.4));
-      show($('polKicker'), t, POLICY[0], null);
-      show($('polTitle'), t, POLICY[0] + 0.12, null);
+      show($('polTitle'), t, POLICY[0] + 0.1, null);
       show($('panelOk'), t, C.s3_approved - 0.35, null, { rise: 14 });
       show($('ok1'), t, C.s3_approved, null);
       show($('panelNo'), t, C.s3_however, null, { rise: 14 });
@@ -408,30 +516,37 @@
       ['ok1', 'no1', 'no2', 'no3'].forEach(function (id) { $(id).style.color = 'rgba(28,52,77,' + (1 - 0.45 * focus).toFixed(3) + ')'; });
       $('ok2').style.background = 'rgba(231,243,237,' + focus.toFixed(3) + ')';
       $('ok2').style.boxShadow = 'inset 4px 0 0 rgba(54,120,94,' + focus.toFixed(3) + ')';
+      show($('polNote'), t, C.s3_generalized_end + 0.45, null, { rise: 10, inDur: 0.5 });
     } else fade($('policyScene'), 0);
 
     /* Scene 4: guiding questions */
     if (t > QUESTIONS[0] - 0.1 && t < QUESTIONS[1] + 0.5) {
       fade($('questionScene'), outP(t, QUESTIONS[1], 0.35));
-      show($('qKicker'), t, C.s4_so_how, null);
-      show($('qTitle'), t, C.s4_two_questions - 0.2, null);
-      show($('q1'), t, C.s4_q1, null, { inDur: 0.45 });
-      show($('q2'), t, C.s4_q2, null, { inDur: 0.45 });
+      drawFilter(t);
     } else fade($('questionScene'), 0);
 
     /* Scene 9: after the draft, everyday tasks */
     if (t > STEPS[0] - 0.1 && t < STEPS[1] + 0.5) {
       fade($('stepsScene'), outP(t, STEPS[1], 0.3));
-      show($('stKicker'), t, STEPS[0] + 0.1, null);
-      show($('st1'), t, C.s9_review, null, { inDur: 0.45 });
-      show($('st2'), t, C.s9_add, null, { inDur: 0.45 });
+      show($('st1'), t, C.s9_review - 0.2, null, { inDur: 0.5 });
+      var lk = easeInOut(prog(t, C.s9_add - 0.55, 0.5));
+      $('stLink').style.visibility = lk > 0 ? 'visible' : 'hidden';
+      $('stLink').querySelector('i').style.transform = 'scaleX(' + lk.toFixed(4) + ')';
+      $('stLink').querySelector('svg').style.opacity = clamp((lk - 0.7) / 0.3).toFixed(3);
+      show($('st2'), t, C.s9_add - 0.1, null, { inDur: 0.5 });
     } else fade($('stepsScene'), 0);
     if (t > TASKS[0] - 0.1 && t < TASKS[1] + 0.8) {
       fade($('tasksScene'), outP(t, TASKS[1], 0.3));
-      show($('tkTitle'), t, TASKS[0] + 0.05, null);
-      show($('tk1'), t, C.s9_drafting, null);
-      show($('tk2'), t, C.s9_summarizing, null);
-      show($('tk3'), t, C.s9_preparing, null);
+      var marks = [C.s9_drafting, C.s9_summarizing, C.s9_preparing, C.s9_preparing_end + 0.4];
+      ['tk1', 'tk2', 'tk3'].forEach(function (id, i) {
+        show($(id), t, marks[i] - 0.15, null, { inDur: 0.45 });
+        // gentle emphasis while its words are spoken
+        var em = inP(t, marks[i] - 0.1, 0.3) * outP(t, marks[i + 1] - 0.1, 0.4);
+        var tile = $(id).querySelector('.ttile');
+        tile.style.background = 'rgb(' + [lerp(225, 52, em), lerp(239, 89, em), lerp(248, 191, em)].map(Math.round).join(',') + ')';
+        tile.style.color = em > 0.5 ? '#fff' : '';
+        tile.style.transform = 'scale(' + (1 + 0.05 * em).toFixed(4) + ')';
+      });
     } else fade($('tasksScene'), 0);
 
     /* Scene 10: closing photograph */
@@ -440,6 +555,8 @@
     $('photo3').firstElementChild.style.transform = 'scale(' + (1.05 - 0.05 * easeOut(prog(t, CLOSING, DURATION - CLOSING))).toFixed(5) + ')';
     $('closeText').style.visibility = t > CLOSING ? 'visible' : 'hidden';
     var listOut = C.s10_effective + 0.1;
+    var closeOut = outP(t, END - 0.1, 0.4);
+    $('closeText').style.opacity = closeOut.toFixed(4);
     show($('clKicker'), t, C.s10_before, listOut, { outDur: 0.3 });
     show($('cl1'), t, C.s10_check, listOut, { outDur: 0.3 });
     show($('cl2'), t, C.s10_retain, listOut, { outDur: 0.3 });
@@ -447,7 +564,12 @@
     show($('cl4'), t, C.s10_generalize, listOut, { outDur: 0.3 });
     show($('cr1'), t, C.s10_right_info_word, null, { inDur: 0.45, rise: 22 });
     show($('cr2'), t, C.s10_within, null, { inDur: 0.45, rise: 22 });
-    show($('practice'), t, C.s10_practice + 0.2, null, { inDur: 0.45 });
+
+    /* End card with the music cue */
+    var ec = inP(t, END + 0.1, 0.6);
+    fade($('endCard'), ec);
+    show($('endTitle'), t, END + 0.5, null, { inDur: 0.6, rise: 20 });
+    show($('endText'), t, END + 0.8, null, { inDur: 0.6, rise: 20 });
   }
 
   /* ---------- Boot ---------- */
