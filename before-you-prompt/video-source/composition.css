@@ -1,4 +1,4 @@
-/* Before You Prompt: video composition styles (1920 x 1080 stage), version 3 */
+/* Before You Prompt: video composition styles (1920 x 1080 stage), version 4 */
 @font-face {
   font-family: "Manrope";
   src: url("../fonts/manrope-latin-wght.woff2") format("woff2");
@@ -119,10 +119,10 @@ svg { display: block; }
 .lbl.mark { --c: var(--terra); background: #fff; color: var(--terra); box-shadow: inset 0 0 0 2px var(--terra); }
 .lbl.permitted { --c: var(--green); }
 
-#summaryStrip { position: absolute; left: 200px; width: 1520px; display: flex; align-items: baseline; gap: 36px; }
+#summaryStrip { position: absolute; left: 200px; width: 1520px; display: flex; align-items: baseline; gap: 28px; }
 .strip-title { font-size: 20px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--terra); white-space: nowrap; }
-#summaryStrip ul { list-style: none; display: flex; gap: 40px; }
-#summaryStrip li { font-size: 26px; font-weight: 600; color: var(--navy); white-space: nowrap; }
+#summaryStrip ul { list-style: none; display: flex; gap: 30px; }
+#summaryStrip li { font-size: 24px; font-weight: 600; color: var(--navy); white-space: nowrap; }
 #summaryStrip li::before { content: ""; display: inline-block; width: 18px; height: 4px; border-radius: 2px; background: var(--terra); margin-right: 14px; vertical-align: 7px; }
 
 /* ---------- Scene 3: policy (mist blue, white panels) ---------- */

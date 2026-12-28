@@ -12,18 +12,17 @@ pipeline in more detail.
   design support, functionality and debugging. Recommend improvements; do not
   change approved content without asking.
 
-## Current status (end of the V3 round)
+## Current status (end of the V4 round)
 
-- **V3 is built, not published.** It is on the review branch
-  `claude/charming-edison-qi9dhd` (commit `93e0f5a` and the handoff commit
-  after it). The live portfolio (`main`, served by GitHub Pages) does not
-  include Before You Prompt yet.
-- The video is `media/before-you-prompt-v3.mp4`: 1920 x 1080, 30 fps, 3:46,
+- **V4 is built, not published.** It is on the review branch
+  `claude/charming-edison-qi9dhd`. The live portfolio (`main`, served by GitHub
+  Pages) does not include Before You Prompt yet.
+- The video is `media/before-you-prompt-v4.mp4`: 1920 x 1080, 30 fps, 3:44,
   AAC audio, embedded captions. The learning experience (`index.html`) plays it.
 - The portfolio entry is `article#before-you-prompt` in the site's root
   `index.html`, placed after Engineer Onboarding. Its cover image is
   `/before-you-prompt-cover.png` and `.webp` in the site root.
-- **Waiting on the designer:** review of V3, then an explicit "Publish".
+- **Waiting on the designer:** review of V4, then an explicit "Publish".
 - **Open item:** the production brief asks to verify the narration's usage
   rights before publishing the work sample publicly. Raise this before any
   public publish.
@@ -65,6 +64,11 @@ All in `docs/briefs/`:
   the outcome. Relevance never overrides permission.
 - **The worked prompt** uses abstract chips in the diagram, never the real
   example details.
+- **V4 backgrounds:** the opening, policy and worked example stay light; the
+  two-question framework and everything after the worked example are navy.
+  The designer considered navy throughout and chose to keep this mix.
+- **Navy screens share one box style** (thin outline, translucent fill). Boxes
+  light up and labels turn bold as the voice names them (`drawBoxes`).
 - **Fonts:** Manrope in the video; Inter in the learning pages (unchanged).
 - **The wrapper:** when the video ends, a status note appears and focus moves
   to "Start knowledge checks".
@@ -76,7 +80,7 @@ From `video-source/` (needs Python 3, ffmpeg, Node with Playwright):
 
 ```bash
 python3 tools/build_cues.py   # edit list, mixed audio, cues, captions, cue sheet
-node tools/render.js          # writes ../media/before-you-prompt-v3.mp4 (about 4 to 9 min)
+node tools/render.js          # writes ../media/before-you-prompt-v4.mp4 (about 4 to 9 min)
 ```
 
 If the output file name changes for a new version, update `tools/render.js`,
@@ -91,8 +95,11 @@ QA scripts in `video-source/tools/qa/`:
   behaviour): need a local server first, from the repository root:
 
 ```bash
-python3 -m http.server 8770 --bind 127.0.0.1
+node before-you-prompt/video-source/tools/qa/serve.js "$PWD"
 ```
+
+Use this server, not `python3 -m http.server`: without byte-range support the
+video download can stay open and `byp-test.js` hangs.
 
 ## Version history
 
@@ -101,3 +108,9 @@ python3 -m http.server 8770 --bind 127.0.0.1
   steps and tasks scenes, closing panel, end card, "Start knowledge checks".
 - **V3:** Manrope and new palette, music-only cover, navy framework, larger
   pictograms, split-screen closing, navy end card.
+- **V4** (designer feedback in session, no brief file): 2.5 s music opening with
+  the title held until a straight cut to the laptop; question diagram retimed to
+  the voice, questions turn bold as asked; review steps and everyday tasks on
+  navy in boxes; closing steps in boxes with bold action words; icon on the
+  practice card. The V3 render was removed from the working tree (still in git
+  history).

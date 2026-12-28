@@ -1,6 +1,6 @@
 /* Render the composition to MP4, frame by frame.
    Run from video-source/ after tools/build_cues.py:
-     node tools/render.js            full render to ../media/before-you-prompt-v3.mp4
+     node tools/render.js            full render to ../media/before-you-prompt-v4.mp4
      node tools/render.js 20 30      render 20 s to 30 s only (to build/preview.mp4)
    Needs Node with Playwright (Chromium) and ffmpeg on the PATH. */
 const { chromium } = require('playwright');
@@ -59,7 +59,7 @@ async function renderRange(browser, from, to, file, label) {
 
   const list = path.join(BUILD, 'parts.txt');
   fs.writeFileSync(list, parts.filter(p => fs.existsSync(p)).map(p => `file '${p}'`).join('\n'));
-  const out = partial ? path.join(BUILD, 'preview.mp4') : path.join(ROOT, '..', 'media', 'before-you-prompt-v3.mp4');
+  const out = partial ? path.join(BUILD, 'preview.mp4') : path.join(ROOT, '..', 'media', 'before-you-prompt-v4.mp4');
   const args = ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list,
     '-ss', String(start), '-t', String(end - start), '-i', path.join(BUILD, 'mix.wav')];
   if (!partial) args.push('-i', path.join(ROOT, '..', 'media', 'captions.vtt'));
