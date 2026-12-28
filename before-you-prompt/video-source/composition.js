@@ -341,9 +341,12 @@
   var F = {
     start: C.s4_start_review - 0.35,
     boxes: C.s4_start_review - 0.2,   // whole framework enters with the scene
-    q1: C.s4_q1, enter: C.s4_q1 + 0.55, block: C.s4_q1 + 1.85, move1: C.s4_q1 + 2.35,
-    q2: C.s4_q2, drop: C.s4_q2 + 2.2,
-    out: C.s4_q2_end - 0.9, move3: C.s4_q2_end - 0.9
+    // Items follow the voice: they enter on "share", stop on "AI tool", and
+    // move to Relevance only once the second question has begun.
+    q1: C.s4_q1, enter: C.s4_q1 + 0.8, block: C.s4_q1 + 2.4, move1: C.s4_q2 + 0.45,
+    // Unneeded item drops on "need"; the rest reach the outcome after "task".
+    q2: C.s4_q2, drop: C.s4_q2 + 2.75,
+    out: C.s4_q2_end + 0.05, move3: C.s4_q2_end + 0.05
   };
   function rgba(c, a) { return 'rgba(' + c.join(',') + ',' + a.toFixed(3) + ')'; }
   var MIST = [223, 236, 244], CORAL = [240, 167, 153], CORAL_FILL = [243, 196, 187],
@@ -431,7 +434,6 @@
   // Version 3: each scene holds until the next composition is ready, then
   // they crossfade. Order: editor (original prompt) > two-question model >
   // scenario policy > editor (revisions) > steps > tasks > closing > end card.
-  var COVER_OUT = C.intro_end - 0.8;
   var EDITOR_A = [C.s2_before_submit + 0.38, EDITOR_A_END];
   var QUESTIONS = [EDITOR_A_END + 0.05, C.s4_apply_end + 0.3];
   var POLICY = [QUESTIONS[1] + 0.05, C.s5_first - 0.6];
@@ -448,11 +450,11 @@
     fade($('photo1'), p1);
     $('photo1').firstElementChild.style.transform = 'scale(' + (1.06 - 0.06 * easeOut(prog(t, 0, C.s1_gather + 0.5))).toFixed(5) + ')';
     $('stage').style.background = bgAt(t, BG_KEYS);
-    // cover: mist panel and title stay together, then leave as one unit
-    var co = outP(t, COVER_OUT, 0.6);
-    fade($('cover'), co, 'translateX(' + (-(1 - co) * 60).toFixed(2) + 'px)');
-    show($('title'), t, 0.25, null, { inDur: 0.6, rise: 22 });
-    show($('subtitle'), t, 0.6, null, { inDur: 0.6, rise: 22 });
+    // cover: panel and title hold at full strength, then cut as narration starts
+    var coverOn = t < C.intro_end - 0.001;
+    fade($('cover'), coverOn ? 1 : 0);
+    show($('title'), t, 0.05, coverOn ? null : 0, { inDur: 0.35, rise: 14 });
+    show($('subtitle'), t, 0.2, coverOn ? null : 0, { inDur: 0.35, rise: 14 });
 
     /* Scene 1: laptop bridge and zoom into the editor */
     var z0 = C.s2_before_submit - 0.05;

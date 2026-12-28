@@ -27,8 +27,8 @@ CUT_QUESTIONS = 64.30      # before "Start by reviewing the information..."
 CUT_APPLY = 77.25          # before "Let's apply these questions to our example."
 CUT_FIRST = 79.85          # before "First, consider the customer's name..."
 
-INTRO = 4.5                # opening cover with the music cue only (cover exits at about 4.1 s)
-INTRO_MUSIC_FADE = (3.2, 0.8)  # fade the opening cue to silence by 4.0 s, before the first word
+INTRO = 3.0                # opening cover with the music cue only; it cuts out as narration starts
+INTRO_MUSIC_FADE = (2.65, 0.35)  # short tail so the opening cue ends cleanly on the cut
 END_CARD = 6.2             # closing card with the music cue
 MUSIC_GAIN_DB = -2.0
 MUSIC_LEAD = 0.3           # music starts this long after the last spoken word segment ends
