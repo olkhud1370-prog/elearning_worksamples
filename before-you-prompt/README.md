@@ -11,10 +11,10 @@ policies in it are fictional.
 |---|---|
 | `index.html`, `app.css`, `app.js` | The learning experience: video, two knowledge checks, prompt revision, completion |
 | `transcript.html` | Descriptive transcript (narration plus on-screen text and visual descriptions) |
-| `media/before-you-prompt.mp4` | Rendered video, 1920 x 1080, 30 fps, AAC audio, embedded English captions |
+| `media/before-you-prompt-v3.mp4` | Rendered video (version 3), 1920 x 1080, 30 fps, AAC audio, embedded English captions |
 | `media/captions.vtt` | WebVTT captions on the edited timeline |
 | `media/poster.jpg` | Player poster frame |
-| `fonts/` | Inter variable font (SIL Open Font License, see `fonts/OFL.txt`) |
+| `fonts/` | Manrope variable font for the video (`OFL-Manrope.txt`) and Inter for the learning pages (`OFL.txt`), both SIL Open Font License |
 | `video-source/` | Editable video project (see below) |
 
 ## Run the learning experience
@@ -75,7 +75,7 @@ python3 tools/build_cues.py
 node tools/render.js
 ```
 
-This writes `../media/before-you-prompt.mp4` (about 9 minutes on 4 CPU cores).
+This writes `../media/before-you-prompt-v3.mp4` (about 9 minutes on 4 CPU cores).
 `node tools/render.js 20 35` renders only 0:20 to 0:35 to
 `build/preview.mp4` for quick checks.
 

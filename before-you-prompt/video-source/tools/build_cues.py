@@ -27,7 +27,8 @@ CUT_QUESTIONS = 64.30      # before "Start by reviewing the information..."
 CUT_APPLY = 77.25          # before "Let's apply these questions to our example."
 CUT_FIRST = 79.85          # before "First, consider the customer's name..."
 
-INTRO = 5.2                # opening title with the music cue only
+INTRO = 4.5                # opening cover with the music cue only (cover exits at about 4.1 s)
+INTRO_MUSIC_FADE = (3.2, 0.8)  # fade the opening cue to silence by 4.0 s, before the first word
 END_CARD = 6.2             # closing card with the music cue
 MUSIC_GAIN_DB = -2.0
 MUSIC_LEAD = 0.3           # music starts this long after the last spoken word segment ends
@@ -230,7 +231,8 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'assets/narration.mp3', '-f
 
 # Final mix: narration (mono, centred) plus the music cue at the start and on the end card.
 mix = ('[0:a]aformat=sample_rates=48000:channel_layouts=stereo[n];'
-       f'[1:a]volume={MUSIC_GAIN_DB}dB,aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[m1][m2];'
+       f'[1:a]volume={MUSIC_GAIN_DB}dB,aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[m1a][m2];'
+       f'[m1a]afade=t=out:st={INTRO_MUSIC_FADE[0]}:d={INTRO_MUSIC_FADE[1]}[m1];'
        f'[m2]adelay={int(end_card * 1000)}:all=1[m2d];'
        f'[n][m1][m2d]amix=inputs=3:duration=first:normalize=0,atrim=0:{duration}[out]')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'build/narration_edit.wav', '-i', 'assets/music_cue.wav',
