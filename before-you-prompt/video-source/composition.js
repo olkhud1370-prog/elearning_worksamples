@@ -446,22 +446,21 @@
 
   function renderAt(t) {
     /* Scene 1: opening photo and title */
-    var p1 = outP(t, C.s1_gather - 0.1, 0.6);
-    fade($('photo1'), p1);
-    $('photo1').firstElementChild.style.transform = 'scale(' + (1.06 - 0.06 * easeOut(prog(t, 0, C.s1_gather + 0.5))).toFixed(5) + ')';
-    $('stage').style.background = bgAt(t, BG_KEYS);
-    // cover: panel and title hold at full strength, then cut as narration starts
+    // title slide: music only; everything cuts to the laptop shot as narration starts
     var coverOn = t < C.intro_end - 0.001;
+    fade($('photo1'), coverOn ? 1 : 0);
+    $('photo1').firstElementChild.style.transform = 'scale(' + (1.06 - 0.06 * easeOut(prog(t, 0, C.intro_end + 0.5))).toFixed(5) + ')';
+    $('stage').style.background = bgAt(t, BG_KEYS);
     fade($('cover'), coverOn ? 1 : 0);
     show($('title'), t, 0.05, coverOn ? null : 0, { inDur: 0.35, rise: 14 });
     show($('subtitle'), t, 0.2, coverOn ? null : 0, { inDur: 0.35, rise: 14 });
 
     /* Scene 1: laptop bridge and zoom into the editor */
     var z0 = C.s2_before_submit - 0.05;
-    var p2 = inP(t, C.s1_gather - 0.1, 0.6) * outP(t, z0 + 0.42, 0.3);
+    var p2 = (coverOn ? 0 : 1) * outP(t, z0 + 0.42, 0.3);
     fade($('photo2'), p2);
     var zoom = easeInOut(prog(t, z0, 0.72));
-    var drift = 1 + 0.025 * prog(t, C.s1_gather, z0 - C.s1_gather);
+    var drift = 1 + 0.025 * prog(t, C.intro_end, z0 - C.intro_end);
     $('photo2Inner').style.transform = 'scale(' + (drift * lerp(1, 2.35, zoom)).toFixed(5) + ')';
     var scr = $('screen');
     scr.style.opacity = inP(t, C.s1_put_together, 0.45).toFixed(4);
