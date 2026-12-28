@@ -441,11 +441,11 @@
   var QUESTIONS = [EDITOR_A_END + 0.05, C.s4_apply_end + 0.3];
   var POLICY = [QUESTIONS[1] + 0.05, C.s5_first - 0.6];
   var EDITOR_B = [POLICY[1] + 0.05, EDITOR_B_END];
-  var STEPS = [EDITOR_B_END + 0.05, C.s9_drafting - 0.65];
+  var STEPS = [EDITOR_B_END + 0.05, C.s9_same - 0.1];
   var TASKS = [STEPS[1] + 0.05, C.s10_before - 0.8];
   var CLOSING = TASKS[1] + 0.05;
   var END = C.end_card;
-  var BG_KEYS = [[QUESTIONS[0], 'navy'], [POLICY[0], 'mist'], [EDITOR_B[0], 'white'], [TASKS[0], 'mist'], [CLOSING, 'navy']];
+  var BG_KEYS = [[QUESTIONS[0], 'navy'], [POLICY[0], 'mist'], [EDITOR_B[0], 'white'], [TASKS[0], 'navy']];
 
   function renderAt(t) {
     /* Scene 1: opening photo and title */
@@ -560,7 +560,7 @@
 
     /* Scene 9: after the draft (soft white) */
     if (t > STEPS[0] - 0.1 && t < STEPS[1] + 0.6) {
-      fade($('stepsScene'), outP(t, STEPS[1], 0.45));
+      fade($('stepsScene'), outP(t, STEPS[1], 0.28));  // clear before the boxes arrive
       show($('st1'), t, STEPS[0] + 0.1, null, { inDur: 0.55, rise: 20 });
       var lk = easeInOut(prog(t, C.s9_add - 0.55, 0.5));
       $('stLink').style.visibility = lk > 0 ? 'visible' : 'hidden';
@@ -569,16 +569,22 @@
       show($('st2'), t, C.s9_add - 0.1, null, { inDur: 0.55, rise: 20 });
     } else fade($('stepsScene'), 0);
 
-    /* Scene 9: everyday tasks (mist blue) */
+    /* Scene 9: everyday tasks (deep navy). All three boxes arrive together on
+       "The same approach applies"; each one lights up as it is named. */
     if (t > TASKS[0] - 0.1 && t < TASKS[1] + 0.6) {
       fade($('tasksScene'), outP(t, TASKS[1], 0.45));
       var marks = [C.s9_drafting, C.s9_summarizing, C.s9_preparing, C.s9_preparing_end + 0.35];
       ['tk1', 'tk2', 'tk3'].forEach(function (id, i) {
-        show($(id), t, marks[i] - 0.2, null, { inDur: 0.5, rise: 20 });
-        // subtle emphasis while its words are spoken
-        var em = inP(t, marks[i] - 0.1, 0.3) * outP(t, marks[i + 1] - 0.1, 0.45);
-        $(id).querySelector('.tfig').style.transform = 'scale(' + (1 + 0.045 * em).toFixed(4) + ')';
-        $(id).querySelector('p').style.color = em > 0.001 ? 'rgb(' + mix([25, 53, 77], [49, 87, 183], em).join(',') + ')' : '';
+        var box = $(id), pin = inP(t, TASKS[0] + 0.24 + i * 0.12, 0.45);
+        fade(box, pin, 'translateY(' + ((1 - pin) * 16).toFixed(2) + 'px)');
+        var lit = inP(t, marks[i] - 0.1, 0.4);
+        var em = lit * outP(t, marks[i + 1] - 0.1, 0.45);
+        box.style.borderColor = rgba(SKY, 0.12 + 0.6 * em);
+        box.style.background = 'rgba(255,255,255,' + (0.055 + 0.04 * em).toFixed(3) + ')';
+        box.querySelector('.tfig').style.opacity = (0.5 + 0.5 * lit).toFixed(3);
+        var p = box.querySelector('p');
+        p.style.opacity = (0.6 + 0.4 * lit).toFixed(3);
+        p.style.fontWeight = Math.round(600 + 200 * em);
       });
     } else fade($('tasksScene'), 0);
 

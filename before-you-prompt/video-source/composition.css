@@ -181,11 +181,11 @@ svg { display: block; }
 .plink i { position: absolute; left: 0; top: 22px; height: 4px; width: 200px; border-radius: 2px; background: currentColor; transform-origin: 0 50%; }
 .plink svg { position: absolute; right: -6px; top: 0; width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------- Scene 9: everyday tasks (mist blue) ---------- */
-.tcol { position: absolute; top: 270px; width: 520px; text-align: center; }
-#tk1 { left: 180px; } #tk2 { left: 700px; } #tk3 { left: 1220px; }
-.tfig { width: 300px; height: 330px; margin: 0 auto; transform-origin: 50% 70%; }
-.tcol p { margin-top: 44px; font-size: var(--fs-body); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+/* ---------- Scene 9: everyday tasks (deep navy, boxes as on the two-question screen) ---------- */
+.tcol { position: absolute; top: 270px; width: 480px; height: 540px; padding-top: 64px; text-align: center; border-radius: 28px; background: rgba(255, 255, 255, .055); border: 2px solid rgba(255, 255, 255, .12); color: var(--on-navy); }
+#tk1 { left: 200px; } #tk2 { left: 720px; } #tk3 { left: 1240px; }
+.tfig { width: 236px; height: 260px; margin: 0 auto; }
+.tcol p { margin-top: 40px; font-size: var(--fs-body); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
 
 /* ---------- Scene 10: closing split screen (deep navy panel, photo right) ---------- */
 #closePhoto { position: absolute; left: 880px; top: 0; width: 1040px; height: 1080px; overflow: hidden; }
@@ -210,9 +210,10 @@ svg { display: block; }
 #endTitle { font-size: var(--fs-cover); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
 /* same document and pencil as the earlier screens, in the navy palette */
 #endIcon { position: absolute; left: 1370px; top: 50%; width: 350px; height: 420px; margin-top: -210px; }
-#endIcon .pg-sheet, #endIcon .pg-pen { fill: #26415A; stroke: var(--sky); }
-#endIcon .pg-line, #endIcon .pg-mark2 { stroke: var(--sky); }
-#endIcon .pg-fill { fill: rgba(169, 198, 242, .38); }
+#endIcon .pg-head, #tasksScene .pg-head, #tasksScene .pg-dot { fill: var(--sky); }
+#tasksScene .pg-sheet, #tasksScene .pg-pen, #endIcon .pg-sheet, #endIcon .pg-pen { fill: #26415A; stroke: var(--sky); }
+#tasksScene .pg-line, #tasksScene .pg-mark2, #endIcon .pg-line, #endIcon .pg-mark2 { stroke: var(--sky); }
+#tasksScene .pg-fill, #endIcon .pg-fill { fill: rgba(169, 198, 242, .38); }
 #endText { margin-top: 34px; font-size: 40px; font-weight: 500; line-height: 1.4; color: var(--on-navy-2); max-width: 1040px; }
 
 /* Preview controls */
