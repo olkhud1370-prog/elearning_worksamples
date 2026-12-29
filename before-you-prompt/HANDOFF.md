@@ -117,3 +117,6 @@ video download can stay open and `byp-test.js` hangs.
   match the video, then a prompt revision set in a different organization with
   its own rules. These replace the assessment wording in `PRODUCTION_BRIEF.md`.
   Saved progress uses the key `before-you-prompt:v2`.
+- **Page colors** (designer approved): the video page is navy with a thin white
+  outline around the video; every other page is white with navy buttons. The
+  captions button reads "Turn captions on" / "Turn captions off".

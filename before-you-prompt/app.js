@@ -51,6 +51,7 @@
     if (name !== 'video' && video && !video.paused) video.pause();
     ORDER.forEach(function (n) { $('#screen-' + n).hidden = n !== name; });
     state.screen = name;
+    document.body.setAttribute('data-screen', name); // the video page is navy, the rest are white
     if (name === 'done') state.complete = true;
     persist();
     var step = ORDER.indexOf(name) + 1;
