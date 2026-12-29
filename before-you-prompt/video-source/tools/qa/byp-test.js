@@ -22,7 +22,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }
   const capAt30 = await p.evaluate(() => { const c = [...document.querySelector('video').textTracks[0].cues].find(c => c.startTime <= 30 && c.endTime >= 30); return c ? c.text : null; });
   console.log('caption cue at 0:30:', JSON.stringify(capAt30));
   await p.click('#captionToggle');
-  ok(await p.getAttribute('#captionToggle', 'aria-pressed') === 'false' && await p.$eval('#captionRegion', e => e.classList.contains('off')), 'caption toggle off');
+  ok(await p.textContent('#captionToggle') === 'Turn captions on' && await p.$eval('#captionRegion', e => e.classList.contains('off')), 'caption toggle off');
   await p.click('#captionToggle');
   // to KC1
   await p.click('#startChecks');

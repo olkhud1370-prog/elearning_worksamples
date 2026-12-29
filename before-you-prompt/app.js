@@ -77,8 +77,8 @@
   }
   function applyCaptionSetting() {
     region.classList.toggle('off', !showCaptions);
-    toggle.setAttribute('aria-pressed', showCaptions ? 'true' : 'false');
-    toggle.textContent = showCaptions ? 'Captions on' : 'Captions off';
+    // the label says what the button will do, so no pressed state is announced
+    toggle.textContent = showCaptions ? 'Turn captions off' : 'Turn captions on';
   }
   if (video) {
     var tr = trackObj();
