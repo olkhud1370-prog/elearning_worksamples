@@ -268,7 +268,8 @@
     var H = b.map(function (v, i2) { return v / A[i2][i2]; });
     return 'matrix3d(' + [H[0], H[3], 0, H[6], H[1], H[4], 0, H[7], 0, 0, 1, 0, H[2], H[5], 0, 1].join(',') + ')';
   }
-  var SCREEN_QUAD = [[995, 186], [1789, 199], [1733, 760], [931, 678]];
+  // measured from the lit screen in the photograph, plus the 1 px clear border
+  var SCREEN_QUAD = [[993, 180.2], [1784.8, 213.8], [1720.6, 765], [928, 678.6]];
 
   /* ---------- Static setup ---------- */
   function setup() {

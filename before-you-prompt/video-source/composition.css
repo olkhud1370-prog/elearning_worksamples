@@ -64,7 +64,8 @@ svg { display: block; }
 #photo2Inner { position: absolute; inset: 0; transform-origin: 1362px 470px; }
 #screen {
   position: absolute; left: 0; top: 0; width: 1000px; height: 614px; transform-origin: 0 0;
-  background: #FFFFFF; padding: 46px 64px; display: flex; flex-direction: column; gap: 34px;
+  /* clear border keeps the tilted edges smooth */
+  background: #FFFFFF padding-box; border: 1px solid transparent; border-radius: 6px; padding: 46px 64px; display: flex; flex-direction: column; gap: 34px;
 }
 .mini-head span { display: block; width: 180px; height: 16px; border-radius: 8px; background: #C9D6E4; }
 .mini-lines { display: flex; flex-direction: column; gap: 26px; }
@@ -72,7 +73,7 @@ svg { display: block; }
 .mini-lines i:nth-child(1) { width: 96%; } .mini-lines i:nth-child(2) { width: 100%; }
 .mini-lines i:nth-child(3) { width: 91%; } .mini-lines i:nth-child(4) { width: 98%; }
 .mini-lines i:nth-child(5) { width: 54%; }
-.mini-btn { margin-top: auto; align-self: flex-end; width: 170px; height: 58px; border-radius: 12px; background: var(--cobalt); }
+.mini-btn { margin-top: auto; align-self: flex-end; width: 170px; height: 58px; border-radius: 12px; border: 1px solid transparent; background: var(--cobalt) padding-box; }
 
 /* ---------- Prompt editor (soft white) ---------- */
 /* One heading component: optional icon tile, title, optional action line. */
