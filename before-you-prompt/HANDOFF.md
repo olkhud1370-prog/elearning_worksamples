@@ -14,18 +14,17 @@ pipeline in more detail.
 
 ## Current status (end of the V4 round)
 
-- **V4 is built, not published.** It is on the review branch
-  `claude/charming-edison-qi9dhd`. The live portfolio (`main`, served by GitHub
-  Pages) does not include Before You Prompt yet.
+- **V4 is published** on `main` (served by GitHub Pages), approved by the
+  designer. Work on new versions in a review branch.
 - The video is `media/before-you-prompt-v4.mp4`: 1920 x 1080, 30 fps, 3:44,
   AAC audio, embedded captions. The learning experience (`index.html`) plays it.
 - The portfolio entry is `article#before-you-prompt` in the site's root
   `index.html`, placed after Engineer Onboarding. Its cover image is
   `/before-you-prompt-cover.png` and `.webp` in the site root.
-- **Waiting on the designer:** review of V4, then an explicit "Publish".
-- **Open item:** the production brief asks to verify the narration's usage
-  rights before publishing the work sample publicly. Raise this before any
-  public publish.
+- **Narration credit:** made with the ElevenLabs free plan, for non-commercial
+  use with attribution in the title. Keep "Before You Prompt | Narration by
+  elevenlabs.io" as the displayed title in `index.html`. Review the license
+  before any commercial use.
 
 ## Working rules
 
