@@ -14,8 +14,9 @@ pipeline in more detail.
 
 ## Current status (end of the V4 round)
 
-- **V4 is published** on `main` (served by GitHub Pages), approved by the
-  designer. Work on new versions in a review branch.
+- **V4 is published** on `main` with the revised assessment and page colors
+  (served by GitHub Pages), approved by the designer. Work on new versions in a
+  review branch.
 - The video is `media/before-you-prompt-v4.mp4`: 1920 x 1080, 30 fps, 3:44,
   AAC audio, embedded captions. The learning experience (`index.html`) plays it.
 - The portfolio entry is `article#before-you-prompt` in the site's root
