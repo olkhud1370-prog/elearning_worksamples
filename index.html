@@ -9,6 +9,8 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css" rel="stylesheet"/>
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="about.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -23,12 +25,12 @@
 <p>I’m Olga Khudyakova, an instructional designer with six years of experience designing learning for adult professional audiences. I combine instructional judgment with hands-on development to create clear, practical learning built around what people need to understand and do.</p>
 <p class="actions"><a class="btn" href="#work">See selected work <span aria-hidden="true">↓</span></a><a class="link" href="#about">How I approach learning design</a></p>
 </div>
-<ul aria-label="Jump to a project" class="wall">
-<li><a href="#onboarding"><img alt="New Engineer Onboarding" src="avenor-cover.webp" width="1122" height="631"/></a></li>
-<li><a href="#before-you-prompt"><img alt="Before You Prompt" src="before-you-prompt-cover.webp" width="1600" height="900"/></a></li>
-<li><a href="#linden"><img alt="Find Their Next Great Read" src="linden-cover.webp" width="1600" height="900"/></a></li>
-<li><a href="#recommend"><img alt="Recommend an Approach" src="dana-cover.webp" width="1608" height="900"/></a></li>
-<li><a href="#refunds"><img alt="Handling Customer Refund Requests" src="refund-cover.webp" width="1600" height="856"/></a></li>
+<ul aria-label="Jump to a project" class="strip">
+<li><a href="#onboarding"><img alt="" src="avenor-cover.webp" width="1122" height="631"/><span>New Engineer Onboarding</span></a></li>
+<li><a href="#before-you-prompt"><img alt="" src="before-you-prompt-cover.webp" width="1600" height="900"/><span>Before You Prompt</span></a></li>
+<li><a href="#linden"><img alt="" src="linden-cover.webp" width="1600" height="900"/><span>Find Their Next Great Read</span></a></li>
+<li><a href="#recommend"><img alt="" src="dana-cover.webp" width="1608" height="900"/><span>Recommend an Approach</span></a></li>
+<li><a href="#refunds"><img alt="" src="refund-cover.webp" width="1600" height="856"/><span>Handling Customer Refund Requests</span></a></li>
 </ul>
 </div>
 </div>
@@ -154,13 +156,79 @@
 <h2 id="about-title">How I approach learning design</h2>
 <p>I enjoy making complex information easier to understand and helping people put what they learn into practice. My approach combines analytical thinking, creative problem-solving, and hands-on development.</p>
 </div>
-<ol class="stages">
-<li><h3>Understand the challenge</h3><p class="question">What needs to change, and what is getting in the way?</p><p>I start by identifying what people need to do, where they are struggling, and why. Sometimes the answer is training; sometimes it is better resources, clearer expectations, or changes to an existing process.</p><p class="outputs"><strong>Potential outputs</strong>Needs analysis, performance goals, solution recommendations.</p></li>
-<li><h3>Make sense of complexity</h3><p class="question">What do learners need to understand, decide, and do?</p><p>I work with subject matter experts to identify essential knowledge, tasks, and decisions, and determine how they fit together. I look for ways to make difficult topics easier to understand without oversimplifying them.</p><p class="outputs"><strong>Potential outputs</strong>Content and task analysis, learning objectives, curriculum maps, learning pathways.</p></li>
-<li><h3>Design for application</h3><p class="question">What will help learners apply knowledge in context?</p><p>I choose learning methods based on the objectives, audience, and work environment. Depending on the project, this might mean a scenario that develops judgment, a hands-on exercise, a workshop, or a resource people can use on the job.</p><p class="outputs"><strong>Potential outputs</strong>Learning strategies, storyboards, prototypes, courses, assessments, job aids.</p></li>
-<li><h3>Evaluate and refine</h3><p class="question">Is the solution working as intended, and what could work better?</p><p>I use collaborative reviews, testing, learner feedback, and available evaluation data to make informed revisions. I also experiment with new tools and development methods when they offer a better way to achieve the intended result.</p><p class="outputs"><strong>Potential outputs</strong>Revised learning materials, evaluation plans, improvement recommendations.</p></li>
+<div class="approach">
+<div class="map">
+<svg aria-hidden="true" class="ring" focusable="false" viewBox="0 0 100 100"><circle cx="50" cy="50" r="33"/><g class="sweep"><path d="M26.67 26.67A33 33 0 0 1 73.33 26.67"/></g></svg>
+<ol aria-label="Design approach stages" class="approach-stages">
+<li class="stage stage--1">
+<button aria-controls="stage-understand" aria-pressed="true" class="stage-btn" data-stage="understand" type="button">
+<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+<span class="stage-name">Understand the challenge</span>
+</button>
+</li>
+<li class="stage stage--2">
+<button aria-controls="stage-complexity" aria-pressed="false" class="stage-btn" data-stage="complexity" type="button">
+<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span>
+<span class="stage-name">Make sense of complexity</span>
+</button>
+</li>
+<li class="stage stage--3">
+<button aria-controls="stage-application" aria-pressed="false" class="stage-btn" data-stage="application" type="button">
+<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
+<span class="stage-name">Design for application</span>
+</button>
+</li>
+<li class="stage stage--4">
+<button aria-controls="stage-evaluate" aria-pressed="false" class="stage-btn" data-stage="evaluate" type="button">
+<span class="stage-marker"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>
+<span class="stage-name">Evaluate and refine</span>
+</button>
+</li>
 </ol>
 <p class="loop">Collaboration and iteration throughout</p>
+</div>
+<div class="approach-panel">
+<div aria-live="polite" class="details">
+<div class="stage-detail is-active" id="stage-understand">
+<h3 class="stage-detail-title">Understand the challenge</h3>
+<p class="stage-question">What needs to change, and what is getting in the way?</p>
+<p class="stage-desc">I start by identifying what people need to do, where they are struggling, and why. Sometimes the answer is training; sometimes it is better resources, clearer expectations, or changes to an existing process.</p>
+<div class="stage-outputs">
+<p class="stage-outputs-label">Potential outputs</p>
+<p>Needs analysis, performance goals, solution recommendations.</p>
+</div>
+</div>
+<div class="stage-detail" id="stage-complexity">
+<h3 class="stage-detail-title">Make sense of complexity</h3>
+<p class="stage-question">What do learners need to understand, decide, and do?</p>
+<p class="stage-desc">I work with subject matter experts to identify essential knowledge, tasks, and decisions, and determine how they fit together. I look for ways to make difficult topics easier to understand without oversimplifying them.</p>
+<div class="stage-outputs">
+<p class="stage-outputs-label">Potential outputs</p>
+<p>Content and task analysis, learning objectives, curriculum maps, learning pathways.</p>
+</div>
+</div>
+<div class="stage-detail" id="stage-application">
+<h3 class="stage-detail-title">Design for application</h3>
+<p class="stage-question">What will help learners apply knowledge in context?</p>
+<p class="stage-desc">I choose learning methods based on the objectives, audience, and work environment. Depending on the project, this might mean a scenario that develops judgment, a hands-on exercise, a workshop, or a resource people can use on the job.</p>
+<div class="stage-outputs">
+<p class="stage-outputs-label">Potential outputs</p>
+<p>Learning strategies, storyboards, prototypes, courses, assessments, job aids.</p>
+</div>
+</div>
+<div class="stage-detail" id="stage-evaluate">
+<h3 class="stage-detail-title">Evaluate and refine</h3>
+<p class="stage-question">Is the solution working as intended, and what could work better?</p>
+<p class="stage-desc">I use collaborative reviews, testing, learner feedback, and available evaluation data to make informed revisions. I also experiment with new tools and development methods when they offer a better way to achieve the intended result.</p>
+<div class="stage-outputs">
+<p class="stage-outputs-label">Potential outputs</p>
+<p>Revised learning materials, evaluation plans, improvement recommendations.</p>
+</div>
+</div>
+</div>
+<button class="next" id="next-stage" type="button">Next: <span></span></button>
+</div>
+</div>
 </section>
 </main>
 <footer class="contact" id="contact">
