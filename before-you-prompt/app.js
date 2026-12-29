@@ -5,23 +5,23 @@
   'use strict';
 
   var ORDER = ['video', 'kc1', 'kc2', 'revise', 'done'];
-  var KEY = 'before-you-prompt:v1';
+  var KEY = 'before-you-prompt:v2';
 
   var CHECKS = {
     kc1: {
-      correct: 'b',
+      correct: 'c',
       feedback: {
-        a: 'Approval of an AI tool does not override restrictions on identifiable customer records.',
-        b: 'Under this policy, the account number must not be shared with the tool, and it is unnecessary for drafting the email.',
-        c: 'A request not to retain information does not make prohibited information permissible to share.'
+        a: "Approval of an AI tool doesn't mean every detail can be shared with it. Check what your organization permits.",
+        b: "More detail isn't always better. Include only what's permitted and what the task needs.",
+        c: "First check that you're permitted to share the detail, then check that the tool needs it to complete the task."
       }
     },
     kc2: {
-      correct: 'c',
+      correct: 'b',
       feedback: {
-        a: 'This retains prohibited confidential contract information.',
-        b: 'This removes more than necessary. The permitted delay duration and generalized context are useful.',
-        c: 'It retains permitted, relevant details and removes the prohibited confidential explanation.'
+        a: "Asking a tool not to save a detail doesn't make that detail permitted to share.",
+        b: 'A general description keeps the useful context without sharing the restricted detail.',
+        c: 'This removes more than necessary. General context can still help the tool, if your organization permits it.'
       }
     }
   };

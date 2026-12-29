@@ -113,3 +113,7 @@ video download can stay open and `byp-test.js` hangs.
   navy in boxes; closing steps in boxes with bold action words; icon on the
   practice card. The V3 render was removed from the working tree (still in git
   history).
+- **Assessment revision** (after V4, designer approved): two recall checks that
+  match the video, then a prompt revision set in a different organization with
+  its own rules. These replace the assessment wording in `PRODUCTION_BRIEF.md`.
+  Saved progress uses the key `before-you-prompt:v2`.

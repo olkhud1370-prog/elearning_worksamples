@@ -45,13 +45,13 @@
   <!-- Screen 2: knowledge check 1 -->
   <section class="screen" id="screen-kc1" data-step="2" aria-labelledby="h-kc1" hidden>
     <p class="kicker">Knowledge check 1 of 2</p>
-    <h1 id="h-kc1" tabindex="-1">Permission</h1>
+    <h1 id="h-kc1" tabindex="-1">Decide what to include</h1>
     <form class="check" data-check="kc1" novalidate>
       <fieldset>
-        <legend>Your organization has approved an AI tool for drafting customer emails. You want to include a customer's account number so the draft feels more personalized. Under the policy in the video, what should you do?</legend>
-        <label class="choice"><input type="radio" name="kc1" value="a"><span><b>A.</b> Include it because the AI tool is approved.</span></label>
-        <label class="choice"><input type="radio" name="kc1" value="b"><span><b>B.</b> Remove it and add any necessary account details only in your organization's approved systems.</span></label>
-        <label class="choice"><input type="radio" name="kc1" value="c"><span><b>C.</b> Include it if you ask the tool not to retain the information.</span></label>
+        <legend>How do you decide whether a detail belongs in your prompt?</legend>
+        <label class="choice"><input type="radio" name="kc1" value="a"><span><b>A.</b> Include it if the AI tool is approved.</span></label>
+        <label class="choice"><input type="radio" name="kc1" value="b"><span><b>B.</b> Include it if it makes the prompt more detailed.</span></label>
+        <label class="choice"><input type="radio" name="kc1" value="c"><span><b>C.</b> Include it if it's permitted and the task needs it.</span></label>
       </fieldset>
       <div class="feedback" role="status" aria-live="polite"></div>
       <div class="actions">
@@ -65,13 +65,13 @@
   <!-- Screen 3: knowledge check 2 -->
   <section class="screen" id="screen-kc2" data-step="3" aria-labelledby="h-kc2" hidden>
     <p class="kicker">Knowledge check 2 of 2</p>
-    <h1 id="h-kc2" tabindex="-1">Preserve useful context</h1>
+    <h1 id="h-kc2" tabindex="-1">Handle a restricted detail</h1>
     <form class="check" data-check="kc2" novalidate>
       <fieldset>
-        <legend>You need to explain a three-business-day order delay. The exact reason is a confidential contract dispute. Which prompt instruction best preserves useful context under the scenario's policy?</legend>
-        <label class="choice"><input type="radio" name="kc2" value="a"><span><b>A.</b> Explain a three-business-day delay caused by a confidential contract dispute.</span></label>
-        <label class="choice"><input type="radio" name="kc2" value="b"><span><b>B.</b> Write an email about a delay without mentioning its length or any context.</span></label>
-        <label class="choice"><input type="radio" name="kc2" value="c"><span><b>C.</b> Explain a three-business-day delay due to supply delays, without mentioning the confidential contract dispute.</span></label>
+        <legend>A detail in your prompt can't be shared, but some context would still be useful. What should you do?</legend>
+        <label class="choice"><input type="radio" name="kc2" value="a"><span><b>A.</b> Keep the detail, but ask the AI tool not to save it.</span></label>
+        <label class="choice"><input type="radio" name="kc2" value="b"><span><b>B.</b> Replace it with a more general description, if that's permitted.</span></label>
+        <label class="choice"><input type="radio" name="kc2" value="c"><span><b>C.</b> Remove the detail and all related context.</span></label>
       </fieldset>
       <div class="feedback" role="status" aria-live="polite"></div>
       <div class="actions">
@@ -87,17 +87,31 @@
     <p class="kicker">Practice</p>
     <h1 id="h-revise" tabindex="-1">Revise a prompt</h1>
 
+    <p>This time, you work for a different organization with its own rules. Read them before you revise.</p>
+
     <div class="policy-note">
-      <p class="note-label">Scenario policy <span>Fictional</span></p>
-      <p>Approved AI can draft customer communications. Identifiable customer records, individual customer histories and confidential contract information are prohibited. Permitted generalized, non-identifying context may be used.</p>
+      <p class="note-label">This organization's rules <span>Fictional</span></p>
+      <p><b>Permitted:</b></p>
+      <ul>
+        <li>Using an approved AI tool to draft internal communications</li>
+        <li>Employee names and job titles</li>
+        <li>Dates and locations</li>
+        <li>General, non-confidential context</li>
+      </ul>
+      <p><b>Not permitted:</b></p>
+      <ul>
+        <li>Employee health information</li>
+        <li>Vendor names</li>
+        <li>Unannounced costs</li>
+      </ul>
     </div>
 
-    <p>A customer service employee needs to draft an email about a service appointment that must be moved by two business days. Review this fictional draft prompt:</p>
-    <blockquote class="prompt" id="draftPrompt">Write a courteous email to Jordan Lee, account number 63014, explaining that their service appointment must be rescheduled by two business days because of a confidential subcontractor pricing dispute. The customer complained about a previous rescheduling. Apologize for the inconvenience and provide a reassuring tone.</blockquote>
+    <p>You need to draft an announcement to all staff about a kitchen closure. Review this fictional draft prompt:</p>
+    <blockquote class="prompt" id="draftPrompt">Write a friendly email to all staff from Priya Shah, Facilities Manager. The third-floor kitchen will be closed March 3 to 7 while Harlow Contracting completes an unannounced $48,500 plumbing repair. Marcus Bell reported the leak while recovering from back surgery. The kitchen was last painted in 2019. Ask staff to use the second-floor kitchen, and keep the tone light.</blockquote>
 
     <form id="reviseForm" novalidate>
       <label for="revision" class="field-label">Your revised prompt</label>
-      <p class="field-hint" id="revisionHint">Revise the prompt so it follows the scenario policy while retaining enough context for a useful draft. Use only the fictional example, not real information. Your text stays in this browser and is not sent anywhere.</p>
+      <p class="field-hint" id="revisionHint">Revise the prompt so it follows this organization's rules while retaining enough context for a useful draft. Use only the fictional example, not real information. Your text stays in this browser and is not sent anywhere.</p>
       <textarea id="revision" rows="6" aria-describedby="revisionHint"></textarea>
       <div class="actions">
         <button type="button" class="btn btn--quiet" data-go="kc2">Back</button>
@@ -111,14 +125,14 @@
       <div class="compare-grid">
         <div>
           <p class="note-label">One possible revision</p>
-          <blockquote class="prompt prompt--model">Draft a courteous customer email explaining that a service appointment must be moved by two business days due to service scheduling delays. Apologize for any inconvenience and use a reassuring tone. Use a placeholder for the customer's name.</blockquote>
+          <blockquote class="prompt prompt--model">Write a friendly email to all staff from Priya Shah, Facilities Manager. The third-floor kitchen will be closed March 3 to 7 for plumbing repairs. Ask staff to use the second-floor kitchen, and keep the tone light.</blockquote>
         </div>
         <fieldset class="selfcheck">
           <legend class="note-label">Self-check</legend>
-          <label><input type="checkbox" name="sc"> I removed the account number and replaced the customer name with a placeholder or generic reference.</label>
-          <label><input type="checkbox" name="sc"> I removed the confidential pricing dispute and used permitted general context if useful.</label>
-          <label><input type="checkbox" name="sc"> I omitted individual complaint history while retaining appropriate tone guidance.</label>
-          <label><input type="checkbox" name="sc"> I kept the two-business-day timing, task, apology and desired tone.</label>
+          <label><input type="checkbox" name="sc"> I removed the vendor name, the cost and the health information.</label>
+          <label><input type="checkbox" name="sc"> I described the repair in general terms.</label>
+          <label><input type="checkbox" name="sc"> I left out details the task doesn't need, such as who reported the leak and when the kitchen was painted.</label>
+          <label><input type="checkbox" name="sc"> I kept the sender, dates, location, request and tone.</label>
         </fieldset>
       </div>
       <div class="actions">
@@ -138,7 +152,7 @@
       <li>Remove unnecessary details.</li>
       <li>Generalize or replace only where permitted.</li>
     </ol>
-    <p class="small">This prototype uses a fictional policy. Finishing it does not represent a formal certification or a measure of proficiency.</p>
+    <p class="small">This prototype uses fictional policies. Finishing it does not represent a formal certification or a measure of proficiency.</p>
     <div class="actions">
       <button type="button" class="btn btn--quiet" data-go="video">Watch the video again</button>
       <button type="button" class="btn btn--quiet" id="restart">Start again</button>

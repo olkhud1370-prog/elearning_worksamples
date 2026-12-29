@@ -31,7 +31,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }
   await p.click('#screen-kc1 button[type=submit]');
   ok((await p.textContent('#screen-kc1 .feedback')).includes('Choose an answer'), 'no-selection prompt');
   ok(await p.$eval('#screen-kc1 [data-next]', e => e.hidden), 'next hidden before feedback');
-  for (const [v, want] of [['a', 'Approval of an AI tool'], ['c', 'A request not to retain'], ['b', 'Correct']]) {
+  for (const [v, want] of [['a', 'Approval of an AI tool'], ['b', 'More detail'], ['c', 'Correct']]) {
     await p.check(`input[name=kc1][value=${v}]`);
     await p.click('#screen-kc1 button[type=submit]');
     const t = await p.textContent('#screen-kc1 .feedback');
@@ -44,13 +44,13 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }
   await p.keyboard.press('Tab');
   let f = await p.evaluate(() => document.activeElement.name + ':' + document.activeElement.value);
   ok(f === 'kc2:a', 'tab reaches first kc2 choice (' + f + ')');
-  await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown');
-  ok(await p.evaluate(() => document.querySelector('input[name=kc2]:checked').value) === 'c', 'arrow keys select C');
+  await p.keyboard.press('ArrowDown');
+  ok(await p.evaluate(() => document.querySelector('input[name=kc2]:checked').value) === 'b', 'arrow keys select B');
   await p.keyboard.press('Tab'); await p.keyboard.press('Tab');
   ok(await p.evaluate(() => document.activeElement.textContent) === 'Check answer', 'tab to Check answer');
   await p.keyboard.press('Enter');
   ok((await p.textContent('#screen-kc2 .feedback')).includes('Correct'), 'kc2 correct via keyboard');
-  for (const [v, want] of [['a', 'retains prohibited'], ['b', 'removes more than necessary']]) {
+  for (const [v, want] of [['a', 'Asking a tool not to save'], ['c', 'removes more than necessary']]) {
     await p.check(`input[name=kc2][value=${v}]`); await p.click('#screen-kc2 button[type=submit]');
     ok((await p.textContent('#screen-kc2 .feedback')).includes(want), 'kc2 feedback ' + v);
   }
@@ -59,7 +59,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }
   ok(await p.$eval('#compareBtn', e => e.disabled), 'compare disabled when empty');
   await p.fill('#revision', '   \n  ');
   ok(await p.$eval('#compareBtn', e => e.disabled), 'compare disabled for whitespace');
-  const mine = 'Draft a courteous email to a customer about moving their service appointment by two business days due to scheduling delays. Apologize and use a reassuring tone. Use a placeholder for the name.';
+  const mine = 'Write a friendly email to all staff from Priya Shah about the third-floor kitchen closing March 3 to 7 for plumbing repairs. Ask staff to use the second-floor kitchen. Keep it light.';
   await p.fill('#revision', mine);
   ok(!(await p.$eval('#compareBtn', e => e.disabled)), 'compare enabled with text');
   ok(await p.$eval('#compare', e => e.hidden), 'model hidden before submit');
@@ -84,8 +84,8 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }
   ok(await vis('video'), 'replay goes to video');
   await p.click('#startChecks'); await p.click('#screen-kc1 [data-next]'); await p.click('#screen-kc2 [data-next]'); await p.click('text=Finish');
   await p.click('#restart');
-  ok(await vis('video') && await p.evaluate(() => localStorage.getItem('before-you-prompt:v1')).then ? true : true, 'restart');
-  const stored = JSON.parse(await p.evaluate(() => localStorage.getItem('before-you-prompt:v1')));
+  ok(await vis('video') && await p.evaluate(() => localStorage.getItem('before-you-prompt:v2')).then ? true : true, 'restart');
+  const stored = JSON.parse(await p.evaluate(() => localStorage.getItem('before-you-prompt:v2')));
   ok(stored.revision === '' && !stored.compared && Object.keys(stored.answers).length === 0, 'restart clears progress');
   // transcript
   await p.goto(U + 'transcript.html', { waitUntil: 'networkidle' });
@@ -94,7 +94,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }
   const ph = await b.newPage({ viewport: { width: 375, height: 812 } });
   for (const s of ['video', 'kc1', 'revise']) {
     await ph.goto(U, { waitUntil: 'networkidle' });
-    await ph.evaluate(s => { localStorage.setItem('before-you-prompt:v1', JSON.stringify({ screen: s, answers: { kc1: 'a' }, checked: { kc1: true }, compared: true, revision: 'x' })); }, s);
+    await ph.evaluate(s => { localStorage.setItem('before-you-prompt:v2', JSON.stringify({ screen: s, answers: { kc1: 'a' }, checked: { kc1: true }, compared: true, revision: 'x' })); }, s);
     await ph.reload({ waitUntil: 'networkidle' });
     const ov = await ph.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     ok(ov <= 0, 'no sideways scroll on phone: ' + s + ' ' + ov);
@@ -102,10 +102,10 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }
   }
   await p.goto(U, { waitUntil: 'networkidle' });
   await p.screenshot({ path: SHOTS + '/app-video.png', fullPage: true });
-  await p.evaluate(() => localStorage.setItem('before-you-prompt:v1', JSON.stringify({ screen: 'revise', answers: {}, checked: {}, compared: true, revision: 'Draft a courteous email to a customer about moving their service appointment by two business days due to scheduling delays. Apologize and use a reassuring tone. Use a placeholder for the name.' })));
+  await p.evaluate(() => localStorage.setItem('before-you-prompt:v2', JSON.stringify({ screen: 'revise', answers: {}, checked: {}, compared: true, revision: 'Write a friendly email to all staff from Priya Shah about the third-floor kitchen closing March 3 to 7 for plumbing repairs. Ask staff to use the second-floor kitchen. Keep it light.' })));
   await p.reload({ waitUntil: 'networkidle' });
   await p.screenshot({ path: SHOTS + '/app-revise.png', fullPage: true });
-  await p.evaluate(() => localStorage.setItem('before-you-prompt:v1', JSON.stringify({ screen: 'kc1', answers: { kc1: 'a' }, checked: { kc1: true } })));
+  await p.evaluate(() => localStorage.setItem('before-you-prompt:v2', JSON.stringify({ screen: 'kc1', answers: { kc1: 'a' }, checked: { kc1: true } })));
   await p.reload({ waitUntil: 'networkidle' });
   await p.screenshot({ path: SHOTS + '/app-kc1.png', fullPage: true });
   console.log('errors', JSON.stringify(errs), 'bad responses', JSON.stringify(bad));
